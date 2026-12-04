@@ -78,7 +78,13 @@ fun BrowserScreen(vm: AppViewModel, activity: MainActivity) {
 private fun BottomPanel(vm: AppViewModel, activity: MainActivity) {
     Surface(tonalElevation = 3.dp) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            vm.message?.let { Text(it, color = MaterialTheme.colorScheme.error, fontSize = 13.sp) }
+            vm.message?.let { msg ->
+                Text(msg, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
+                // 動作ログをオフにしていても、うまくいかなかったときは記録を見られるようにする
+                if (!vm.running && vm.lastLog != null && !vm.prefs.debugLog) {
+                    TextButton(onClick = { vm.go(Screen.LOG) }) { Text("原因を見る（動作ログ）") }
+                }
+            }
             val p = vm.progress
             if (vm.running && p != null) {
                 Text(p.phase, fontWeight = FontWeight.Bold)

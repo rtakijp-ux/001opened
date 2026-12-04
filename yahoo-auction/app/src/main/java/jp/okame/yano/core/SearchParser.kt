@@ -12,6 +12,8 @@ data class SearchPage(
     val cardsFound: Int,
     val selector: String?,
     val pageTitle: String,
+    /** 0 件のときの手がかり（商品リンクの数と、最初のリンクの親要素の並び）。 */
+    val diagnosis: String? = null,
 )
 
 /** yano-core.js の parseSearchDocument と同じ手順（jsoup で同じ CSS セレクタを使う）。 */
@@ -54,6 +56,14 @@ object SearchParser {
                 break
             }
         }
+        if (items.isEmpty()) {
+            // カードのセレクタが合わないとき（ページの作りが変わったとき）: 商品リンクから 1 商品ぶんの枠を推定する
+            val byLinks = cardsFromLinks(doc, rules)
+            if (byLinks.isNotEmpty()) {
+                items = byLinks
+                used = "リンクから推定"
+            }
+        }
         var next: String? = null
         for (sel in rules.nextSelectors) {
             val a = try {
@@ -67,6 +77,9 @@ object SearchParser {
                 break
             }
         }
+        if (next == null) {
+            next = doc.select("a[href]").firstOrNull { a -> rules.nextTexts.any { a.text().trim() == it } }?.absUrl("href")?.ifEmpty { null }
+        }
         val text = doc.body()?.text().orEmpty()
         var total: Int? = null
         for (re in rules.totalPatterns) {
@@ -74,7 +87,42 @@ object SearchParser {
             total = v.replace(",", "").toIntOrNull()
             if (total != null) break
         }
-        return SearchPage(items, next, total, cardsFound, used, doc.title())
+        return SearchPage(items, next, total, cardsFound, used, doc.title(), if (items.isEmpty()) diagnose(doc, rules) else null)
+    }
+
+    private fun idOf(a: Element, rules: Rules): String? =
+        a.attr("data-auction-id").ifEmpty { null } ?: rules.auctionIdPattern.find(a.attr("href"))?.groupValues?.get(1)
+
+    /** 商品リンクごとに、その商品だけを含むいちばん外側の要素をカードとみなす。 */
+    fun cardsFromLinks(doc: org.jsoup.nodes.Document, rules: Rules): List<Item> {
+        val first = LinkedHashMap<String, Element>()
+        for (a in doc.select("a[href]")) {
+            val id = idOf(a, rules) ?: continue
+            first.putIfAbsent(id, a)
+        }
+        val out = ArrayList<Item>()
+        for ((id, link) in first) {
+            var card: Element = link
+            while (true) {
+                val p = card.parent() ?: break
+                if (p.tagName() == "body") break
+                val ids = p.select("a[href]").mapNotNullTo(HashSet()) { idOf(it, rules) }
+                if (ids.size > 1) break
+                card = p
+            }
+            val links = card.select("a[href]").filter { idOf(it, rules) == id }
+            val best = links.maxByOrNull { it.text().trim().length } ?: link
+            out += toItem(card, best, id)
+        }
+        return out
+    }
+
+    private fun diagnose(doc: org.jsoup.nodes.Document, rules: Rules): String {
+        val links = doc.select("a[href]").filter { idOf(it, rules) != null }
+        val chain = links.firstOrNull()?.parents()?.take(4)?.joinToString(" < ") { e ->
+            e.tagName() + e.className().split(' ').filter { it.isNotBlank() }.take(2).joinToString("") { ".$it" }
+        }
+        return "商品リンク${links.size}個" + (chain?.let { " 親:$it" } ?: "") + " 全リンク${doc.select("a[href]").size}個"
     }
 
     private fun toItem(card: Element, link: Element, id: String): Item {

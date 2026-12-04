@@ -128,10 +128,21 @@
       cardsFound = cards.length;
       if (got.length) { items = got; usedSelector = s.cardSelectors[c]; break; }
     }
+    if (!items.length) {
+      items = cardsFromLinks(doc, rules, baseUrl);
+      if (items.length) usedSelector = 'リンクから推定';
+    }
     var next = null;
     for (var n = 0; n < s.nextSelectors.length && !next; n++) {
       var a = doc.querySelector(s.nextSelectors[n]);
       if (a && a.getAttribute('href')) next = new URL(a.getAttribute('href'), baseUrl).href;
+    }
+    var nextTexts = s.nextTexts || ['次へ', '次のページ'];
+    if (!next) {
+      var all = doc.querySelectorAll('a[href]');
+      for (var q = 0; q < all.length && !next; q++) {
+        if (nextTexts.indexOf((all[q].textContent || '').trim()) >= 0) next = new URL(all[q].getAttribute('href'), baseUrl).href;
+      }
     }
     var html = doc.documentElement ? doc.documentElement.outerHTML : '';
     var bodyText = doc.body ? doc.body.textContent : '';
@@ -141,6 +152,44 @@
       if (v) total = +v.replace(/,/g, '');
     }
     return { items: items, next: next, total: total, cardsFound: cardsFound, selector: usedSelector };
+  }
+
+  function idOfLink(a, rules) {
+    return attr(a, ['data-auction-id']) || firstMatch(a.getAttribute('href') || '', rules.search.auctionIdPattern);
+  }
+
+  /** カードのセレクタが合わないとき: 商品リンクごとに、その商品だけを含むいちばん外側の要素をカードとみなす。 */
+  function cardsFromLinks(doc, rules, baseUrl) {
+    var links = doc.querySelectorAll('a[href]'), first = {}, order = [];
+    for (var i = 0; i < links.length; i++) {
+      var id = idOfLink(links[i], rules);
+      if (id && !first[id]) { first[id] = links[i]; order.push(id); }
+    }
+    return order.map(function (id) {
+      var card = first[id];
+      while (card.parentElement && card.parentElement.tagName !== 'BODY') {
+        var p = card.parentElement, ids = {}, n = 0, as = p.querySelectorAll('a[href]');
+        for (var k = 0; k < as.length; k++) { var x = idOfLink(as[k], rules); if (x && !ids[x]) { ids[x] = 1; n++; } }
+        if (n > 1) break;
+        card = p;
+      }
+      var best = first[id], own = card.querySelectorAll('a[href]');
+      for (var m = 0; m < own.length; m++) {
+        if (idOfLink(own[m], rules) === id && (own[m].textContent || '').trim().length > (best.textContent || '').trim().length) best = own[m];
+      }
+      var text = (card.textContent || '').replace(/[\s\u3000]+/g, ' ');
+      var img = card.querySelector('img');
+      return {
+        id: id,
+        url: 'https://page.auctions.yahoo.co.jp/jp/auction/' + id,
+        title: attr(best, ['data-auction-title', 'title']) || (best.textContent || '').trim() || (img && img.getAttribute('alt')) || id,
+        image: attr(best, ['data-auction-img']) || (img && (img.getAttribute('data-src') || img.getAttribute('src'))) || '',
+        priceText: firstMatch(text, '([0-9,]+\\s*円)') || '',
+        buyNow: /即決/.test(text),
+        bids: +(firstMatch(text, '入札\\s*([0-9]+)') || firstMatch(text, '([0-9]+)\\s*件?入札') || 0),
+        timeLeft: firstMatch(text, '(?:残り)?\\s*([0-9]+\\s*(?:日|時間|分|秒))') || ''
+      };
+    });
   }
 
   function textOf(el) { return ((el.innerText || el.textContent || el.value || el.getAttribute('aria-label') || '') + '').replace(/\s+/g, ' ').trim(); }

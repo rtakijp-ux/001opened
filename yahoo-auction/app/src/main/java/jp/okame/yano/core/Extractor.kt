@@ -138,7 +138,7 @@ class Extractor(
                 nextDesc = "なし"
             }
             val host = hostOf(r.finalUrl)
-            val note = fallbackNote ?: if (host != null && host != hostOf(url)) "転送先 $host" else if (p.items.isEmpty()) "ページ名「${p.pageTitle.take(30)}」" else null
+            val note = fallbackNote ?: if (host != null && host != hostOf(url)) "転送先 $host" else if (p.items.isEmpty()) "ページ名「${p.pageTitle.take(20)}」 ${p.diagnosis.orEmpty()}" else null
             log.page(RunLog.PageLog(pageNo, url, 200, r.bytes / 1024, r.ms, p.cardsFound, p.selector, p.items.size, added, seen.size, p.total, nextDesc, note))
             stop = when {
                 p.items.isEmpty() -> "商品が0件のページ（カード候補${p.cardsFound}個。検索結果の画面か、ページ構造の変化を確認）"

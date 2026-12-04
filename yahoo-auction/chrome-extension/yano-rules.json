@@ -5,8 +5,9 @@
     "cardSelectors": ["li.Product", "li[class*=Product]", "div[class*=Product]", "article"],
     "linkSelector": "a[href*=\"/jp/auction/\"]",
     "nextSelectors": ["a[rel=next]", "a.Pager__link--next", "a[class*=next]", "a[data-cl_cl_index][href*=\"b=\"]"],
+    "nextTexts": ["次へ", "次のページ", "次へ>"],
     "auctionIdPattern": "/jp/auction/([A-Za-z]?[0-9]+)",
-    "totalPatterns": ["\"totalResultsAvailable\"\\s*:\\s*([0-9]+)", "\"totalCount\"\\s*:\\s*([0-9]+)", "該当[^0-9]{0,12}([0-9,]+)\\s*件", "([0-9,]+)\\s*件中"],
+    "totalPatterns": ["[0-9,]+\\s*[〜~～-]\\s*[0-9,]+\\s*件\\s*/\\s*([0-9,]+)\\s*件", "\"totalResultsAvailable\"\\s*:\\s*([0-9]+)", "\"totalCount\"\\s*:\\s*([0-9]+)", "該当[^0-9]{0,12}([0-9,]+)\\s*件", "([0-9,]+)\\s*件中"],
     "perPage": 100,
     "offsetParam": "b",
     "perPageParam": "n"

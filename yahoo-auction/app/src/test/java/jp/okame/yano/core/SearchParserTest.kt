@@ -37,4 +37,23 @@ class SearchParserTest {
         assertTrue(p.items.isEmpty())
         assertEquals("トップ", p.pageTitle)
     }
+
+    @Test fun newDesignWithoutProductClassUsesLinks() {
+        val p = SearchParser.parse(TestFiles.fixture("search_page_2025.html"), "https://auctions.yahoo.co.jp/search/search?p=x&n=100", rules)
+        assertEquals(listOf("n1000001", "m2000002"), p.items.map { it.id })
+        assertEquals("リンクから推定", p.selector)
+        val a = p.items[0]
+        assertEquals("即決 COLE HAAN コールハーン 26.5cm", a.title)
+        assertEquals("https://img.example/n1.jpg", a.image)
+        assertEquals(12600L, a.price)
+        assertTrue(a.buyNow)
+        assertEquals("18時間", a.timeLeft)
+        assertEquals(329, p.total)
+        assertTrue(p.next!!, p.next!!.contains("b=101"))
+    }
+
+    @Test fun diagnosisWhenNothingFound() {
+        val p = SearchParser.parse("<html><body><div class='x'><a href='/top'>トップ</a></div></body></html>", "https://auctions.yahoo.co.jp/", rules)
+        assertTrue(p.diagnosis!!, p.diagnosis!!.startsWith("商品リンク0個"))
+    }
 }
