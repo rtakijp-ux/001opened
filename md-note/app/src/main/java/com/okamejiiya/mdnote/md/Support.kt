@@ -220,7 +220,7 @@ object TextCodec {
     data class Info(val charset: String = "UTF-8", val bom: Boolean = false, val crlf: Boolean = false)
     data class Decoded(val text: String, val info: Info)
 
-    private const val BOM_CHAR = '﻿'
+    private val BOM_CHAR = 0xFEFF.toChar()
 
     private fun strict(bytes: ByteArray, cs: Charset): String? = try {
         cs.newDecoder()
