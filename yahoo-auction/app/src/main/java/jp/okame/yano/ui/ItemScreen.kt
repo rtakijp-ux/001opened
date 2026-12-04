@@ -53,8 +53,8 @@ fun ItemScreen(vm: AppViewModel, j: Judged, activity: MainActivity) {
     var busy by remember(j.item.id) { mutableStateOf(false) }
     val notifyPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
-    val bridge = remember(j.item.id) {
-        WatchBridge { result, detail, end ->
+    val onWatch: (String, String, String) -> Unit = remember(j.item.id) {
+        { result, detail, end ->
                 activity.runOnUiThread {
                     busy = false
                     val endTime = j.endTime ?: end.toLongOrNull()
@@ -77,7 +77,7 @@ fun ItemScreen(vm: AppViewModel, j: Judged, activity: MainActivity) {
     }
     val web = remember(j.item.id) {
         MainActivity.newWebView(activity).apply {
-            addJavascriptInterface(bridge, "YanoBridge")
+            addJavascriptInterface(WatchBridge(onWatch), "YanoBridge")
             webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView, url: String) {
                     loaded = true
