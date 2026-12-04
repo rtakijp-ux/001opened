@@ -250,9 +250,12 @@ object PdfExport {
             when (b.type) {
                 BlockType.HEADING -> {
                     val h = st.heading(b.level)
-                    var style = Typeface.NORMAL
-                    if (h.bold) style = style or Typeface.BOLD
-                    if (h.italic) style = style or Typeface.ITALIC
+                    val style = when {
+                        h.bold && h.italic -> Typeface.BOLD_ITALIC
+                        h.bold -> Typeface.BOLD
+                        h.italic -> Typeface.ITALIC
+                        else -> Typeface.NORMAL
+                    }
                     val tf = Typeface.create(typeface(ctx, if (h.font == "default") st.bodyFont else h.font), style)
                     val hp = paint(h.size, tf, if (h.color != 0L) h.color.toInt() else 0xFF111111.toInt()).apply { isUnderlineText = h.underline }
                     p.y += h.spaceAbove * K
