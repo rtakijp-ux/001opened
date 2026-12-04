@@ -54,9 +54,7 @@ fun ItemScreen(vm: AppViewModel, j: Judged, activity: MainActivity) {
     val notifyPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     val bridge = remember(j.item.id) {
-        object {
-            @JavascriptInterface
-            fun onWatch(result: String, detail: String, end: String) {
+        WatchBridge { result, detail, end ->
                 activity.runOnUiThread {
                     busy = false
                     val endTime = j.endTime ?: end.toLongOrNull()
@@ -75,7 +73,6 @@ fun ItemScreen(vm: AppViewModel, j: Judged, activity: MainActivity) {
                     }
                     if (vm.prefs.debugLog) status += "\n[ログ] $detail"
                 }
-            }
         }
     }
     val web = remember(j.item.id) {
@@ -133,4 +130,10 @@ private fun watchScript(activity: MainActivity, vm: AppViewModel): String {
   } catch (e) { YanoBridge.onWatch('error', String(e), ''); }
 })();
 """
+}
+
+/** WebView の JavaScript からウォッチ結果を受け取る口。 */
+class WatchBridge(private val onResult: (String, String, String) -> Unit) {
+    @JavascriptInterface
+    fun onWatch(result: String, detail: String, end: String) = onResult(result, detail, end)
 }
