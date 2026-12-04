@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="mdnote.xml" />
+        <include domain="file" path="draft.md" />
+        <include domain="file" path="fonts/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="mdnote.xml" />
+        <include domain="file" path="draft.md" />
+        <include domain="file" path="fonts/" />
+    </device-transfer>
+</data-extraction-rules>
