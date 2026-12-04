@@ -10,7 +10,11 @@ import android.os.Looper
 import android.text.format.DateFormat
 import android.util.LruCache
 import android.util.Size
+import android.view.ActionMode
+import android.view.Menu
+import android.view.MenuItem
 import android.view.View
+import android.widget.AbsListView
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.ImageView
@@ -50,10 +54,9 @@ class RecordingsActivity : Activity() {
         summary = findViewById(R.id.summary)
         listView.adapter = adapter
         listView.setOnItemClickListener { _, _, position, _ -> play(entries[position]) }
-        listView.setOnItemLongClickListener { _, _, position, _ ->
-            showActions(entries[position])
-            true
-        }
+        // Long press starts selection; then tap to add/remove, or "Select all".
+        listView.choiceMode = ListView.CHOICE_MODE_MULTIPLE_MODAL
+        listView.setMultiChoiceModeListener(selectionMode)
     }
 
     override fun onResume() {
@@ -97,59 +100,92 @@ class RecordingsActivity : Activity() {
         startActivity(Intent.createChooser(send, getString(R.string.action_share)))
     }
 
-    private fun showActions(e: VideoEntry) {
-        val locked = settings.isLocked(e.name)
-        val items = arrayOf(
-            getString(R.string.action_play),
-            getString(R.string.action_share),
-            getString(if (locked) R.string.action_unlock else R.string.action_lock),
-            getString(R.string.action_delete),
-        )
-        AlertDialog.Builder(this)
-            .setTitle(e.name)
-            .setItems(items) { _, which ->
-                when (which) {
-                    0 -> play(e)
-                    1 -> share(e)
-                    2 -> {
-                        settings.setLocked(e.name, !locked)
-                        adapter.notifyDataSetChanged()
-                    }
-                    3 -> confirmDelete(e)
-                }
-            }
-            .show()
+    private fun selected(): List<VideoEntry> {
+        val checked = listView.checkedItemPositions ?: return emptyList()
+        return (0 until checked.size()).filter { checked.valueAt(it) }.mapNotNull { entries.getOrNull(checked.keyAt(it)) }
     }
 
-    private fun confirmDelete(e: VideoEntry) {
-        if (settings.isLocked(e.name)) {
-            toast(getString(R.string.locked_cannot_delete))
+    private val selectionMode = object : AbsListView.MultiChoiceModeListener {
+        override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
+            menu.add(0, M_ALL, 0, R.string.select_all).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
+            menu.add(0, M_SHARE, 1, R.string.action_share).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
+            menu.add(0, M_DELETE, 2, R.string.action_delete).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
+            menu.add(0, M_LOCK, 3, R.string.action_lock).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
+            menu.add(0, M_UNLOCK, 4, R.string.action_unlock).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
+            return true
+        }
+
+        override fun onPrepareActionMode(mode: ActionMode, menu: Menu) = false
+
+        override fun onItemCheckedStateChanged(mode: ActionMode, position: Int, id: Long, checked: Boolean) {
+            mode.title = getString(R.string.selected_count, listView.checkedItemCount)
+        }
+
+        override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean {
+            val items = selected()
+            when (item.itemId) {
+                M_ALL -> {
+                    for (i in entries.indices) listView.setItemChecked(i, true)
+                    return true
+                }
+                M_SHARE -> share(items)
+                M_DELETE -> confirmDelete(items)
+                M_LOCK, M_UNLOCK -> {
+                    items.forEach { settings.setLocked(it.name, item.itemId == M_LOCK) }
+                    adapter.notifyDataSetChanged()
+                }
+            }
+            mode.finish()
+            return true
+        }
+
+        override fun onDestroyActionMode(mode: ActionMode) {}
+    }
+
+    private fun share(items: List<VideoEntry>) {
+        if (items.isEmpty()) return
+        if (items.size == 1) {
+            share(items[0])
+            return
+        }
+        val send = Intent(Intent.ACTION_SEND_MULTIPLE).setType("video/mp4")
+            .putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(items.map { it.uri }))
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        startActivity(Intent.createChooser(send, getString(R.string.action_share)))
+    }
+
+    private fun confirmDelete(items: List<VideoEntry>) {
+        val targets = items.filterNot { settings.isLocked(it.name) }
+        if (targets.isEmpty()) {
+            if (items.isNotEmpty()) toast(getString(R.string.locked_cannot_delete))
             return
         }
         AlertDialog.Builder(this)
-            .setMessage(getString(R.string.confirm_delete, e.name))
-            .setPositiveButton(R.string.action_delete) { _, _ -> delete(e) }
+            .setMessage(getString(R.string.confirm_delete_many, targets.size))
+            .setPositiveButton(R.string.action_delete) { _, _ -> deleteAll(targets) }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
 
-    private fun delete(e: VideoEntry) {
+    private fun deleteAll(targets: List<VideoEntry>) {
         bg.execute {
-            val ok = store.delete(e)
+            val failed = targets.filterNot { store.delete(it) }
+            val done = targets.size - failed.size
             main.post {
-                if (ok) {
-                    reload()
-                } else if (e.mediaStore) {
-                    // Videos from a previous install are not ours any more: ask the system.
+                if (done > 0) toast(getString(R.string.deleted_count, done))
+                val mediaFailed = failed.filter { it.mediaStore }
+                if (mediaFailed.isNotEmpty()) {
+                    // Videos from a previous install are not ours any more: ask the system once for all of them.
                     try {
-                        val req = VideoStore.mediaStoreDeleteRequest(this, listOf(e.uri))
+                        val req = VideoStore.mediaStoreDeleteRequest(this, mediaFailed.map { it.uri })
                         startIntentSenderForResult(req.intentSender, REQ_DELETE, null, 0, 0, 0)
                     } catch (ex: Exception) {
                         toast(getString(R.string.delete_failed))
                     }
-                } else {
+                } else if (failed.isNotEmpty()) {
                     toast(getString(R.string.delete_failed))
                 }
+                reload()
             }
         }
     }
@@ -204,6 +240,11 @@ class RecordingsActivity : Activity() {
     }
 
     companion object {
+        private const val M_ALL = 1
+        private const val M_SHARE = 2
+        private const val M_DELETE = 3
+        private const val M_LOCK = 4
+        private const val M_UNLOCK = 5
         private const val REQ_DELETE = 10
     }
 }

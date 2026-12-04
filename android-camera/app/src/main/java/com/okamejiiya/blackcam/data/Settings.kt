@@ -133,6 +133,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(K_OVERLAY_LOCATION, false)
         set(v) = prefs.edit().putBoolean(K_OVERLAY_LOCATION, v).apply()
 
+    // Dim the black screen to the minimum brightness automatically.
+    var autoDim: Boolean
+        get() = prefs.getBoolean(K_AUTO_DIM, true)
+        set(v) = prefs.edit().putBoolean(K_AUTO_DIM, v).apply()
+
     // P9: volume keys.
     var volumeKeys: Boolean
         get() = prefs.getBoolean(K_VOLUME_KEYS, true)
@@ -208,5 +213,6 @@ class Settings(context: Context) {
         private const val K_OVERLAY = "overlay"
         private const val K_OVERLAY_LOCATION = "overlay_location"
         private const val K_VOLUME_KEYS = "volume_keys"
+        private const val K_AUTO_DIM = "auto_dim"
     }
 }

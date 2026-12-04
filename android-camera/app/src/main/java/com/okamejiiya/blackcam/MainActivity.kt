@@ -21,7 +21,10 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.OrientationEventListener
 import android.view.View
+import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.view.WindowManager
+import android.widget.FrameLayout
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -71,6 +74,10 @@ class MainActivity : Activity(), RecordingService.StatusListener {
     /** Start automatically once the service is connected (launch, not when returning from our own screens). */
     private var autoStartPending = true
     private var internalNavigation = false
+    /** "Darken screen" button: dim to minimum even when auto-dim is off, until the panel is opened again. */
+    private var forceDim = false
+    /** Touches that start shortly after the panel opens are ignored, so a stray tap cannot change a setting. */
+    private var panelOpenedAt = 0L
     /** Restart after the current recording has been saved (P8 "apply now"). */
     private var restartAfterStop = false
     private var updatingUi = false
@@ -118,6 +125,7 @@ class MainActivity : Activity(), RecordingService.StatusListener {
     private lateinit var overlaySwitch: Switch
     private lateinit var overlayLocationSwitch: Switch
     private lateinit var lastResultText: TextView
+    private lateinit var autoDimSwitch: Switch
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
@@ -140,6 +148,7 @@ class MainActivity : Activity(), RecordingService.StatusListener {
         setContentView(R.layout.activity_main)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         bindViews()
+        setUpSystemBars()
         orientationListener = object : OrientationEventListener(this) {
             override fun onOrientationChanged(orientation: Int) {
                 if (orientation != ORIENTATION_UNKNOWN) deviceDegrees = orientation
@@ -242,6 +251,11 @@ class MainActivity : Activity(), RecordingService.StatusListener {
         overlaySwitch = findViewById(R.id.overlaySwitch)
         overlayLocationSwitch = findViewById(R.id.overlayLocationSwitch)
         lastResultText = findViewById(R.id.lastResultText)
+        autoDimSwitch = findViewById(R.id.autoDimSwitch)
+        findViewById<Button>(R.id.dimButton).setOnClickListener {
+            forceDim = true
+            closePanel()
+        }
 
         root.setOnClickListener {
             if (onboarding.visibility != View.VISIBLE) openPanel()
@@ -344,6 +358,8 @@ class MainActivity : Activity(), RecordingService.StatusListener {
 
     private fun openPanel() {
         refreshPanel()
+        forceDim = false
+        panelOpenedAt = android.os.SystemClock.uptimeMillis()
         panel.visibility = View.VISIBLE
         hintText.visibility = View.GONE
         updateBrightness()
@@ -367,7 +383,11 @@ class MainActivity : Activity(), RecordingService.StatusListener {
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        if (panel.visibility == View.VISIBLE && ev.action == MotionEvent.ACTION_DOWN) resetAutoClose()
+        if (panel.visibility == View.VISIBLE) {
+            // Ignore every gesture that began right after the panel appeared (e.g. a second tap on the black screen).
+            if (ev.downTime - panelOpenedAt < PANEL_TOUCH_GUARD_MS) return true
+            if (ev.action == MotionEvent.ACTION_DOWN) resetAutoClose()
+        }
         return super.dispatchTouchEvent(ev)
     }
 
@@ -390,6 +410,7 @@ class MainActivity : Activity(), RecordingService.StatusListener {
         stabilizationSwitch.isChecked = settings.stabilization
         indicatorSwitch.isChecked = settings.showIndicator
         volumeKeysSwitch.isChecked = settings.volumeKeys
+        autoDimSwitch.isChecked = settings.autoDim
         overlaySwitch.isChecked = settings.overlay
         overlayLocationSwitch.isChecked = settings.overlayLocation
 
@@ -573,6 +594,7 @@ class MainActivity : Activity(), RecordingService.StatusListener {
         settings.stabilization = stabilizationSwitch.isChecked
         settings.showIndicator = indicatorSwitch.isChecked
         settings.volumeKeys = volumeKeysSwitch.isChecked
+        settings.autoDim = autoDimSwitch.isChecked
         var target = SaveTarget.entries[saveDetailSpinner.selectedItemPosition.coerceIn(0, 2)]
         if (target == SaveTarget.FOLDER && stagedFolder.isNullOrBlank()) target = SaveTarget.DCIM
         settings.saveTarget = target
@@ -705,9 +727,38 @@ class MainActivity : Activity(), RecordingService.StatusListener {
         stoppedText.visibility = if (status == RecordingService.Status.IDLE && onboarding.visibility != View.VISIBLE && !autoStartPending) View.VISIBLE else View.GONE
     }
 
+    /** Hides the status and navigation bars and keeps texts below the camera cutout / status bar area. */
+    private fun setUpSystemBars() {
+        window.insetsController?.let {
+            it.hide(WindowInsets.Type.systemBars())
+            it.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+        val extra = (8 * resources.displayMetrics.density).toInt()
+        root.setOnApplyWindowInsetsListener { _, insets ->
+            val bars = insets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+            panel.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            (recDot.layoutParams as FrameLayout.LayoutParams).let {
+                it.topMargin = bars.top + extra * 3
+                it.leftMargin = bars.left + extra * 3
+                recDot.layoutParams = it
+            }
+            (protectionNotice.layoutParams as FrameLayout.LayoutParams).let {
+                it.topMargin = bars.top + extra * 6
+                protectionNotice.layoutParams = it
+            }
+            insets
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) window.insetsController?.hide(WindowInsets.Type.systemBars())
+    }
+
     private fun updateBrightness() {
         val lp = window.attributes
-        val dim = panel.visibility != View.VISIBLE && onboarding.visibility != View.VISIBLE
+        val black = panel.visibility != View.VISIBLE && onboarding.visibility != View.VISIBLE
+        val dim = black && (settings.autoDim || forceDim)
         lp.screenBrightness = if (dim) 0.01f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
         window.attributes = lp
     }
@@ -823,5 +874,6 @@ class MainActivity : Activity(), RecordingService.StatusListener {
         private const val REQ_LOCATION = 3
         private const val TAP_HINT_TIMES = 3
         private const val AUTO_CLOSE_MS = 90_000L
+        private const val PANEL_TOUCH_GUARD_MS = 600L
     }
 }

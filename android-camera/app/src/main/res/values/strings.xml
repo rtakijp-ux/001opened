@@ -4,9 +4,12 @@
     <string name="rec_dot" translatable="false">● REC</string>
     <string name="stopped_message">Recording is stopped. Tap the screen and press “Start recording” to resume.</string>
     <string name="tap_hint">Tap the screen to open settings</string>
-    <string name="onboarding_title">Recording starts right away</string>
-    <string name="onboarding_body">The screen stays black to save battery, but the camera is recording.\n\nTo stop, just go back to the home screen. The video is saved automatically.\n\nTap the screen any time to open settings. Please do not film people without their consent.</string>
-    <string name="onboarding_ok">OK, start recording</string>
+    <string name="onboarding_title">Recording will start</string>
+    <string name="onboarding_body">• The screen stays black (to save battery), but it is recording
+• To stop, just go to the home screen. The video is saved automatically
+• Tap the screen to open settings
+• Do not film people without their consent</string>
+    <string name="onboarding_ok">OK</string>
     <string name="permission_button">Allow camera and microphone…</string>
     <string name="label_quality">Quality</string>
     <string name="quality_long">Long recording (Full HD · 30 fps · HEVC)</string>
@@ -142,8 +145,8 @@
     <string name="no">No</string>
     <string name="recordings_title">Recordings</string>
     <string name="recordings_empty">No BlackCam videos yet.</string>
-    <string name="recordings_summary">%1$d videos · %2$s · tap to play, long press for more</string>
-    <string name="recordings_summary_loop">%1$d videos · %2$s (loop: up to %3$d GB) · tap to play, long press for more</string>
+    <string name="recordings_summary">%1$d videos · %2$s · tap to play, long press to select (share, delete, lock)</string>
+    <string name="recordings_summary_loop">%1$d videos · %2$s (loop: up to %3$d GB) · tap to play, long press to select</string>
     <string name="thumbnail">Thumbnail</string>
     <string name="no_player">No app can play this video.</string>
     <string name="action_play">Play</string>
@@ -155,4 +158,12 @@
     <string name="locked_cannot_delete">This video is locked. Unlock it first.</string>
     <string name="confirm_delete">Delete %1$s?</string>
     <string name="delete_failed">The video could not be deleted.</string>
+    <string name="dim_button">◐ Darken the screen (back to black)</string>
+    <string name="label_auto_dim">Set the black screen to minimum brightness automatically</string>
+    <string name="lens_note">Lens names are estimated from what the device reports and may differ from the actual lens. If unsure, check with a test shot in Advanced settings › Choose / test camera.</string>
+    <string name="lens_note_short">Lens names are estimates. Check the actual view with a test shot.</string>
+    <string name="select_all">Select all</string>
+    <string name="selected_count">%1$d selected</string>
+    <string name="confirm_delete_many">Delete %1$d videos? Locked videos are skipped.</string>
+    <string name="deleted_count">Deleted %1$d videos</string>
 </resources>

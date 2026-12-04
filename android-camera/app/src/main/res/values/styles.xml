@@ -9,6 +9,7 @@
 
     <style name="AppTheme.Screen" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">#FF101010</item>
+        <item name="android:windowActionModeOverlay">true</item>
         <item name="android:colorAccent">#FFFF5252</item>
         <item name="android:statusBarColor">#FF101010</item>
         <item name="android:navigationBarColor">#FF101010</item>

@@ -179,6 +179,7 @@ class CameraSettingsActivity : Activity(), VideoRecorder.Listener {
             dark == null || dark.key == mainOpt.key -> getString(R.string.recommend_main_only, CameraText.kind(this, mainOpt.kind))
             else -> getString(R.string.recommend, CameraText.kind(this, mainOpt.kind), CameraText.optionName(this, dark))
         }
+        if (mainOpt != null) recommendText.append("\n" + getString(R.string.lens_note_short))
     }
 
     private fun toggle(target: View, button: Button) {

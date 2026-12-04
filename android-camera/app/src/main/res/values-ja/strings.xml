@@ -2,9 +2,12 @@
 <resources>
     <string name="stopped_message">録画は停止中です。画面をタップして「録画開始」を押すと再開します。</string>
     <string name="tap_hint">画面をタップすると設定が開きます</string>
-    <string name="onboarding_title">すぐに録画が始まります</string>
-    <string name="onboarding_body">電池を節約するため画面は黒いままですが、録画しています。\n\n止めるときはホームに戻るだけ。動画は自動で保存されます。\n\n設定は画面をタップするといつでも開けます。人を無断で撮影しないでください。</string>
-    <string name="onboarding_ok">わかった、録画を始める</string>
+    <string name="onboarding_title">録画を始めます</string>
+    <string name="onboarding_body">・画面は黒いままですが、録画しています（電池の節約のため）
+・止めるときはホームに戻るだけです。動画は自動で保存されます
+・画面をタップすると設定が開きます
+・人を無断で撮影しないでください</string>
+    <string name="onboarding_ok">OK</string>
     <string name="permission_button">カメラとマイクを許可する…</string>
     <string name="label_quality">画質</string>
     <string name="quality_long">長時間優先（フルHD・30fps・HEVC）</string>
@@ -140,8 +143,8 @@
     <string name="no">いいえ</string>
     <string name="recordings_title">録画一覧</string>
     <string name="recordings_empty">BlackCam の動画はまだありません。</string>
-    <string name="recordings_summary">%1$d 本 · %2$s · タップで再生、長押しでその他の操作</string>
-    <string name="recordings_summary_loop">%1$d 本 · %2$s（ループ録画: %3$d GB まで）· タップで再生、長押しでその他の操作</string>
+    <string name="recordings_summary">%1$d 本 · %2$s · タップで再生、長押しで選択（共有・削除・ロック）</string>
+    <string name="recordings_summary_loop">%1$d 本 · %2$s（ループ録画: %3$d GB まで）· タップで再生、長押しで選択</string>
     <string name="thumbnail">サムネイル</string>
     <string name="no_player">この動画を再生できるアプリがありません。</string>
     <string name="action_play">再生</string>
@@ -153,4 +156,12 @@
     <string name="locked_cannot_delete">この動画はロックされています。先にロックを解除してください。</string>
     <string name="confirm_delete">%1$s を削除しますか？</string>
     <string name="delete_failed">動画を削除できませんでした。</string>
+    <string name="dim_button">◐ 画面を暗くする（黒画面に戻る）</string>
+    <string name="label_auto_dim">黒画面のとき明るさを自動で最低にする</string>
+    <string name="lens_note">レンズ名は端末が報告する情報からの推定で、実際と異なる場合があります。気になるときは「詳しい設定」→「カメラ・ズームを選ぶ／テスト」の試し撮りで確認してください。</string>
+    <string name="lens_note_short">レンズ名は推定です。実際の映り方は試し撮りで確認してください。</string>
+    <string name="select_all">全選択</string>
+    <string name="selected_count">%1$d 件選択</string>
+    <string name="confirm_delete_many">%1$d 本の動画を削除しますか？ロック中の動画は削除しません。</string>
+    <string name="deleted_count">%1$d 本を削除しました</string>
 </resources>

@@ -125,6 +125,12 @@
                 android:layout_marginTop="8dp"
                 android:textSize="17sp" />
 
+            <Button
+                android:id="@+id/dimButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dim_button" />
+
             <TextView
                 android:id="@+id/storageText"
                 android:layout_width="wrap_content"
@@ -189,6 +195,11 @@
                     style="@style/Toggle"
                     android:text="@string/label_audio" />
 
+                <Switch
+                    android:id="@+id/autoDimSwitch"
+                    style="@style/Toggle"
+                    android:text="@string/label_auto_dim" />
+
                 <TextView
                     style="@style/SectionLabel"
                     android:text="@string/label_save" />
@@ -241,6 +252,10 @@
                 <TextView
                     android:id="@+id/cameraText"
                     style="@style/Note" />
+
+                <TextView
+                    style="@style/Note"
+                    android:text="@string/lens_note" />
 
                 <Button
                     android:id="@+id/recordingsButton"
