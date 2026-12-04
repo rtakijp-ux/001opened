@@ -1,0 +1,110 @@
+# ヤフオク 自動延長なし抽出: 共通コア(JS)のテスト、Android の test/lint/debug APK（Release yahoo-auction-latest）。templates/android-app-ci.yml が元。
+name: yahoo-auction
+
+on:
+  push:
+    paths:
+      - "yahoo-auction/**"
+      - ".github/workflows/yahoo-auction.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yahoo-auction-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_RELEASE_KEY: ${{ secrets.YANO_KEYSTORE_BASE64 != '' }}
+    defaults:
+      run:
+        working-directory: yahoo-auction
+    steps:
+      - uses: actions/checkout@v5
+
+      # P5: Android・Chrome 拡張・ユーザースクリプト共通の判定コアを、Android 側と同じ見本 HTML でテスト
+      - name: Test shared JS core
+        run: node --test shared-tests/core.test.mjs
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK 36
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          # 容量対策: キャッシュは main だけが書き込み、古いものは自動削除。
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          cache-cleanup: on-success
+
+      - name: Test, lint and build debug APK
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug 2>&1 | tee build.log
+
+      - name: Report build errors as annotations
+        if: failure()
+        run: |
+          if [ -f build.log ]; then
+            grep -E "^e: |error:|Error:|FAILED|What went wrong" -A3 build.log | head -60 | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}{print}' > err.txt || true
+            echo "::error title=Gradle build failed::$(cat err.txt)"
+          fi
+          true
+
+      # 容量対策: アーティファクトは失敗時のレポートだけ、3日で削除。
+      - name: Upload reports (only when something failed)
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: yahoo-auction-reports
+          path: |
+            yahoo-auction/app/build/reports/lint-results-debug.html
+            yahoo-auction/app/build/reports/tests/
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Build release bundle (only when signing secrets exist)
+        if: env.HAS_RELEASE_KEY == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.YANO_KEYSTORE_BASE64 }}
+          YANO_KEYSTORE_PASSWORD: ${{ secrets.YANO_KEYSTORE_PASSWORD }}
+          YANO_KEY_ALIAS: ${{ secrets.YANO_KEY_ALIAS }}
+          YANO_KEY_PASSWORD: ${{ secrets.YANO_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/yahoo-auction-release.jks"
+          export YANO_KEYSTORE_FILE="$RUNNER_TEMP/yahoo-auction-release.jks"
+          ./gradlew --no-daemon bundleRelease
+
+      # 容量対策: AAB は Secrets があるときだけ、7日で削除。
+      - name: Upload signed bundle for Google Play
+        if: env.HAS_RELEASE_KEY == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: yahoo-auction-release-aab
+          path: yahoo-auction/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 7
+          compression-level: 0
+
+      # 容量対策: Release は 1 つ・APK は 1 ファイルを毎回上書き（--clobber）。
+      - name: Publish debug APK to the yahoo-auction-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk YahooAuctionNoExtend-debug.apk
+          NOTES="YahooAuctionNoExtend debug APK built from ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7} (run ${GITHUB_RUN_NUMBER})."
+          if gh release view yahoo-auction-latest > /dev/null 2>&1; then
+            gh release edit yahoo-auction-latest --notes "$NOTES" --target "$GITHUB_SHA"
+            gh release upload yahoo-auction-latest YahooAuctionNoExtend-debug.apk --clobber
+          else
+            gh release create yahoo-auction-latest YahooAuctionNoExtend-debug.apk --title "ヤフオク 自動延長なし抽出 (latest debug build)" --notes "$NOTES" --target "$GITHUB_SHA" --prerelease
+          fi

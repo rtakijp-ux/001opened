@@ -1,0 +1,25 @@
+# Repository-wide safety net: build outputs and secrets must never be committed,
+# even if a new app folder forgets its own .gitignore.
+.gradle/
+.kotlin/
+build/
+captures/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Packaged apps belong in Releases (one file, overwritten), never in git.
+*.apk
+*.aab
+*.apks
+*.ap_
+
+# Signing keys: only each app's fixed debug key is allowed.
+*.jks
+*.keystore
+!*/app/debug.keystore
+
+# Logs and large media dumps
+*.log
+*.hprof
