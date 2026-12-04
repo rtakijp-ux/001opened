@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "ヤフオク 自動延長なし抽出",
+  "version": "1.0.0",
+  "description": "ヤフオクの検索結果から、自動延長が「なし」の商品だけを一覧表示します（個人用）。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://auctions.yahoo.co.jp/*", "https://page.auctions.yahoo.co.jp/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://auctions.yahoo.co.jp/search/search*",
+        "https://auctions.yahoo.co.jp/search/opensearch*",
+        "https://auctions.yahoo.co.jp/category/list/*",
+        "https://page.auctions.yahoo.co.jp/jp/auction/*"
+      ],
+      "js": ["yano-core.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["yano-rules.json"], "matches": ["https://auctions.yahoo.co.jp/*", "https://page.auctions.yahoo.co.jp/*"] }
+  ]
+}
