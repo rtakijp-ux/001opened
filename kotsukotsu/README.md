@@ -20,7 +20,7 @@ Android 8.0（API 26）以上。
 ### 無料とプレミアム
 | 無料 | プレミアム |
 |---|---|
-| 習慣3つまで、2種類の通知、カレンダー、記録・ヒートマップ、バッジ、ほめ言葉「やさしい」、応援キャラ「ひな」、コーチのアドバイス1件、ウィジェット、バックアップ | 習慣無制限、端末内AIコーチと全アドバイス、応援キャラ全員、ほめ言葉の全スタイル、色テーマ6種、詳しい統計（曜日別・時間帯別・月別）、連続記録シールド（週1回の休みを許す）、集中タイマー、CSV書き出し |
+| 習慣5つまで、2種類の通知、カレンダー、記録・ヒートマップ、バッジ、ほめ言葉「やさしい」、応援キャラ「ひな」、コーチのアドバイス1件、ウィジェット、バックアップ | 習慣無制限、端末内AIコーチと全アドバイス、応援キャラ全員、ほめ言葉の全スタイル、色テーマ6種、詳しい統計（曜日別・時間帯別・月別）、連続記録シールド（週1回の休みを許す）、集中タイマー、CSV書き出し |
 
 ## 使い方（かんたん）
 1. 最初は「最初の習慣を決めましょう」の例（読書 10分、運動する、水を2L飲む…）をタップして「保存」。名前を入れるだけでも保存できます（曜日は毎日、アイコンと色は名前から自動）。
@@ -51,7 +51,7 @@ Android 8.0（API 26）以上。
 cd kotsukotsu
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
-Android SDK 36・JDK 17。Gradle 8.14.3、AGP 8.13.0、Kotlin 2.2.21、Jetpack Compose（Material 3、compose-bom 2025.08.00）、Glance 1.1.1、Play Billing 8.0.0。
+Android SDK 36・JDK 17。Gradle 8.14.3、AGP 8.13.0、Kotlin 2.4.10、Jetpack Compose（Material 3、compose-bom 2025.08.00）、Glance 1.1.1、Play Billing 8.0.0。
 CI（`.github/workflows/kotsukotsu.yml`）がテスト・lint・デバッグAPKを作り（署名用 Secrets があるときだけ `bundleRelease` も）、デバッグAPKを Release `kotsukotsu-latest` に置きます。
 リリース署名は Secrets `KOTSUKOTSU_KEYSTORE_BASE64` / `KOTSUKOTSU_KEYSTORE_PASSWORD` / `KOTSUKOTSU_KEY_ALIAS` / `KOTSUKOTSU_KEY_PASSWORD` があるときだけ使います。
 
