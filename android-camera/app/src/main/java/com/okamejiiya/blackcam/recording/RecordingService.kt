@@ -17,6 +17,7 @@ import android.location.LocationListener
 import android.location.LocationManager
 import android.os.BatteryManager
 import android.os.Binder
+import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -331,15 +332,15 @@ class RecordingService : Service(), VideoRecorder.Listener {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val text = if (status == Status.STOPPING) R.string.notification_saving else R.string.notification_recording
-        return Notification.Builder(this, CHANNEL)
+        val builder = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_rec)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(text))
             .setOngoing(true)
             .setContentIntent(open)
             .addAction(Notification.Action.Builder(null, getString(R.string.action_stop), stop).build())
-            .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
-            .build()
+        if (Build.VERSION.SDK_INT >= 31) builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+        return builder.build()
     }
 
     private fun goForeground(audio: Boolean) {

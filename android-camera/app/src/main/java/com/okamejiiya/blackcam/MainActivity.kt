@@ -14,6 +14,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.VibrationEffect
+import android.os.Vibrator
 import android.os.VibratorManager
 import android.provider.Settings as SystemSettings
 import android.view.KeyEvent
@@ -732,10 +733,15 @@ class MainActivity : Activity(), RecordingService.StatusListener {
 
     private fun vibrate(start: Boolean) {
         try {
-            val vm = getSystemService(VibratorManager::class.java) ?: return
+            val vibrator: Vibrator = if (Build.VERSION.SDK_INT >= 31) {
+                getSystemService(VibratorManager::class.java)?.defaultVibrator ?: return
+            } else {
+                @Suppress("DEPRECATION")
+                getSystemService(Vibrator::class.java) ?: return
+            }
             val effect = if (start) VibrationEffect.createOneShot(60, VibrationEffect.DEFAULT_AMPLITUDE)
             else VibrationEffect.createWaveform(longArrayOf(0, 50, 80, 50), -1)
-            vm.defaultVibrator.vibrate(effect)
+            vibrator.vibrate(effect)
         } catch (_: Exception) {
         }
     }
