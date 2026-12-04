@@ -119,7 +119,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         log.settings = settings.describe() + " / キャッシュ${prefs.cacheDays}日" + (if (recheck != null) " / もう一度確認 ${recheck.size}件" else "")
         log.cookie = cookieSummary()
         lastLog = log
-        val fetcher = HttpFetcher(UA) { CookieManager.getInstance().getCookie(it) }
+        val fetcher = HttpFetcher(UA, cookies = { CookieManager.getInstance().getCookie(it) })
         val ex = Extractor(fetcher, rules, settings, cache, log)
         job = viewModelScope.launch {
             val ticker = launch {

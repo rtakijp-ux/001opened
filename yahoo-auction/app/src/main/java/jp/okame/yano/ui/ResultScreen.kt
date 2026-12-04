@@ -91,7 +91,7 @@ fun ResultScreen(vm: AppViewModel) {
             buildString {
                 append("${vm.results.size}件を確認")
                 info?.total?.let { append("（検索結果は全%,d件）".format(it)) }
-                if (info?.saved != null) append("・自動延長なし $nashiAll件のうち新着 ${list.size}件")
+                if (info?.saved != null) append("・自動延長なし ${nashiAll}件のうち新着 ${list.size}件")
                 if (nashiAll != list.size && info?.saved == null) append("・絞り込みで${nashiAll - list.size}件を非表示")
             },
             Modifier.padding(horizontal = 12.dp), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
