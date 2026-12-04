@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">コツコツ習慣</string>
+    <string name="widget_name">今日の習慣</string>
+    <string name="widget_description">今日の残りの習慣。タップで達成にできます</string>
+</resources>
