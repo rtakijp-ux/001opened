@@ -22,12 +22,14 @@ object PremiumCatalog {
     fun hasPending(purchases: List<PurchaseInfo>): Boolean =
         purchases.any { p -> p.pending && p.products.any { it in ALL_PRODUCTS } }
 
-    /** Display order and label for a plan. */
-    fun planLabel(productId: String, basePlanId: String?): String = when {
-        productId == LIFETIME -> "買い切り"
-        basePlanId == PLAN_YEARLY -> "年額"
-        basePlanId == PLAN_MONTHLY -> "月額"
-        else -> "定期購入"
+    enum class Plan { LIFETIME, YEARLY, MONTHLY, OTHER }
+
+    /** Which plan a product / base plan is (the UI turns it into a localized label). */
+    fun plan(productId: String, basePlanId: String?): Plan = when {
+        productId == LIFETIME -> Plan.LIFETIME
+        basePlanId == PLAN_YEARLY -> Plan.YEARLY
+        basePlanId == PLAN_MONTHLY -> Plan.MONTHLY
+        else -> Plan.OTHER
     }
 
     fun planOrder(productId: String, basePlanId: String?): Int = when {

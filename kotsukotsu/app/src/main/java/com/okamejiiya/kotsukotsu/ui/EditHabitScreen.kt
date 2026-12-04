@@ -46,13 +46,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.InputChip
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.okamejiiya.kotsukotsu.R
 import com.okamejiiya.kotsukotsu.data.HabitRepository
 import com.okamejiiya.kotsukotsu.domain.ALL_DAYS
 import com.okamejiiya.kotsukotsu.domain.AppState
-import com.okamejiiya.kotsukotsu.domain.DAY_NAMES
+import com.okamejiiya.kotsukotsu.domain.MAX_DO_TIMES
 import com.okamejiiya.kotsukotsu.domain.Goal
 import com.okamejiiya.kotsukotsu.domain.GoalType
 import com.okamejiiya.kotsukotsu.domain.Habit
@@ -85,16 +90,22 @@ fun EditHabitScreen(
     var days by rememberSaveable { mutableStateOf((original?.days ?: ALL_DAYS).sorted().joinToString(",")) }
     var goalType by rememberSaveable { mutableStateOf((original?.goal?.type ?: GoalType.CHECK).name) }
     var target by rememberSaveable { mutableStateOf((original?.goal?.target ?: 1).toString()) }
-    var unit by rememberSaveable { mutableStateOf(original?.goal?.unit ?: "分") }
-    var reminder by rememberSaveable { mutableStateOf(original?.reminderMinutes) }
-    val hasAdvanced = original != null && (original.days != ALL_DAYS || original.goal.type != GoalType.CHECK || original.reminderMinutes != null)
+    val defaultUnit = stringResource(R.string.unit_default)
+    var unit by rememberSaveable { mutableStateOf(original?.goal?.unit ?: defaultUnit) }
+    var doTimes by rememberSaveable { mutableStateOf((original?.doTimes ?: emptyList()).joinToString(",")) }
+    var reminder by rememberSaveable { mutableStateOf(original?.nudgeMinutes) }
+    val hasAdvanced = original != null && (original.days != ALL_DAYS || original.goal.type != GoalType.CHECK || original.hasNotifications)
     var advanced by rememberSaveable { mutableStateOf(hasAdvanced) }
     var pickTime by rememberSaveable { mutableStateOf(false) }
+    var pickDoTime by rememberSaveable { mutableStateOf<Int?>(null) } // index to edit, -1 = add
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var notifyOk by rememberSaveable { mutableStateOf(Reminders.canNotify(context)) }
     val requestNotify = rememberNotificationRequest { notifyOk = it }
+    val examples = stringArrayResource(R.array.habit_examples)
 
     val daySet = days.split(",").mapNotNull { it.toIntOrNull() }.toSet()
+    val doList = doTimes.split(",").mapNotNull { it.toIntOrNull() }.distinct().sorted()
+    val locale = currentLocale()
     val type = GoalType.valueOf(goalType)
     val shownEmoji = emoji ?: HabitSuggest.emojiFor(name)
     val shownColor = color ?: HabitSuggest.colorFor(name)
@@ -105,19 +116,19 @@ fun EditHabitScreen(
     fun save() {
         val goal = when (type) {
             GoalType.CHECK -> Goal()
-            GoalType.AMOUNT -> Goal(type, targetValue, unit.trim().ifBlank { "分" })
+            GoalType.AMOUNT -> Goal(type, targetValue, unit.trim().ifBlank { defaultUnit })
             else -> Goal(type, targetValue)
         }
         val habitDays = if (type == GoalType.WEEKLY && daySet.isEmpty()) ALL_DAYS else daySet
         if (original == null) {
             val h = Habit(
                 id = 0, name = name.trim(), emoji = shownEmoji, color = shownColor, days = habitDays,
-                reminderMinutes = reminder, createdDay = HabitRepository.today(), goal = goal,
+                doTimes = doList, nudgeMinutes = reminder, createdDay = HabitRepository.today(), goal = goal,
             )
-            if (HabitRepository.addHabit(h)) onAdded(HabitRepository.newestHabitId() ?: 0, reminder != null) else onNeedPremium()
+            if (HabitRepository.addHabit(h)) onAdded(HabitRepository.newestHabitId() ?: 0, reminder != null || doList.isNotEmpty()) else onNeedPremium()
         } else {
             HabitRepository.updateHabit(original.id) {
-                it.copy(name = name.trim(), emoji = shownEmoji, color = shownColor, days = habitDays, reminderMinutes = reminder, goal = goal)
+                it.copy(name = name.trim(), emoji = shownEmoji, color = shownColor, days = habitDays, doTimes = doList, nudgeMinutes = reminder, goal = goal)
             }
             onClose()
         }
@@ -126,11 +137,11 @@ fun EditHabitScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (original == null) "習慣を追加" else "習慣を編集") },
+                title = { Text(stringResource(if (original == null) R.string.add_habit else R.string.edit_habit)) },
                 navigationIcon = {
-                    IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "戻る") }
+                    IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back)) }
                 },
-                actions = { TextButton(onClick = { save() }, enabled = canSave) { Text("保存") } },
+                actions = { TextButton(onClick = { save() }, enabled = canSave) { Text(stringResource(R.string.save)) } },
             )
         },
     ) { padding ->
@@ -147,44 +158,44 @@ fun EditHabitScreen(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it.take(40) },
-                    label = { Text("名前（例: 読書 10分）") },
+                    label = { Text(stringResource(R.string.name_hint)) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
             }
             if (original == null && name.isBlank()) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    HabitSuggest.EXAMPLES.forEach { ex ->
+                    examples.forEach { ex ->
                         AssistChip(onClick = { name = ex }, label = { Text("${HabitSuggest.emojiFor(ex)} $ex") })
                     }
                 }
             }
             if (!advanced) {
                 Text(
-                    "毎日の習慣として保存します。アイコンと色は名前から選びます。",
+                    stringResource(R.string.easy_note),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Button(onClick = { save() }, enabled = canSave, modifier = Modifier.fillMaxWidth()) { Text("保存") }
+            Button(onClick = { save() }, enabled = canSave, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.save)) }
 
             TextButton(onClick = { advanced = !advanced }) {
                 Icon(if (advanced) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, contentDescription = null)
                 HSpace(4.dp)
-                Text(if (advanced) "詳しい設定を閉じる" else "もっと設定する（曜日・目標・アイコン・リマインダー）")
+                Text(stringResource(if (advanced) R.string.advanced_close else R.string.advanced_open))
             }
 
             AnimatedVisibility(advanced) {
                 Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     // ---- goal (P3)
                     SectionCard {
-                        Text("目標", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.goal_title), style = MaterialTheme.typography.titleSmall)
                         VSpace(6.dp)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf(
-                                GoalType.CHECK to "やった／やらない",
-                                GoalType.COUNT to "1日に◯回",
-                                GoalType.AMOUNT to "数値（分・ページ）",
-                                GoalType.WEEKLY to "週に◯回",
+                                GoalType.CHECK to stringResource(R.string.goal_check),
+                                GoalType.COUNT to stringResource(R.string.goal_count),
+                                GoalType.AMOUNT to stringResource(R.string.goal_amount),
+                                GoalType.WEEKLY to stringResource(R.string.goal_weekly),
                             ).forEach { (t, label) ->
                                 FilterChip(selected = type == t, onClick = {
                                     goalType = t.name
@@ -197,13 +208,7 @@ fun EditHabitScreen(
                         if (type != GoalType.CHECK) {
                             VSpace(6.dp)
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    when (type) {
-                                        GoalType.COUNT -> "1日に"
-                                        GoalType.WEEKLY -> "週に"
-                                        else -> "1日に"
-                                    },
-                                )
+                                Text(stringResource(if (type == GoalType.WEEKLY) R.string.per_week else R.string.per_day))
                                 HSpace(8.dp)
                                 OutlinedTextField(
                                     value = target,
@@ -216,13 +221,13 @@ fun EditHabitScreen(
                                 if (type == GoalType.AMOUNT) {
                                     OutlinedTextField(
                                         value = unit, onValueChange = { unit = it.take(6) }, singleLine = true,
-                                        label = { Text("単位") }, modifier = Modifier.width(110.dp),
+                                        label = { Text(stringResource(R.string.unit)) }, modifier = Modifier.width(110.dp),
                                     )
-                                } else Text("回")
+                                } else Text(stringResource(R.string.times_suffix))
                             }
                             if (type == GoalType.WEEKLY) {
                                 Text(
-                                    "好きな曜日に週${targetValue.coerceAtLeast(1)}回。連続記録は週単位で数えます",
+                                    stringResource(R.string.weekly_note, targetValue.coerceAtLeast(1)),
                                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
@@ -231,10 +236,10 @@ fun EditHabitScreen(
 
                     // ---- days
                     SectionCard {
-                        Text(if (type == GoalType.WEEKLY) "リマインダーを出す曜日" else "やる曜日", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(if (type == GoalType.WEEKLY) R.string.days_title_weekly else R.string.days_title), style = MaterialTheme.typography.titleSmall)
                         VSpace(6.dp)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(ALL_DAYS to "毎日", WEEKDAYS to "平日", WEEKEND to "週末").forEach { (set, label) ->
+                            listOf(ALL_DAYS to stringResource(R.string.days_every), WEEKDAYS to stringResource(R.string.days_weekdays), WEEKEND to stringResource(R.string.days_weekend)).forEach { (set, label) ->
                                 FilterChip(selected = daySet == set, onClick = { days = set.sorted().joinToString(",") }, label = { Text(label) })
                             }
                         }
@@ -252,18 +257,18 @@ fun EditHabitScreen(
                                     },
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Text(DAY_NAMES[d - 1], color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
+                                    Text(dayName(d, locale, java.time.format.TextStyle.NARROW), color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
                                 }
                             }
                         }
                         if (daySet.isEmpty() && type != GoalType.WEEKLY) {
-                            Text("曜日を1つ以上選んでください", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                            Text(stringResource(R.string.days_required), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                         }
                     }
 
                     // ---- icon & color
                     SectionCard {
-                        Text("アイコン", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.icon), style = MaterialTheme.typography.titleSmall)
                         VSpace(6.dp)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             HabitSuggest.EMOJIS.forEach { e ->
@@ -276,7 +281,7 @@ fun EditHabitScreen(
                             }
                         }
                         VSpace(10.dp)
-                        Text("色", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.color), style = MaterialTheme.typography.titleSmall)
                         VSpace(6.dp)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             HabitSuggest.COLORS.forEach { c ->
@@ -289,58 +294,86 @@ fun EditHabitScreen(
                         }
                     }
 
-                    // ---- reminder
+                    // ---- notifications: "time to do it" (several) and "did you forget?"
                     SectionCard {
+                        Text(stringResource(R.string.notif_do_title), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.notif_do_desc), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        VSpace(6.dp)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            doList.forEachIndexed { i, m ->
+                                InputChip(
+                                    selected = true,
+                                    onClick = { pickDoTime = i },
+                                    label = { Text(minutesLabel(m)) },
+                                    trailingIcon = {
+                                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.remove),
+                                            modifier = Modifier.size(18.dp).clickable {
+                                                doTimes = (doList - m).joinToString(",")
+                                            })
+                                    },
+                                )
+                            }
+                            if (doList.size < MAX_DO_TIMES) {
+                                AssistChip(onClick = { pickDoTime = -1 }, label = { Text(stringResource(R.string.notif_add_time)) })
+                            }
+                        }
+                        VSpace(12.dp)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text("リマインダー", style = MaterialTheme.typography.titleSmall)
+                                Text(stringResource(R.string.notif_nudge_title), style = MaterialTheme.typography.titleSmall)
                                 Text(
-                                    reminder?.let { "毎回 ${minutesLabel(it)} ・まだ達成していない日だけ通知します" } ?: "通知しない",
+                                    reminder?.let { stringResource(R.string.notif_nudge_on, minutesLabel(it)) } ?: stringResource(R.string.notif_off),
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                             }
                             Switch(checked = reminder != null, onCheckedChange = { on ->
                                 if (on) {
-                                    reminder = 20 * 60
-                                    // つまずき防止: ask for permission right here.
+                                    reminder = 21 * 60
                                     if (!Reminders.canNotify(context)) requestNotify()
                                 } else reminder = null
                             })
                         }
                         if (reminder != null) {
-                            OutlinedButton(onClick = { pickTime = true }) { Text("時刻: ${minutesLabel(reminder ?: 0)}") }
-                            if (!notifyOk) {
-                                VSpace(6.dp)
-                                Text(
-                                    "通知が許可されていないため、リマインダーは届きません",
-                                    color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
-                                )
-                                TextButton(onClick = { requestNotify() }) { Text("通知を許可する") }
-                            }
+                            OutlinedButton(onClick = { pickTime = true }) { Text(stringResource(R.string.time_button, minutesLabel(reminder ?: 0))) }
+                        }
+                        if ((reminder != null || doList.isNotEmpty()) && !notifyOk) {
+                            VSpace(6.dp)
+                            Text(stringResource(R.string.notif_blocked), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                            TextButton(onClick = { requestNotify() }) { Text(stringResource(R.string.notif_allow)) }
                         }
                     }
 
                     if (original != null) {
                         OutlinedButton(onClick = { confirmDelete = true }, modifier = Modifier.fillMaxWidth()) {
-                            Text("この習慣を削除", color = MaterialTheme.colorScheme.error)
+                            Text(stringResource(R.string.delete_habit), color = MaterialTheme.colorScheme.error)
                         }
                     }
                 }
             }
             if (original != null && !advanced) {
-                TextButton(onClick = { confirmDelete = true }) { Text("この習慣を削除", color = MaterialTheme.colorScheme.error) }
+                TextButton(onClick = { confirmDelete = true }) { Text(stringResource(R.string.delete_habit), color = MaterialTheme.colorScheme.error) }
             }
         }
     }
 
+    pickDoTime?.let { idx ->
+        TimePickDialog(if (idx >= 0) doList.getOrElse(idx) { 8 * 60 } else 8 * 60, { pickDoTime = null }) { m ->
+            val list = doList.toMutableList()
+            if (idx >= 0 && idx < list.size) list[idx] = m else list += m
+            doTimes = list.distinct().sorted().take(MAX_DO_TIMES).joinToString(",")
+            if (!Reminders.canNotify(context)) requestNotify()
+            pickDoTime = null
+        }
+    }
     if (pickTime) {
-        TimePickDialog(reminder ?: (20 * 60), { pickTime = false }) { reminder = it; pickTime = false }
+        TimePickDialog(reminder ?: (21 * 60), { pickTime = false }) { reminder = it; pickTime = false }
     }
     if (confirmDelete && original != null) {
         ConfirmDialog(
-            title = "「${original.name}」を削除しますか？",
-            text = "これまでの記録もすべて消えます。旅行などで休むだけなら、今日画面の長押しから「一時停止」が使えます。",
-            confirm = "削除する",
+            title = stringResource(R.string.delete_title, original.name),
+            text = stringResource(R.string.delete_text),
+            confirm = stringResource(R.string.delete),
             onDismiss = { confirmDelete = false },
             onConfirm = {
                 confirmDelete = false

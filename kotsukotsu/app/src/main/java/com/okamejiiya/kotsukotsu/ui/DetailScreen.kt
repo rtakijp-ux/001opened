@@ -41,20 +41,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.okamejiiya.kotsukotsu.R
 import com.okamejiiya.kotsukotsu.data.HabitRepository
 import com.okamejiiya.kotsukotsu.domain.AppState
-import com.okamejiiya.kotsukotsu.domain.DAY_NAMES
 import com.okamejiiya.kotsukotsu.domain.GoalType
 import com.okamejiiya.kotsukotsu.domain.HabitMath
 import com.okamejiiya.kotsukotsu.domain.HabitOps
-import com.okamejiiya.kotsukotsu.domain.daysLabel
 import com.okamejiiya.kotsukotsu.domain.minutesLabel
 import java.time.LocalDate
 import java.time.YearMonth
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
-fun DetailScreen(habitId: Long, state: AppState, today: Long, onBack: () -> Unit, onEdit: () -> Unit) {
+fun DetailScreen(habitId: Long, state: AppState, today: Long, recorder: Recorder, onBack: () -> Unit, onEdit: () -> Unit, onTimer: () -> Unit) {
     val h = state.habits.firstOrNull { it.id == habitId }
     if (h == null) {
         androidx.compose.runtime.LaunchedEffect(Unit) { onBack() }
@@ -66,14 +66,15 @@ fun DetailScreen(habitId: Long, state: AppState, today: Long, onBack: () -> Unit
     var dialogDay by rememberSaveable { mutableStateOf<Long?>(null) }
     val color = h.color.asColor()
     val weekly = h.goal.type == GoalType.WEEKLY
-    val unitWord = if (weekly) "週" else "日"
+    val locale = currentLocale()
+    val shield = state.streakShield
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("${h.emoji} ${h.name}", maxLines = 1) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "戻る") } },
-                actions = { IconButton(onClick = onEdit) { Icon(Icons.Default.Edit, contentDescription = "編集") } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back)) } },
+                actions = { IconButton(onClick = onEdit) { Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.menu_edit)) } },
             )
         },
     ) { padding ->
@@ -84,17 +85,17 @@ fun DetailScreen(habitId: Long, state: AppState, today: Long, onBack: () -> Unit
             // ---- calendar
             SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { monthIndex-- }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "前の月") }
-                    Text("${month.year}年${month.monthValue}月", modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
+                    IconButton(onClick = { monthIndex-- }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.prev_month)) }
+                    Text(formatDate(month.atDay(1).toEpochDay(), locale, "yMMMM"), modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.titleMedium)
                     IconButton(
                         onClick = { monthIndex++ },
                         enabled = month.isBefore(YearMonth.from(todayDate)),
-                    ) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "次の月") }
+                    ) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.next_month)) }
                 }
                 Row {
-                    DAY_NAMES.forEach {
-                        Text(it, modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
+                    (1..7).forEach {
+                        Text(dayName(it, locale, java.time.format.TextStyle.NARROW), modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -125,7 +126,7 @@ fun DetailScreen(habitId: Long, state: AppState, today: Long, onBack: () -> Unit
                                         ).then(
                                             if (future) Modifier else Modifier.combinedClickable(
                                                 onClick = {
-                                                    if (h.goal.type == GoalType.CHECK || weekly) HabitRepository.updateHabit(h.id) { HabitOps.toggle(it, day) }
+                                                    if (h.goal.type == GoalType.CHECK || weekly) recorder.record(h.id) { HabitRepository.updateHabit(h.id) { HabitOps.toggle(it, day) } }
                                                     else dialogDay = day
                                                 },
                                                 onLongClick = { dialogDay = day },
@@ -151,48 +152,56 @@ fun DetailScreen(habitId: Long, state: AppState, today: Long, onBack: () -> Unit
                     }
                 }
                 Text(
-                    "日付をタップで付け外し（付け忘れた日もOK）。長押しでメモ",
+                    stringResource(R.string.calendar_hint),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
             // ---- stats
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatBox("いまの連続", "🔥 ${HabitMath.currentStreak(h, today)}$unitWord", Modifier.weight(1f))
-                StatBox("最長の連続", "${HabitMath.longestStreak(h, today)}$unitWord", Modifier.weight(1f))
+                StatBox(stringResource(R.string.stat_current), "🔥 " + unitText(h, HabitMath.currentStreak(h, today, shield)), Modifier.weight(1f))
+                StatBox(stringResource(R.string.stat_best), unitText(h, HabitMath.longestStreak(h, today, shield)), Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatBox("30日の達成率", HabitMath.rate30(h, today)?.let { "$it%" } ?: "—", Modifier.weight(1f))
-                StatBox("合計回数", "${HabitMath.totalDone(h)}回", Modifier.weight(1f))
+                StatBox(stringResource(R.string.stat_rate30), HabitMath.rate30(h, today)?.let { "$it%" } ?: "—", Modifier.weight(1f))
+                StatBox(stringResource(R.string.stat_total), stringResource(R.string.n_times, HabitMath.totalDone(h)), Modifier.weight(1f))
+            }
+
+            if (h.goal.type == GoalType.AMOUNT) {
+                OutlinedButton(onClick = onTimer, modifier = Modifier.fillMaxWidth()) {
+                    Text("⏱ " + stringResource(R.string.timer_open))
+                    if (!state.hasPremium(com.okamejiiya.kotsukotsu.BuildConfig.DEBUG)) { HSpace(8.dp); PremiumTag() }
+                }
             }
 
             // ---- info
             SectionCard {
-                InfoRow("始めた日", dayText(h.createdDay, JP_FULL))
-                InfoRow("目標", h.goal.label)
-                if (!weekly) InfoRow("やる曜日", daysLabel(h.days))
-                InfoRow("リマインダー", h.reminderMinutes?.let { minutesLabel(it) } ?: "なし")
-                InfoRow("状態", if (h.isPausedNow) "一時停止中" else "続けています")
+                InfoRow(stringResource(R.string.info_started), formatDate(h.createdDay, locale, "yMMMd"))
+                InfoRow(stringResource(R.string.goal_title), goalLabel(h.goal))
+                if (!weekly) InfoRow(stringResource(R.string.days_title), daysLabel(h.days))
+                InfoRow(stringResource(R.string.notif_do_title), h.doTimes.takeIf { it.isNotEmpty() }?.joinToString(" ") { minutesLabel(it) } ?: stringResource(R.string.none))
+                InfoRow(stringResource(R.string.notif_nudge_title), h.nudgeMinutes?.let { minutesLabel(it) } ?: stringResource(R.string.none))
+                InfoRow(stringResource(R.string.info_status), stringResource(if (h.isPausedNow) R.string.status_paused else R.string.status_active))
                 VSpace(6.dp)
                 OutlinedButton(onClick = {
                     HabitRepository.updateHabit(h.id) { if (it.isPausedNow) HabitOps.resume(it, today) else HabitOps.pause(it, today) }
-                }) { Text(if (h.isPausedNow) "再開する" else "一時停止する（連続は途切れません）") }
+                }) { Text(stringResource(if (h.isPausedNow) R.string.resume else R.string.pause_button)) }
             }
 
             // ---- notes (P5)
             val notes = HabitOps.notes(h)
             SectionCard {
-                Text("ふりかえりメモ", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.notes_title), style = MaterialTheme.typography.titleSmall)
                 VSpace(6.dp)
                 if (notes.isEmpty()) {
                     Text(
-                        "達成したあとに「メモを残す」から、ひとこと書けます",
+                        stringResource(R.string.notes_empty),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 } else {
                     notes.take(50).forEach { (day, note) ->
                         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                            Text(dayText(day), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(end = 10.dp))
+                            Text(formatDate(day, locale, "MMMd"), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(end = 10.dp))
                             Text(note, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                         }
                     }
@@ -210,6 +219,7 @@ fun DetailScreen(habitId: Long, state: AppState, today: Long, onBack: () -> Unit
                     val v = if (value != null) HabitOps.setValue(old, day, value) else old
                     HabitOps.setNote(v, day, note)
                 }
+                recorder.afterChange(h.id, wasDone = HabitMath.isDone(h, day), day = day)
                 dialogDay = null
             },
         )

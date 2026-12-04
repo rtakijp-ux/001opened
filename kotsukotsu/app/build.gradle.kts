@@ -59,6 +59,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Per-app language picker (Android 13+ system settings, and the in-app picker on older versions).
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -90,10 +95,14 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.2")
     implementation("androidx.core:core-ktx:1.16.0")
+    // In-app language switching (AppCompatDelegate.setApplicationLocales) that also works below Android 13
+    implementation("androidx.appcompat:appcompat:1.7.1")
     // P6: home-screen widget with tap-to-complete
     implementation("androidx.glance:glance-appwidget:1.1.1")
     // P7: Google Play Billing (one-time purchase + subscriptions, restore)
     implementation("com.android.billingclient:billing-ktx:8.0.0")
+    // Premium AI coach: on-device Gemini Nano through ML Kit GenAI Prompt API (nothing leaves the phone)
+    implementation("com.google.mlkit:genai-prompt:1.0.0-beta5")
 
     testImplementation("junit:junit:4.13.2")
     // org.json is part of Android, but the JVM unit tests need a real implementation.

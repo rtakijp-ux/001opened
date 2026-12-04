@@ -2,6 +2,11 @@ package com.okamejiiya.kotsukotsu.data
 
 import com.okamejiiya.kotsukotsu.domain.ALL_DAYS
 import com.okamejiiya.kotsukotsu.domain.AppState
+import com.okamejiiya.kotsukotsu.domain.Avatar
+import com.okamejiiya.kotsukotsu.domain.DarkMode
+import com.okamejiiya.kotsukotsu.domain.MAX_DO_TIMES
+import com.okamejiiya.kotsukotsu.domain.PraiseStyle
+import com.okamejiiya.kotsukotsu.domain.ThemeColor
 import com.okamejiiya.kotsukotsu.domain.Entry
 import com.okamejiiya.kotsukotsu.domain.Goal
 import com.okamejiiya.kotsukotsu.domain.GoalType
@@ -11,12 +16,15 @@ import com.okamejiiya.kotsukotsu.domain.Pause
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** JSON format of state.json and backups. v1 (older app) stored done days only; v2 adds goals, notes and pauses. */
+/**
+ * JSON format of state.json and backups. v1 (older app) stored done days only; v2 added goals, notes and pauses;
+ * v3 adds several "time to do it" notifications, the forgot-reminder, check times and the cheer/coach settings.
+ */
 object StateCodec {
     const val APP_ID = "kotsukotsu"
-    const val VERSION = 2
+    const val VERSION = 3
 
-    class NotOurFileException : Exception("このアプリのバックアップではありません")
+    class NotOurFileException : Exception("Not a backup of this app")
 
     /** [forBackup] leaves out purchase/test flags: those belong to the device and Google Play, not to the file. */
     fun encode(state: AppState, forBackup: Boolean = false): String {
@@ -29,6 +37,14 @@ object StateCodec {
             root.put("askReminderAfterAdd", state.askReminderAfterAdd)
         }
         root.put("dayStartHour", state.dayStartHour)
+        root.put("praiseOn", state.praiseOn)
+        root.put("confettiOn", state.confettiOn)
+        root.put("praiseStyle", state.praiseStyle.name)
+        root.put("avatar", state.avatar.name)
+        root.put("theme", state.theme.name)
+        root.put("darkMode", state.darkMode.name)
+        root.put("streakShield", state.streakShield)
+        root.put("coachGoal", state.coachGoal)
         val arr = JSONArray()
         for (h in state.habits) arr.put(encodeHabit(h))
         root.put("habits", arr)
@@ -41,7 +57,8 @@ object StateCodec {
         put("emoji", h.emoji)
         put("color", h.color)
         put("days", JSONArray(h.days.sorted()))
-        put("reminder", h.reminderMinutes ?: JSONObject.NULL)
+        put("doTimes", JSONArray(h.doTimes.sorted()))
+        put("nudge", h.nudgeMinutes ?: JSONObject.NULL)
         put("created", h.createdDay)
         put("goal", JSONObject().apply {
             put("type", h.goal.type.name)
@@ -54,6 +71,7 @@ object StateCodec {
                 put("d", day)
                 put("v", e.value)
                 if (e.note.isNotBlank()) put("n", e.note)
+                if (e.time != null) put("t", e.time)
             })
         }
         put("entries", entries)
@@ -81,15 +99,31 @@ object StateCodec {
             devPremium = root.optBoolean("devPremium", false),
             dayStartHour = root.optInt("dayStartHour", 0).coerceIn(0, 5),
             askReminderAfterAdd = root.optBoolean("askReminderAfterAdd", true),
+            praiseOn = root.optBoolean("praiseOn", true),
+            confettiOn = root.optBoolean("confettiOn", true),
+            praiseStyle = enumOr(root.optString("praiseStyle"), PraiseStyle.GENTLE),
+            avatar = enumOr(root.optString("avatar"), Avatar.HINA),
+            theme = enumOr(root.optString("theme"), ThemeColor.MATCHA),
+            darkMode = enumOr(root.optString("darkMode"), DarkMode.SYSTEM),
+            streakShield = root.optBoolean("streakShield", false),
+            coachGoal = root.optString("coachGoal").take(300),
         )
     }
 
+    private inline fun <reified E : Enum<E>> enumOr(name: String, default: E): E =
+        runCatching { enumValueOf<E>(name) }.getOrDefault(default)
+
+    private fun minutesOrNull(o: JSONObject, key: String): Int? =
+        if (!o.has(key) || o.isNull(key)) null else o.optInt(key, -1).takeIf { it in 0 until 24 * 60 }
+
     private fun decodeHabit(o: JSONObject, index: Int): Habit {
-        val name = o.optString("name").ifBlank { "習慣${index + 1}" }
+        val name = o.optString("name").ifBlank { "Habit ${index + 1}" }
         val days = o.optJSONArray("days")?.let { a -> (0 until a.length()).map { a.getInt(it) }.filter { it in 1..7 }.toSet() }
             ?.ifEmpty { ALL_DAYS } ?: ALL_DAYS
-        val reminderKey = if (o.has("reminder")) "reminder" else "reminderMinutes"
-        val reminder = if (o.isNull(reminderKey) || !o.has(reminderKey)) null else o.optInt(reminderKey, -1).takeIf { it in 0 until 24 * 60 }
+        // v1 "reminderMinutes" / v2 "reminder" were "only when not done" reminders → the forgot-reminder.
+        val nudge = minutesOrNull(o, "nudge") ?: minutesOrNull(o, "reminder") ?: minutesOrNull(o, "reminderMinutes")
+        val doTimes = o.optJSONArray("doTimes")?.let { a -> (0 until a.length()).map { a.optInt(it, -1) } }
+            ?.filter { it in 0 until 24 * 60 }?.distinct()?.sorted()?.take(MAX_DO_TIMES) ?: emptyList()
         val created = when {
             o.has("created") -> o.getLong("created")
             o.has("createdDay") -> o.getLong("createdDay")
@@ -103,7 +137,8 @@ object StateCodec {
         o.optJSONArray("entries")?.let { a ->
             for (i in 0 until a.length()) {
                 val e = a.getJSONObject(i)
-                entries[e.getLong("d")] = Entry(e.optInt("v", 1), e.optString("n"))
+                val t = if (e.has("t") && !e.isNull("t")) e.optInt("t", -1).takeIf { it in 0 until 24 * 60 } else null
+                entries[e.getLong("d")] = Entry(e.optInt("v", 1), e.optString("n"), t)
             }
         }
         // v1: "done": [epochDay, …]
@@ -125,7 +160,8 @@ object StateCodec {
             emoji = o.optString("emoji").ifBlank { HabitSuggest.emojiFor(name) },
             color = if (o.has("color")) o.getLong("color") and 0xFFFFFFFFL else HabitSuggest.colorFor(name),
             days = days,
-            reminderMinutes = reminder,
+            doTimes = doTimes,
+            nudgeMinutes = nudge,
             createdDay = createdDay,
             goal = goal,
             entries = entries,

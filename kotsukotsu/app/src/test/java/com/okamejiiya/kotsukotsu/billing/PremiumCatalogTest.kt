@@ -15,9 +15,10 @@ class PremiumCatalogTest {
         assertTrue(PremiumCatalog.hasPending(listOf(PurchaseInfo(listOf("premium_lifetime"), purchased = false, pending = true))))
     }
 
-    @Test fun planLabels() {
-        assertEquals("買い切り", PremiumCatalog.planLabel("premium_lifetime", null))
-        assertEquals("月額", PremiumCatalog.planLabel("premium", "monthly"))
-        assertEquals("年額", PremiumCatalog.planLabel("premium", "yearly"))
+    @Test fun plans() {
+        assertEquals(PremiumCatalog.Plan.LIFETIME, PremiumCatalog.plan("premium_lifetime", null))
+        assertEquals(PremiumCatalog.Plan.MONTHLY, PremiumCatalog.plan("premium", "monthly"))
+        assertEquals(PremiumCatalog.Plan.YEARLY, PremiumCatalog.plan("premium", "yearly"))
+        assertEquals(PremiumCatalog.Plan.OTHER, PremiumCatalog.plan("premium", "weekly"))
     }
 }

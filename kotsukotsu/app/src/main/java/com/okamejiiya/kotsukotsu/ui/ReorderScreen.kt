@@ -41,6 +41,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.compose.ui.res.stringResource
+import com.okamejiiya.kotsukotsu.R
 import com.okamejiiya.kotsukotsu.data.HabitRepository
 import com.okamejiiya.kotsukotsu.domain.AppState
 import kotlin.math.roundToInt
@@ -59,8 +61,8 @@ fun ReorderScreen(state: AppState, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("並べ替え") },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "戻る") } },
+                title = { Text(stringResource(R.string.menu_reorder)) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back)) } },
             )
         },
     ) { padding ->
@@ -69,7 +71,7 @@ fun ReorderScreen(state: AppState, onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(gap),
         ) {
             Text(
-                "長押ししたまま上下に動かすと順番を変えられます",
+                stringResource(R.string.reorder_hint),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             state.habits.forEachIndexed { index, h -> androidx.compose.runtime.key(h.id) {
@@ -108,10 +110,10 @@ fun ReorderScreen(state: AppState, onBack: () -> Unit) {
                     HSpace(10.dp)
                     Text(h.name, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     IconButton(onClick = { HabitRepository.move(index, index - 1) }, enabled = index > 0) {
-                        Icon(Icons.Default.KeyboardArrowUp, contentDescription = "上へ")
+                        Icon(Icons.Default.KeyboardArrowUp, contentDescription = stringResource(R.string.move_up))
                     }
                     IconButton(onClick = { HabitRepository.move(index, index + 1) }, enabled = index < state.habits.lastIndex) {
-                        Icon(Icons.Default.KeyboardArrowDown, contentDescription = "下へ")
+                        Icon(Icons.Default.KeyboardArrowDown, contentDescription = stringResource(R.string.move_down))
                     }
                 }
             } }

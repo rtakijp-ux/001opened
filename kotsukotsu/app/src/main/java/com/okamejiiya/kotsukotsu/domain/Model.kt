@@ -3,16 +3,19 @@ package com.okamejiiya.kotsukotsu.domain
 /** Free version can keep this many habits; Premium removes the limit. */
 const val FREE_HABIT_LIMIT = 5
 
+/** At most this many "time to do it" notifications per habit. */
+const val MAX_DO_TIMES = 6
+
 val ALL_DAYS: Set<Int> = (1..7).toSet()
 val WEEKDAYS: Set<Int> = (1..5).toSet()
 val WEEKEND: Set<Int> = setOf(6, 7)
 
 /**
- * P3: how a habit counts as "done" for a day.
- * - CHECK: done / not done (default, same as before)
- * - COUNT: N times a day (e.g. 1日2回)
- * - AMOUNT: a number with a unit reaches the target (e.g. 30分, 10ページ)
- * - WEEKLY: any N days a week (e.g. 週3回); streaks count in weeks
+ * How a habit counts as "done" for a day.
+ * - CHECK: done / not done (default)
+ * - COUNT: N times a day
+ * - AMOUNT: a number with a unit reaches the target (minutes, pages …)
+ * - WEEKLY: any N days a week; streaks count in weeks
  */
 enum class GoalType { CHECK, COUNT, AMOUNT, WEEKLY }
 
@@ -27,20 +30,12 @@ data class Goal(
             GoalType.CHECK, GoalType.WEEKLY -> 1
             GoalType.COUNT, GoalType.AMOUNT -> target.coerceAtLeast(1)
         }
-
-    val label: String
-        get() = when (type) {
-            GoalType.CHECK -> "やった／やらない"
-            GoalType.COUNT -> "1日${target}回"
-            GoalType.AMOUNT -> "1日${target}${unit.ifBlank { "" }}"
-            GoalType.WEEKLY -> "週${target}回"
-        }
 }
 
-/** One day's record: the amount done and an optional reflection note (P5). */
-data class Entry(val value: Int = 1, val note: String = "")
+/** One day's record: amount done, optional reflection note, and the time (minutes after midnight) it was last checked. */
+data class Entry(val value: Int = 1, val note: String = "", val time: Int? = null)
 
-/** P4: a pause period (epochDay, inclusive). end == null means still paused. */
+/** A pause period (epochDay, inclusive). end == null means still paused. */
 data class Pause(val start: Long, val end: Long? = null)
 
 data class Habit(
@@ -48,10 +43,12 @@ data class Habit(
     val name: String,
     val emoji: String,
     val color: Long,
-    /** ISO days of week, 1 = Monday … 7 = Sunday. Ignored for WEEKLY goals except for reminders. */
+    /** ISO days of week, 1 = Monday … 7 = Sunday. For WEEKLY goals only used for notifications. */
     val days: Set<Int> = ALL_DAYS,
-    /** Minutes after midnight, or null for no reminder. */
-    val reminderMinutes: Int? = null,
+    /** "Time to do it" notifications (minutes after midnight), several allowed. */
+    val doTimes: List<Int> = emptyList(),
+    /** "Did you forget?" reminder, sent only when the day's goal is not done yet. */
+    val nudgeMinutes: Int? = null,
     /** epochDay of the logical day the habit was started. */
     val createdDay: Long,
     val goal: Goal = Goal(),
@@ -60,7 +57,17 @@ data class Habit(
     val pauses: List<Pause> = emptyList(),
 ) {
     val isPausedNow: Boolean get() = pauses.any { it.end == null }
+    val hasNotifications: Boolean get() = doTimes.isNotEmpty() || nudgeMinutes != null
 }
+
+enum class PraiseStyle(val premium: Boolean) { GENTLE(false), ENERGETIC(true), BUTLER(true), COACH(true), POET(true) }
+
+/** Original cheer characters drawn by the app (no external artwork). NONE hides the avatar. */
+enum class Avatar(val premium: Boolean) { NONE(false), HINA(false), SORA(true), MOCHI(true), PIPPO(true) }
+
+enum class ThemeColor(val premium: Boolean) { MATCHA(false), SAKURA(true), OCEAN(true), SUNSET(true), LAVENDER(true), MONO(true) }
+
+enum class DarkMode { SYSTEM, LIGHT, DARK }
 
 data class AppState(
     val habits: List<Habit> = emptyList(),
@@ -68,23 +75,35 @@ data class AppState(
     val premium: Boolean = false,
     /** Debug builds only: lets testers try Premium without a purchase. */
     val devPremium: Boolean = false,
-    /** P2: the hour (0–5) when a new day starts. 2 means checks before 2:00 belong to the previous day. */
+    /** The hour (0–5) when a new day starts. */
     val dayStartHour: Int = 0,
-    /** P1: offer a reminder once after adding a habit, unless the user said not to ask again. */
+    /** Offer a reminder once after adding a habit, unless the user said not to ask again. */
     val askReminderAfterAdd: Boolean = true,
+    val praiseOn: Boolean = true,
+    val confettiOn: Boolean = true,
+    val praiseStyle: PraiseStyle = PraiseStyle.GENTLE,
+    val avatar: Avatar = Avatar.HINA,
+    val theme: ThemeColor = ThemeColor.MATCHA,
+    val darkMode: DarkMode = DarkMode.SYSTEM,
+    /** Premium: one missed planned day per week does not break a streak. */
+    val streakShield: Boolean = false,
+    /** What the user wants to achieve; given to the coach. */
+    val coachGoal: String = "",
 ) {
     fun hasPremium(debugBuild: Boolean): Boolean = premium || (debugBuild && devPremium)
 
     fun canAddHabit(debugBuild: Boolean): Boolean = hasPremium(debugBuild) || habits.size < FREE_HABIT_LIMIT
-}
 
-fun daysLabel(days: Set<Int>): String = when (days) {
-    ALL_DAYS -> "毎日"
-    WEEKDAYS -> "平日"
-    WEEKEND -> "週末"
-    else -> days.sorted().joinToString("・") { DAY_NAMES[it - 1] }
+    /** Settings fall back to free choices when Premium is not active (e.g. after a subscription ended). */
+    fun effective(debugBuild: Boolean): AppState {
+        if (hasPremium(debugBuild)) return this
+        return copy(
+            praiseStyle = if (praiseStyle.premium) PraiseStyle.GENTLE else praiseStyle,
+            avatar = if (avatar.premium) Avatar.HINA else avatar,
+            theme = if (theme.premium) ThemeColor.MATCHA else theme,
+            streakShield = false,
+        )
+    }
 }
-
-val DAY_NAMES = listOf("月", "火", "水", "木", "金", "土", "日")
 
 fun minutesLabel(minutes: Int): String = "%d:%02d".format(minutes / 60, minutes % 60)

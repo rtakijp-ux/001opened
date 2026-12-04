@@ -109,7 +109,10 @@ object HabitRepository {
         update { s -> s.copy(habits = s.habits.filterNot { it.id == id }) }
     }
 
-    fun tapToday(id: Long) = updateHabit(id) { HabitOps.tap(it, today()) }
+    /** Minutes after midnight now, stored with each check for time-of-day statistics and coaching. */
+    fun nowMinutes(): Int = LocalDateTime.now().let { it.hour * 60 + it.minute }
+
+    fun tapToday(id: Long) = updateHabit(id) { HabitOps.tap(it, today(), nowMinutes()) }
 
     fun move(from: Int, to: Int) = update { s -> s.copy(habits = HabitOps.move(s.habits, from, to)) }
 
@@ -121,6 +124,13 @@ object HabitRepository {
     /** Backup import replaces all habits. Throws for files from other apps or broken files. */
     fun importJson(text: String) {
         val imported = StateCodec.decode(text)
-        update { s -> s.copy(habits = imported.habits, dayStartHour = imported.dayStartHour) }
+        update { s ->
+            s.copy(
+                habits = imported.habits, dayStartHour = imported.dayStartHour,
+                praiseOn = imported.praiseOn, confettiOn = imported.confettiOn, praiseStyle = imported.praiseStyle,
+                avatar = imported.avatar, theme = imported.theme, darkMode = imported.darkMode,
+                streakShield = imported.streakShield, coachGoal = imported.coachGoal,
+            )
+        }
     }
 }

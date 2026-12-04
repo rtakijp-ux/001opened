@@ -19,8 +19,9 @@ class HabitMathTest {
         goal: Goal = Goal(),
         pauses: List<Pause> = emptyList(),
         reminder: Int? = null,
+        doTimes: List<Int> = emptyList(),
     ) = Habit(
-        id = 1, name = "読書", emoji = "📖", color = 0xFF000000, days = days, reminderMinutes = reminder,
+        id = 1, name = "読書", emoji = "📖", color = 0xFF000000, days = days, nudgeMinutes = reminder, doTimes = doTimes,
         createdDay = created, goal = goal, entries = done.associateWith { Entry(goal.dailyTarget) }, pauses = pauses,
     )
 
@@ -108,7 +109,7 @@ class HabitMathTest {
         assertEquals(LocalDate.ofEpochDay(mon).atTime(21, 0), HabitMath.nextReminder(h, friNight, 0))
         val monMorning = LocalDate.ofEpochDay(mon).atTime(8, 0)
         assertEquals(LocalDate.ofEpochDay(mon).atTime(21, 0), HabitMath.nextReminder(h, monMorning, 0))
-        assertNull(HabitMath.nextReminder(h.copy(reminderMinutes = null), monMorning, 0))
+        assertNull(HabitMath.nextReminder(h.copy(nudgeMinutes = null), monMorning, 0))
     }
 
     @Test fun nextReminderSkipsPausedHabit() {
@@ -120,6 +121,33 @@ class HabitMathTest {
         val now = LocalDate.ofEpochDay(mon).atTime(21, 0)
         assertTrue(HabitMath.shouldNotify(habit(reminder = 21 * 60), now, 0))
         assertFalse(HabitMath.shouldNotify(habit(reminder = 21 * 60, done = listOf(mon)), now, 0))
+    }
+
+    @Test fun nextEventMixesDoTimesAndNudge() {
+        val h = habit(reminder = 21 * 60, doTimes = listOf(18 * 60, 7 * 60))
+        val morning = LocalDate.ofEpochDay(mon).atTime(6, 0)
+        assertEquals(HabitMath.NotifyEvent(LocalDate.ofEpochDay(mon).atTime(7, 0), HabitMath.NotifyKind.DO), HabitMath.nextEvent(h, morning, 0))
+        val evening = LocalDate.ofEpochDay(mon).atTime(19, 0)
+        assertEquals(HabitMath.NotifyEvent(LocalDate.ofEpochDay(mon).atTime(21, 0), HabitMath.NotifyKind.NUDGE), HabitMath.nextEvent(h, evening, 0))
+        val night = LocalDate.ofEpochDay(mon).atTime(22, 0)
+        assertEquals(LocalDate.ofEpochDay(mon + 1).atTime(7, 0), HabitMath.nextEvent(h, night, 0)!!.at)
+    }
+
+    @Test fun sameMinutePrefersNudge() {
+        val h = habit(reminder = 20 * 60, doTimes = listOf(20 * 60))
+        assertEquals(HabitMath.NotifyKind.NUDGE, HabitMath.nextEvent(h, LocalDate.ofEpochDay(mon).atTime(8, 0), 0)!!.kind)
+    }
+
+    @Test fun shieldForgivesOneMissPerWeek() {
+        // Mon(mon-7)…Sun(mon-1): missed Wednesday only.
+        val done = (mon - 7..mon - 1).filter { it != mon - 5 }
+        val h = habit(done = done, created = mon - 7)
+        assertEquals(4, HabitMath.currentStreak(h, mon))
+        assertEquals(6, HabitMath.currentStreak(h, mon, shield = true))
+        assertEquals(6, HabitMath.longestStreak(h, mon, shield = true))
+        // Two misses in the same week (Wed, Fri): Fri is forgiven, Wed breaks it → Sun, Sat, Thu.
+        val two = habit(done = done.filter { it != mon - 3 }, created = mon - 7)
+        assertEquals(3, HabitMath.currentStreak(two, mon, shield = true))
     }
 
     @Test fun heatmapShape() {

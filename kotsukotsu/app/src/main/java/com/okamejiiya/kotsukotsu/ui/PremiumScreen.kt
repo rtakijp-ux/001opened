@@ -30,16 +30,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.okamejiiya.kotsukotsu.BuildConfig
+import com.okamejiiya.kotsukotsu.R
 import com.okamejiiya.kotsukotsu.billing.BillingManager
+import com.okamejiiya.kotsukotsu.billing.PremiumCatalog
 import com.okamejiiya.kotsukotsu.data.HabitRepository
 import com.okamejiiya.kotsukotsu.domain.AppState
+import com.okamejiiya.kotsukotsu.domain.Avatar
 import com.okamejiiya.kotsukotsu.domain.FREE_HABIT_LIMIT
 
-/** P7: purchase buttons (Play Billing) and "購入を復元". The test switch only exists in debug builds. */
+/** Purchase buttons (Play Billing), restore, and what Premium includes. The test switch only exists in debug builds. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PremiumScreen(state: AppState, billing: BillingManager, onBack: () -> Unit) {
@@ -52,8 +56,8 @@ fun PremiumScreen(state: AppState, billing: BillingManager, onBack: () -> Unit) 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("⭐ プレミアム") },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "戻る") } },
+                title = { Text("⭐ " + stringResource(R.string.premium)) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
             )
         },
     ) { padding ->
@@ -62,36 +66,36 @@ fun PremiumScreen(state: AppState, billing: BillingManager, onBack: () -> Unit) 
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SectionCard {
-                if (state.premium) {
-                    Text("プレミアムは有効です 🎉", style = MaterialTheme.typography.titleLarge)
-                    Text("ご購入ありがとうございます。", style = MaterialTheme.typography.bodyMedium)
-                } else {
-                    Text("無料版は習慣${FREE_HABIT_LIMIT}個まで", style = MaterialTheme.typography.titleLarge)
-                    Text("機能はすべて使えます。プレミアムにすると次のことができます。", style = MaterialTheme.typography.bodyMedium)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        if (state.premium) {
+                            Text(stringResource(R.string.premium_active), style = MaterialTheme.typography.titleLarge)
+                            Text(stringResource(R.string.premium_thanks), style = MaterialTheme.typography.bodyMedium)
+                        } else {
+                            Text(stringResource(R.string.premium_free_title, FREE_HABIT_LIMIT), style = MaterialTheme.typography.titleLarge)
+                            Text(stringResource(R.string.premium_free_text), style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                    AvatarView(Avatar.SORA, Mood.CHEER, 72.dp)
                 }
                 VSpace(8.dp)
-                listOf("習慣を無制限に追加", "今後追加するテーマや詳しい統計", "開発の応援").forEach {
-                    Text("✓ $it", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 2.dp))
+                listOf(
+                    R.string.pf_unlimited, R.string.pf_coach, R.string.pf_avatars, R.string.pf_praise, R.string.pf_themes,
+                    R.string.pf_stats, R.string.pf_shield, R.string.pf_timer, R.string.pf_csv, R.string.pf_support,
+                ).forEach {
+                    Text("✓ " + stringResource(it), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 2.dp))
                 }
             }
 
             if (!state.premium) {
                 if (offers.isEmpty()) {
-                    SectionCard {
-                        Text(
-                            "いまは購入できません。Google Play で公開され、ストアに商品が登録されると、ここに価格が表示されます。",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
+                    SectionCard { Text(stringResource(R.string.premium_not_ready), style = MaterialTheme.typography.bodyMedium) }
                 } else {
                     offers.forEach { offer ->
-                        Button(
-                            onClick = { context.findActivity()?.let { billing.launch(it, offer) } },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
+                        Button(onClick = { context.findActivity()?.let { billing.launch(it, offer) } }, modifier = Modifier.fillMaxWidth()) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("${offer.label}  ${offer.price}", fontSize = 16.sp)
-                                if (offer.basePlanId != null) Text("いつでも解約できます", fontSize = 11.sp)
+                                Text(stringResource(planLabel(offer.plan)) + "  " + offer.price, fontSize = 16.sp)
+                                if (offer.basePlanId != null) Text(stringResource(R.string.premium_cancel_anytime), fontSize = 11.sp)
                             }
                         }
                     }
@@ -99,32 +103,29 @@ fun PremiumScreen(state: AppState, billing: BillingManager, onBack: () -> Unit) 
             }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = { billing.restore() }, enabled = !busy) { Text("購入を復元") }
+                OutlinedButton(onClick = { billing.restore() }, enabled = !busy) { Text(stringResource(R.string.premium_restore)) }
                 if (busy) {
                     HSpace(12.dp)
                     CircularProgressIndicator(Modifier.padding(4.dp))
                 }
             }
-            Text(
-                "機種変更や再インストールのあとは「購入を復元」を押してください。同じ Google アカウントの購入を確認します。",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
+            Text(stringResource(R.string.premium_restore_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            message?.let { m ->
+                Text(if (m.arg != null) stringResource(m.res, m.arg) else stringResource(m.res),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+            }
 
             TextButton(onClick = {
                 val uri = Uri.parse("https://play.google.com/store/account/subscriptions?package=${context.packageName}")
                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
-            }) { Text("定期購入の管理・解約（Google Play）") }
+            }) { Text(stringResource(R.string.premium_manage)) }
 
             if (BuildConfig.DEBUG) {
                 SectionCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("開発・テスト用", style = MaterialTheme.typography.titleSmall)
-                            Text(
-                                "デバッグ版だけに出るスイッチです。購入せずにプレミアムの動きを試せます（公開版には出ません）。",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
+                            Text(stringResource(R.string.dev_title), style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(R.string.dev_text), style = MaterialTheme.typography.bodySmall)
                         }
                         Switch(checked = state.devPremium, onCheckedChange = { on -> HabitRepository.update { it.copy(devPremium = on) } })
                     }
@@ -132,4 +133,11 @@ fun PremiumScreen(state: AppState, billing: BillingManager, onBack: () -> Unit) 
             }
         }
     }
+}
+
+fun planLabel(p: PremiumCatalog.Plan): Int = when (p) {
+    PremiumCatalog.Plan.LIFETIME -> R.string.plan_lifetime
+    PremiumCatalog.Plan.YEARLY -> R.string.plan_yearly
+    PremiumCatalog.Plan.MONTHLY -> R.string.plan_monthly
+    PremiumCatalog.Plan.OTHER -> R.string.plan_other
 }

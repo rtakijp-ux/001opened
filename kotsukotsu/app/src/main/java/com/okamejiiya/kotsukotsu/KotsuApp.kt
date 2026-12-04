@@ -11,6 +11,6 @@ class KotsuApp : Application() {
     override fun onCreate() {
         super.onCreate()
         HabitRepository.init(this)
-        Reminders.createChannel(this)
+        Reminders.createChannels(this)
     }
 }

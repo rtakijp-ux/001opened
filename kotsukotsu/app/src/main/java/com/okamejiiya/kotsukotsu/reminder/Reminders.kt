@@ -19,26 +19,40 @@ import com.okamejiiya.kotsukotsu.domain.AppState
 import com.okamejiiya.kotsukotsu.domain.GoalType
 import com.okamejiiya.kotsukotsu.domain.Habit
 import com.okamejiiya.kotsukotsu.domain.HabitMath
+import com.okamejiiya.kotsukotsu.domain.HabitMath.NotifyKind
+import com.okamejiiya.kotsukotsu.domain.HabitOps
 import java.time.LocalDateTime
 import java.time.ZoneId
 
 /**
- * Reminders use AlarmManager.setAndAllowWhileIdle (no exact-alarm permission), so they may arrive a few minutes late.
- * They are re-registered after every change, on boot, after app updates and on time/time-zone changes.
+ * Two kinds of notifications, each on its own channel so they can be tuned in the system settings:
+ * - "time to do it" (DO): any number of times per habit
+ * - "did you forget?" (NUDGE): one time per habit, only when the day's goal is not done
+ * Each habit has one pending alarm for its next event. AlarmManager.setAndAllowWhileIdle is used (no exact-alarm
+ * permission), so notifications may arrive a few minutes late. Alarms are re-registered after every change,
+ * on boot, after app updates and on time / time-zone changes.
  */
 object Reminders {
-    const val CHANNEL_ID = "reminders"
-    const val ACTION_REMIND = "com.okamejiiya.kotsukotsu.REMIND"
+    const val CHANNEL_DO = "do_time"
+    const val CHANNEL_NUDGE = "reminders"
+    const val ACTION_FIRE = "com.okamejiiya.kotsukotsu.FIRE"
     const val ACTION_DONE = "com.okamejiiya.kotsukotsu.DONE"
+    const val ACTION_SNOOZE = "com.okamejiiya.kotsukotsu.SNOOZE"
+    const val ACTION_SNOOZE_FIRE = "com.okamejiiya.kotsukotsu.SNOOZE_FIRE"
     const val EXTRA_ID = "habitId"
+    const val EXTRA_KIND = "kind"
+    const val SNOOZE_MINUTES = 10
 
     fun requestCode(id: Long): Int = (id xor (id ushr 32)).toInt()
+    private fun snoozeCode(id: Long): Int = requestCode(id) xor 0x5A5A0000
 
-    fun createChannel(context: Context) {
+    fun createChannels(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
-        val ch = NotificationChannel(CHANNEL_ID, "習慣のリマインダー", NotificationManager.IMPORTANCE_DEFAULT)
-        ch.description = "まだ達成していない習慣を、指定した時刻にお知らせします"
-        nm.createNotificationChannel(ch)
+        val doCh = NotificationChannel(CHANNEL_DO, context.getString(R.string.channel_do), NotificationManager.IMPORTANCE_HIGH)
+        doCh.description = context.getString(R.string.channel_do_desc)
+        val nudge = NotificationChannel(CHANNEL_NUDGE, context.getString(R.string.channel_nudge), NotificationManager.IMPORTANCE_DEFAULT)
+        nudge.description = context.getString(R.string.channel_nudge_desc)
+        nm.createNotificationChannels(listOf(doCh, nudge))
     }
 
     fun canNotify(context: Context): Boolean {
@@ -48,27 +62,33 @@ object Reminders {
         return context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
     }
 
-    private fun remindIntent(context: Context, id: Long): PendingIntent {
-        val i = Intent(context, ReminderReceiver::class.java).setAction(ACTION_REMIND).putExtra(EXTRA_ID, id)
-        return PendingIntent.getBroadcast(
-            context, requestCode(id), i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
+    private fun fireIntent(context: Context, id: Long, kind: NotifyKind?): PendingIntent {
+        val i = Intent(context, ReminderReceiver::class.java).setAction(ACTION_FIRE).putExtra(EXTRA_ID, id)
+        if (kind != null) i.putExtra(EXTRA_KIND, kind.name)
+        return PendingIntent.getBroadcast(context, requestCode(id), i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
     fun schedule(context: Context, h: Habit, dayStartHour: Int) {
         val am = context.getSystemService(AlarmManager::class.java)
-        val pi = remindIntent(context, h.id)
-        val next = HabitMath.nextReminder(h, LocalDateTime.now(), dayStartHour)
+        val next = HabitMath.nextEvent(h, LocalDateTime.now(), dayStartHour)
         if (next == null) {
-            am.cancel(pi)
+            am.cancel(fireIntent(context, h.id, null))
             return
         }
-        val millis = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pi)
+        val millis = next.at.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, fireIntent(context, h.id, next.kind))
+    }
+
+    fun snooze(context: Context, id: Long) {
+        val am = context.getSystemService(AlarmManager::class.java)
+        val i = Intent(context, ReminderReceiver::class.java).setAction(ACTION_SNOOZE_FIRE).putExtra(EXTRA_ID, id)
+            .putExtra(EXTRA_KIND, NotifyKind.DO.name)
+        val pi = PendingIntent.getBroadcast(context, snoozeCode(id), i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + SNOOZE_MINUTES * 60_000L, pi)
     }
 
     fun cancel(context: Context, id: Long) {
-        context.getSystemService(AlarmManager::class.java).cancel(remindIntent(context, id))
+        context.getSystemService(AlarmManager::class.java).cancel(fireIntent(context, id, null))
         context.getSystemService(NotificationManager::class.java).cancel(requestCode(id))
     }
 
@@ -76,67 +96,76 @@ object Reminders {
         for (h in state.habits) schedule(context, h, state.dayStartHour)
     }
 
-    fun showReminder(context: Context, h: Habit) {
+    fun show(context: Context, h: Habit, kind: NotifyKind) {
         if (!canNotify(context)) return
+        val code = requestCode(h.id)
         val open = PendingIntent.getActivity(
-            context, requestCode(h.id),
+            context, code,
             Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val done = PendingIntent.getBroadcast(
-            context, requestCode(h.id),
-            Intent(context, ReminderReceiver::class.java).setAction(ACTION_DONE).putExtra(EXTRA_ID, h.id),
+        fun action(a: String, extraCode: Int) = PendingIntent.getBroadcast(
+            context, code xor extraCode,
+            Intent(context, ReminderReceiver::class.java).setAction(a).putExtra(EXTRA_ID, h.id),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val actionLabel = when (h.goal.type) {
-            GoalType.COUNT -> "1回やった"
-            GoalType.AMOUNT -> "目標まで達成"
-            else -> "達成した"
+        val doneLabel = when (h.goal.type) {
+            GoalType.COUNT -> context.getString(R.string.action_plus_one)
+            GoalType.AMOUNT -> context.getString(R.string.action_fill)
+            else -> context.getString(R.string.action_done)
         }
-        val n = NotificationCompat.Builder(context, CHANNEL_ID)
+        val text = when (kind) {
+            NotifyKind.DO -> context.getString(R.string.notif_do_text)
+            NotifyKind.NUDGE -> context.getString(R.string.notif_nudge_text)
+        }
+        val n = NotificationCompat.Builder(context, if (kind == NotifyKind.DO) CHANNEL_DO else CHANNEL_NUDGE)
             .setSmallIcon(R.drawable.ic_stat_habit)
             .setContentTitle("${h.emoji} ${h.name}")
-            .setContentText("今日はまだ記録がありません。コツコツいきましょう")
+            .setContentText(text)
             .setContentIntent(open)
             .setAutoCancel(true)
-            .addAction(0, actionLabel, done)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .addAction(0, doneLabel, action(ACTION_DONE, 0x0100))
+            .addAction(0, context.getString(R.string.action_snooze, SNOOZE_MINUTES), action(ACTION_SNOOZE, 0x0200))
             .build()
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
-        context.getSystemService(NotificationManager::class.java).notify(requestCode(h.id), n)
+        context.getSystemService(NotificationManager::class.java).notify(code, n)
     }
 }
 
-/** Fires at reminder time, and handles the notification's "達成した" button without opening the app. */
+/** Fires notifications and handles the notification buttons without opening the app. */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         HabitRepository.init(context)
         val id = intent.getLongExtra(Reminders.EXTRA_ID, -1L)
         val state = HabitRepository.state.value
         val habit = state.habits.firstOrNull { it.id == id } ?: return
+        val nm = context.getSystemService(android.app.NotificationManager::class.java)
         when (intent.action) {
-            Reminders.ACTION_REMIND -> {
-                if (HabitMath.shouldNotify(habit, LocalDateTime.now(), state.dayStartHour)) {
-                    Reminders.showReminder(context, habit)
-                }
-                Reminders.schedule(context, habit, state.dayStartHour)
+            Reminders.ACTION_FIRE, Reminders.ACTION_SNOOZE_FIRE -> {
+                val kind = runCatching { NotifyKind.valueOf(intent.getStringExtra(Reminders.EXTRA_KIND) ?: "") }.getOrDefault(NotifyKind.NUDGE)
+                if (HabitMath.shouldNotify(habit, LocalDateTime.now(), state.dayStartHour)) Reminders.show(context, habit, kind)
+                if (intent.action == Reminders.ACTION_FIRE) Reminders.schedule(context, habit, state.dayStartHour)
             }
             Reminders.ACTION_DONE -> {
                 val today = HabitRepository.today()
+                val now = HabitRepository.nowMinutes()
                 HabitRepository.updateHabit(id) { h ->
-                    when (h.goal.type) {
-                        GoalType.COUNT -> com.okamejiiya.kotsukotsu.domain.HabitOps.setValue(h, today, HabitMath.value(h, today) + 1)
-                        else -> com.okamejiiya.kotsukotsu.domain.HabitOps.setValue(h, today, maxOf(h.goal.dailyTarget, HabitMath.value(h, today)))
-                    }
+                    if (h.goal.type == GoalType.COUNT) HabitOps.add(h, today, 1, now) else HabitOps.complete(h, today, now)
                 }
-                context.getSystemService(android.app.NotificationManager::class.java).cancel(Reminders.requestCode(id))
+                nm.cancel(Reminders.requestCode(id))
+            }
+            Reminders.ACTION_SNOOZE -> {
+                Reminders.snooze(context, id)
+                nm.cancel(Reminders.requestCode(id))
             }
         }
     }
 }
 
-/** Re-registers reminders after boot, app updates and clock / time-zone changes. */
+/** Re-registers notifications after boot, app updates and clock / time-zone changes. */
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         HabitRepository.init(context)

@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.LocalContext
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.actionParametersOf
 import androidx.glance.action.actionStartActivity
@@ -36,6 +37,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.okamejiiya.kotsukotsu.MainActivity
+import com.okamejiiya.kotsukotsu.R
 import com.okamejiiya.kotsukotsu.data.HabitRepository
 import com.okamejiiya.kotsukotsu.domain.AppState
 import com.okamejiiya.kotsukotsu.domain.GoalType
@@ -55,6 +57,7 @@ class TodayWidget : GlanceAppWidget() {
 
     @Composable
     private fun Content(state: AppState) {
+        val ctx = LocalContext.current
         val today = HabitMath.logicalDay(LocalDateTime.now(), state.dayStartHour)
         val (done, total) = HabitMath.dayProgress(state.habits, today)
         val remaining = state.habits.filter { HabitMath.isPlannedToday(it, today) && !HabitMath.isDone(it, today) }
@@ -67,7 +70,7 @@ class TodayWidget : GlanceAppWidget() {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "今日の習慣",
+                    ctx.getString(R.string.widget_title),
                     style = TextStyle(color = GlanceTheme.colors.onSurface, fontWeight = FontWeight.Bold, fontSize = 14.sp),
                 )
                 Spacer(GlanceModifier.width(8.dp))
@@ -79,12 +82,12 @@ class TodayWidget : GlanceAppWidget() {
             Spacer(GlanceModifier.height(6.dp))
             when {
                 state.habits.isEmpty() -> Text(
-                    "タップして最初の習慣を追加",
+                    ctx.getString(R.string.widget_empty),
                     modifier = GlanceModifier.clickable(actionStartActivity<MainActivity>()),
                     style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
                 )
                 remaining.isEmpty() -> Text(
-                    if (total > 0) "すべて達成！🎉" else "今日はお休みの日です",
+                    if (total > 0) ctx.getString(R.string.widget_all_done) else ctx.getString(R.string.widget_rest_day),
                     style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 14.sp),
                 )
                 else -> LazyColumn {
@@ -122,16 +125,16 @@ class TodayWidget : GlanceAppWidget() {
     }
 }
 
-/** Widget tap: CHECK/WEEKLY are marked done, COUNT adds one, AMOUNT is filled up to the target. */
+/** Widget tap (P6): CHECK/WEEKLY are marked done, COUNT adds one, AMOUNT is filled up to the target. */
 class MarkDoneAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
         HabitRepository.init(context)
         val id = parameters[TodayWidget.HabitIdKey] ?: return
         val today = HabitRepository.today()
+        val now = HabitRepository.nowMinutes()
         HabitRepository.updateHabit(id) { h ->
-            val v = HabitMath.value(h, today)
-            val next = if (h.goal.type == GoalType.COUNT) v + 1 else maxOf(v, h.goal.dailyTarget)
-            com.okamejiiya.kotsukotsu.domain.HabitOps.setValue(h, today, next)
+            if (h.goal.type == GoalType.COUNT) com.okamejiiya.kotsukotsu.domain.HabitOps.add(h, today, 1, now)
+            else com.okamejiiya.kotsukotsu.domain.HabitOps.complete(h, today, now)
         }
         TodayWidget().updateAll(context)
     }

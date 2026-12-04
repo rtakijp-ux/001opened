@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kotsu Habits</string>
+    <string name="widget_name">Heutige Gewohnheiten</string>
+    <string name="widget_description">Deine offenen Gewohnheiten für heute. Tippe auf eine, um sie abzuhaken.</string>
+    <string name="widget_title">Heute</string>
+    <string name="widget_empty">Tippe, um deine erste Gewohnheit hinzuzufügen</string>
+    <string name="widget_all_done">Alles erledigt! 🎉</string>
+    <string name="widget_rest_day">Heute ist Ruhetag</string>
+    <string name="channel_do">Zeit dafür</string>
+    <string name="channel_do_desc">Benachrichtigungen zu den Uhrzeiten, die du für jede Gewohnheit festlegst</string>
+    <string name="channel_nudge">Erinnerungen bei Vergessen</string>
+    <string name="channel_nudge_desc">Nur, wenn die Gewohnheit an dem Tag noch nicht erledigt ist</string>
+    <string name="notif_do_text">Es ist so weit! Ein kleiner Schritt hält deine Serie am Leben.</string>
+    <string name="notif_nudge_text">Heute noch nicht eingetragen. Es ist noch Zeit!</string>
+    <string name="action_done">Erledigt</string>
+    <string name="action_plus_one">+1</string>
+    <string name="action_fill">Ziel erreicht</string>
+    <string name="action_snooze">In %1$d Min.</string>
+    <string name="billing_connect_failed_detail">Keine Verbindung zu Google Play. Prüfe dein Netzwerk und die Anmeldung im Play Store.</string>
+    <string name="billing_connect_failed">Keine Verbindung zu Google Play</string>
+    <string name="billing_launch_failed">Kaufbildschirm konnte nicht geöffnet werden (%1$d)</string>
+    <string name="billing_check_failed">Deine Käufe konnten nicht geprüft werden. Bitte versuche es später erneut.</string>
+    <string name="billing_purchase_failed">Der Kauf wurde nicht abgeschlossen (%1$d)</string>
+    <string name="billing_restored">Premium wiederhergestellt. Danke!</string>
+    <string name="billing_thanks">Danke! Premium ist jetzt aktiv.</string>
+    <string name="billing_pending">Warte auf den Abschluss der Zahlung. Premium startet danach.</string>
+    <string name="billing_not_found">Für dieses Google-Konto wurde kein Kauf gefunden.</string>
+    <string name="ring_done">erledigt</string>
+    <string name="days_every">Jeden Tag</string>
+    <string name="days_weekdays">Werktags</string>
+    <string name="days_weekend">Am Wochenende</string>
+    <string name="goal_check">Erledigt / nicht erledigt</string>
+    <string name="goal_count_label">%1$d-mal am Tag</string>
+    <string name="goal_amount_label">%1$d %2$s am Tag</string>
+    <string name="goal_weekly_label">%1$d Tage pro Woche</string>
+    <string name="streak_days">%1$d Tage in Folge</string>
+    <string name="streak_weeks">%1$d Wochen in Folge</string>
+    <string name="n_days">%1$d Tage</string>
+    <string name="n_weeks">%1$d Wochen</string>
+    <string name="n_times">%1$d-mal</string>
+    <string name="premium_tag">Premium</string>
+    <string name="heatmap_less">Weniger</string>
+    <string name="heatmap_more">Mehr</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="save">Speichern</string>
+    <string name="close">Schließen</string>
+    <string name="back">Zurück</string>
+    <string name="delete">Löschen</string>
+    <string name="remove">Entfernen</string>
+    <string name="none">Keine</string>
+    <string name="resume">Fortsetzen</string>
+    <string name="offer_title">Um %1$s erinnern?</string>
+    <string name="offer_text">Nur an Tagen, an denen „%1$s“ noch nicht erledigt ist.</string>
+    <string name="offer_change_time">Uhrzeit ändern (jetzt %1$s)</string>
+    <string name="offer_never">Nicht mehr fragen</string>
+    <string name="offer_yes">Erinnere mich</string>
+    <string name="offer_no">Nein danke</string>
+    <string name="record_value_amount">Menge (Ziel %1$d %2$s)</string>
+    <string name="record_value_count">Anzahl (Ziel %1$d)</string>
+    <string name="record_note">Kurze Notiz (optional)</string>
+    <string name="snack_memo">Notiz hinzufügen</string>
+    <string name="snack_recorded">Eingetragen</string>
+    <string name="day_start_note">Bis %1$d:00 Uhr zählen Einträge für den Vortag</string>
+    <string name="today_title">Heutige Gewohnheiten</string>
+    <string name="today_none">Heute ist nichts geplant</string>
+    <string name="today_all_done">Alle Gewohnheiten für heute sind erledigt! 🎉</string>
+    <string name="today_left">Noch %1$d</string>
+    <string name="today_beginner">Heute reicht es, einfach abzuhaken. Serien und Diagramme wachsen mit der Zeit.</string>
+    <string name="today_rest_section">Ruhetag (trotzdem machen ist ein Bonus)</string>
+    <string name="today_paused_section">Pausiert (Serien bleiben erhalten)</string>
+    <string name="add_habit">Gewohnheit hinzufügen</string>
+    <string name="edit_habit">Gewohnheit bearbeiten</string>
+    <string name="free_limit_note">Die kostenlose Version erlaubt bis zu %1$d Gewohnheiten. ⭐ Premium hebt das Limit auf.</string>
+    <string name="long_press_hint">Halte eine Gewohnheit gedrückt, um sie zu verschieben, zu pausieren oder eine Notiz hinzuzufügen.</string>
+    <string name="limit_title">Kostenlos: bis zu %1$d Gewohnheiten</string>
+    <string name="limit_text">Mit ⭐ Premium kannst du beliebig viele Gewohnheiten hinzufügen.</string>
+    <string name="limit_see_premium">Premium ansehen</string>
+    <string name="empty_title">Wähle deine erste Gewohnheit</string>
+    <string name="empty_text">Tippe auf eine, um sie sofort hinzuzufügen. Name und Tage kannst du später ändern.</string>
+    <string name="empty_custom">Eigene erstellen</string>
+    <string name="progress_count">%1$d/%2$d-mal</string>
+    <string name="progress_amount">%1$d/%2$d %3$s</string>
+    <string name="progress_week">Diese Woche %1$d/%2$d</string>
+    <string name="cd_done">Erledigt (tippen zum Rückgängigmachen)</string>
+    <string name="menu_note">Notiz hinzufügen</string>
+    <string name="menu_reorder">Reihenfolge ändern</string>
+    <string name="menu_pause">Pausieren (Reise usw.)</string>
+    <string name="menu_edit">Bearbeiten</string>
+    <string name="unit_default">Min.</string>
+    <string name="name_hint">Name (z. B. 10 Min. lesen)</string>
+    <string name="easy_note">Wird als tägliche Gewohnheit gespeichert. Symbol und Farbe werden passend zum Namen gewählt.</string>
+    <string name="advanced_close">Detaileinstellungen schließen</string>
+    <string name="advanced_open">Weitere Einstellungen (Tage, Ziel, Symbol, Benachrichtigungen)</string>
+    <string name="goal_title">Ziel</string>
+    <string name="goal_count">N-mal am Tag</string>
+    <string name="goal_amount">Menge (Min., Seiten)</string>
+    <string name="goal_weekly">N Tage pro Woche</string>
+    <string name="per_week">pro Woche</string>
+    <string name="per_day">pro Tag</string>
+    <string name="unit">Einheit</string>
+    <string name="times_suffix">-mal</string>
+    <string name="weekly_note">Beliebige %1$d Tage pro Woche. Serien zählen in Wochen.</string>
+    <string name="days_title_weekly">Tage für Benachrichtigungen</string>
+    <string name="days_title">Tage</string>
+    <string name="days_required">Wähle mindestens einen Tag</string>
+    <string name="icon">Symbol</string>
+    <string name="color">Farbe</string>
+    <string name="delete_habit">Diese Gewohnheit löschen</string>
+    <string name="notif_do_title">Zeit dafür</string>
+    <string name="notif_do_desc">Benachrichtigung zu diesen Uhrzeiten. Füge so viele hinzu, wie du brauchst.</string>
+    <string name="notif_add_time">+ Uhrzeit hinzufügen</string>
+    <string name="notif_nudge_title">Erinnerung bei Vergessen</string>
+    <string name="notif_nudge_on">Um %1$s, nur wenn noch nicht erledigt</string>
+    <string name="notif_off">Aus</string>
+    <string name="time_button">Uhrzeit: %1$s</string>
+    <string name="notif_blocked">Benachrichtigungen sind deaktiviert, daher kommen keine Erinnerungen an.</string>
+    <string name="notif_allow">Benachrichtigungen erlauben</string>
+    <string name="delete_title">„%1$s“ löschen?</string>
+    <string name="delete_text">Alle Einträge werden ebenfalls gelöscht. Für eine Pause halte sie auf dem Heute-Bildschirm gedrückt und wähle „Pausieren“.</string>
+    <string name="prev_month">Vorheriger Monat</string>
+    <string name="next_month">Nächster Monat</string>
+    <string name="calendar_hint">Tippe auf einen Tag, um ihn abzuhaken oder zurückzunehmen (auch vergessene Tage). Gedrückt halten für eine Notiz.</string>
+    <string name="stat_current">Aktuelle Serie</string>
+    <string name="stat_best">Beste Serie</string>
+    <string name="stat_rate30">30-Tage-Quote</string>
+    <string name="stat_total">Gesamt</string>
+    <string name="timer_open">Fokus-Timer</string>
+    <string name="info_started">Begonnen</string>
+    <string name="info_status">Status</string>
+    <string name="status_paused">Pausiert</string>
+    <string name="status_active">Aktiv</string>
+    <string name="pause_button">Pausieren (Serie bleibt erhalten)</string>
+    <string name="notes_title">Notizen zum Rückblick</string>
+    <string name="notes_empty">Tippe nach dem Erledigen auf „Notiz hinzufügen“, um eine Zeile zu schreiben.</string>
+    <string name="tab_today">Heute</string>
+    <string name="tab_calendar">Kalender</string>
+    <string name="tab_records">Verlauf</string>
+    <string name="tab_settings">Einstellungen</string>
+    <string name="calendar_empty">Füge zuerst eine Gewohnheit hinzu.</string>
+    <string name="calendar_all">Alle</string>
+    <string name="calendar_all_hint">Tippe auf einen Tag, um jede Gewohnheit abzuhaken.</string>
+    <string name="calendar_single_hint">Tippe auf einen Tag, um ihn abzuhaken oder zurückzunehmen.</string>
+    <string name="calendar_month_done">Diesen Monat erledigt</string>
+    <string name="calendar_month_rate">Quote diesen Monat</string>
+    <string name="calendar_rest">Ruhetag</string>
+    <string name="records_wait_title">Diagramme erscheinen, sobald Einträge da sind</string>
+    <string name="records_wait_text">Nach etwa 3 Tagen siehst du deine Wochenquote, eine Heatmap und die Serien jeder Gewohnheit.</string>
+    <string name="records_week_rate">Diese Woche</string>
+    <string name="records_total">Einträge insgesamt</string>
+    <string name="records_up">%1$d Punkte mehr als letzte Woche. Super!</string>
+    <string name="records_down">%1$d Punkte weniger als letzte Woche. Schritt für Schritt.</string>
+    <string name="records_15weeks">Letzte 15 Wochen</string>
+    <string name="records_per_habit">Nach Gewohnheit</string>
+    <string name="best_short">Bestwert %1$s</string>
+    <string name="rate30_short">30 T. %1$s</string>
+    <string name="coach_title">Coach</string>
+    <string name="stats_title">Detaillierte Statistik</string>
+    <string name="badges_title">Abzeichen %1$d/%2$d</string>
+    <string name="badge_first">Erster Eintrag</string>
+    <string name="badge_streak">%1$d in Folge</string>
+    <string name="badge_total">%1$d Einträge</string>
+    <string name="badge_perfect_week">Perfekte Woche</string>
+    <string name="badge_notes">%1$d Notizen</string>
+    <string name="badge_early">%1$d vor 7 Uhr</string>
+    <string name="badge_multi">%1$d Gewohnheiten gleichzeitig</string>
+    <string name="stats_weekday">Nach Wochentag</string>
+    <string name="stats_weekday_note" formatted="false">Quote der letzten 12 Wochen (%)</string>
+    <string name="stats_time">Tageszeit</string>
+    <string name="stats_time_note">Wann du einträgst (3-Stunden-Blöcke, Anzahl der Einträge)</string>
+    <string name="stats_months" formatted="false">Monatsquote (%)</string>
+    <string name="stats_habits">Letzte 90 Tage nach Gewohnheit</string>
+    <string name="stats_since">seit %1$s</string>
+    <string name="stats_usual_time">meist um %1$s</string>
+    <string name="rate90_short">90 T. %1$s</string>
+    <string name="coach_hello">Hallo! Machen wir weiter, Schritt für Schritt.</string>
+    <string name="coach_tips">Tipps aus deinem Verlauf</string>
+    <string name="coach_tips_more_soon">Mit mehr Einträgen erscheinen mehr Tipps.</string>
+    <string name="coach_more_premium">%1$d weitere Tipps ansehen</string>
+    <string name="coach_ai_title">KI-Coach (auf dem Gerät)</string>
+    <string name="coach_ai_desc">Gemini Nano auf deinem Handy schreibt persönliches Coaching aus deinem Verlauf und deinem Ziel. Es wird nichts gesendet.</string>
+    <string name="coach_goal_label">Dein Ziel</string>
+    <string name="coach_goal_hint">z. B. Gesünder leben und dieses Jahr 20 Bücher lesen</string>
+    <string name="coach_ai_checking">Prüfe, ob dieses Handy KI auf dem Gerät unterstützt…</string>
+    <string name="coach_ai_unavailable">Dieses Handy unterstützt keine KI auf dem Gerät (Gemini Nano). Der Coach nutzt daher die Tipps oben, die auf deinem Handy berechnet werden.</string>
+    <string name="coach_ai_download_text">Das KI-Modell muss einmal heruntergeladen werden (WLAN empfohlen).</string>
+    <string name="coach_ai_download">KI-Modell herunterladen</string>
+    <string name="coach_ai_downloading">Wird heruntergeladen… %1$d MB</string>
+    <string name="coach_ai_today">Heutiges Coaching</string>
+    <string name="coach_ai_question">Frag den Coach</string>
+    <string name="coach_ai_question_hint">z. B. Wie höre ich auf, am Wochenende auszusetzen?</string>
+    <string name="coach_ai_ask">Fragen</string>
+    <string name="coach_ai_thinking">Denke nach…</string>
+    <string name="coach_ai_disclaimer">KI-generierte Tipps. Sie sind nicht immer genau.</string>
+    <string name="coach_ai_failed">Die KI konnte diesmal nicht antworten. Bitte versuche es später erneut.</string>
+    <string name="ins_nothing">Füge eine Gewohnheit hinzu, um zu starten. Kleine funktionieren am besten.</string>
+    <string name="ins_today_left">Heute noch %1$d von %2$d Gewohnheiten. Fang mit der leichtesten an!</string>
+    <string name="ins_all_done">Heute ist alles erledigt. Gute Arbeit, erhol dich gut!</string>
+    <string name="ins_near_record">„%1$s“: noch %2$d bis zum neuen Rekord!</string>
+    <string name="ins_new_record">„%1$s“ ist auf einer Rekordserie von %2$d. Weiter so!</string>
+    <string name="ins_slipping">„%1$s“ ist in den letzten zwei Wochen von %2$d %% auf %3$d %% gefallen. Mach sie vorerst kleiner.</string>
+    <string name="ins_too_hard">„%1$s“ liegt bei %2$d %%. Ein niedrigeres Ziel oder weniger Tage helfen beim Dranbleiben.</string>
+    <string name="ins_strong">„%1$s“ liegt bei %2$d %%. Das wird eine echte Gewohnheit!</string>
+    <string name="ins_weak_day">%1$s ist dein schwierigster Tag (%2$d %%). Ein leichteres Ziel oder eine Benachrichtigung an diesem Tag kann helfen.</string>
+    <string name="ins_suggest_time">Du machst „%1$s“ meist gegen %2$s. Eine Benachrichtigung zu dieser Zeit könnte helfen.</string>
+    <string name="ins_long_pause">„%1$s“ ist seit %2$d Tagen pausiert. Starte mit einem kleinen Schritt, wenn du bereit bist.</string>
+    <string name="ins_getting_started">Erste Woche: Hake einfach heute ab. Dranbleiben ist, was zählt.</string>
+    <string name="language">Sprache</string>
+    <string name="language_system">Systemsprache</string>
+    <string name="settings_common">Häufig genutzt</string>
+    <string name="settings_more">Mehr (Premium, Sprache, Design, Tagesbeginn…)</string>
+    <string name="notifications">Benachrichtigungen</string>
+    <string name="notif_status_on">Erlaubt. Jede Gewohnheit kann „Zeit dafür“- und „Bei Vergessen“-Benachrichtigungen haben.</string>
+    <string name="notif_status_off">Nicht erlaubt, daher kommen keine Benachrichtigungen an.</string>
+    <string name="notif_open_settings">Benachrichtigungseinstellungen öffnen</string>
+    <string name="notif_sound_settings">Ton und Vibration je Art</string>
+    <string name="backup">Sicherung</string>
+    <string name="backup_text">Speichere deine Gewohnheiten und Einträge in einer Datei. Wähle auf einem neuen Handy „Importieren“ (ersetzt die aktuellen Daten).</string>
+    <string name="backup_export">Exportieren</string>
+    <string name="backup_import">Importieren</string>
+    <string name="cheer_title">Anfeuern</string>
+    <string name="cheer_praise">Lob, wenn ich etwas erledige</string>
+    <string name="cheer_confetti">Konfetti</string>
+    <string name="cheer_style">Lob-Stil</string>
+    <string name="cheer_avatar">Anfeuer-Freund</string>
+    <string name="style_gentle">Sanft</string>
+    <string name="style_energetic">Energisch</string>
+    <string name="style_butler">Butler</string>
+    <string name="style_coach">Trainer</string>
+    <string name="style_poet">Dichter</string>
+    <string name="avatar_none">Keiner</string>
+    <string name="avatar_hina">Hina</string>
+    <string name="avatar_sora">Sora</string>
+    <string name="avatar_mochi">Mochi</string>
+    <string name="avatar_pippo">Pippo</string>
+    <string name="premium">Premium</string>
+    <string name="premium_active_short">Aktiv. Danke!</string>
+    <string name="premium_pitch_short">Unbegrenzte Gewohnheiten, KI-Coach, alle Freunde und mehr</string>
+    <string name="theme">Design</string>
+    <string name="dark_system">System</string>
+    <string name="dark_light">Hell</string>
+    <string name="dark_dark">Dunkel</string>
+    <string name="shield_title">Serienschutz</string>
+    <string name="shield_text">Ein verpasster geplanter Tag pro Woche unterbricht deine Serie nicht.</string>
+    <string name="day_start_title">Der Tag beginnt um</string>
+    <string name="day_start_text">Für Nachteulen: Einträge spät in der Nacht zählen für den Vortag.</string>
+    <string name="day_start_midnight">Mitternacht (Standard)</string>
+    <string name="day_start_hour">%1$d:00</string>
+    <string name="day_start_option">%1$d:00 (davor zählt als Vortag)</string>
+    <string name="csv_title">CSV-Export</string>
+    <string name="csv_text">Alle Einträge als Tabellendatei.</string>
+    <string name="csv_export">CSV exportieren</string>
+    <string name="widget_settings_title">Startbildschirm-Widget</string>
+    <string name="widget_settings_text">Halte eine freie Stelle auf dem Startbildschirm gedrückt → Widgets → Kotsu Habits. Tippe im Widget auf eine Gewohnheit, um sie abzuhaken.</string>
+    <string name="about">Info</string>
+    <string name="about_version">%1$s Version %2$s (%3$d)</string>
+    <string name="about_privacy">Deine Daten bleiben auf deinem Handy (nur Käufe werden bei Google Play geprüft).</string>
+    <string name="recovered_note">Gespeicherte Daten konnten nicht gelesen werden, daher startete die App leer (die alte Datei wurde als state.broken.json behalten). Importiere eine Sicherung, falls vorhanden.</string>
+    <string name="toast_exported">Exportiert</string>
+    <string name="toast_export_failed">Export fehlgeschlagen</string>
+    <string name="toast_read_failed">Datei konnte nicht gelesen werden</string>
+    <string name="toast_not_ours">Das ist keine Kotsu-Habits-Sicherung</string>
+    <string name="toast_broken">Die Datei ist beschädigt und kann nicht importiert werden</string>
+    <string name="toast_imported">Importiert</string>
+    <string name="toast_import_failed">Import fehlgeschlagen</string>
+    <string name="import_title">Aktuelle Daten ersetzen?</string>
+    <string name="import_text">Beim Import werden alle aktuellen Gewohnheiten und Einträge durch die Sicherung ersetzt.</string>
+    <string name="import_replace">Ersetzen</string>
+    <string name="premium_active">Premium ist aktiv 🎉</string>
+    <string name="premium_thanks">Danke für deine Unterstützung.</string>
+    <string name="premium_free_title">Kostenlos: bis zu %1$d Gewohnheiten</string>
+    <string name="premium_free_text">Alle Grundfunktionen sind kostenlos. Premium bietet zusätzlich:</string>
+    <string name="pf_unlimited">Unbegrenzte Gewohnheiten</string>
+    <string name="pf_coach">KI-Coach (auf dem Gerät) und alle Tipps</string>
+    <string name="pf_avatars">Alle Anfeuer-Freunde</string>
+    <string name="pf_praise">Alle Lob-Stile</string>
+    <string name="pf_themes">Farbdesigns</string>
+    <string name="pf_stats">Detaillierte Statistik</string>
+    <string name="pf_shield">Serienschutz</string>
+    <string name="pf_timer">Fokus-Timer</string>
+    <string name="pf_csv">CSV-Export</string>
+    <string name="pf_support">Unterstützt die Entwicklung</string>
+    <string name="premium_not_ready">Käufe sind noch nicht verfügbar. Preise erscheinen hier, sobald die App bei Google Play ist.</string>
+    <string name="premium_cancel_anytime">Jederzeit kündbar</string>
+    <string name="premium_restore">Kauf wiederherstellen</string>
+    <string name="premium_restore_note">Tippe nach einem Handywechsel oder einer Neuinstallation auf „Kauf wiederherstellen“. Es prüft Käufe im selben Google-Konto.</string>
+    <string name="premium_manage">Abo verwalten (Google Play)</string>
+    <string name="dev_title">Entwickler / Test</string>
+    <string name="dev_text">Nur in Debug-Builds: Premium ohne Kauf ausprobieren (nicht in der veröffentlichten App).</string>
+    <string name="plan_lifetime">Lebenslang</string>
+    <string name="plan_yearly">Jährlich</string>
+    <string name="plan_monthly">Monatlich</string>
+    <string name="plan_other">Abo</string>
+    <string name="reorder_hint">Gedrückt halten und nach oben oder unten ziehen, um die Reihenfolge zu ändern.</string>
+    <string name="move_up">Nach oben</string>
+    <string name="move_down">Nach unten</string>
+    <string name="timer_today">Heute: %1$d / %2$d %3$s</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_save">Zeit speichern</string>
+    <string name="timer_finished">Zeit ist um! Speichern, um es einzutragen.</string>
+    <string name="timer_note">Minuten werden gerundet und zum heutigen Eintrag addiert. Der Bildschirm bleibt an, solange der Timer läuft.</string>
+    <string-array name="habit_examples">
+        <item>10 Min. lesen</item>
+        <item>Sport machen</item>
+        <item>2 L Wasser trinken</item>
+        <item>5 Min. meditieren</item>
+        <item>Vor 23 Uhr schlafen</item>
+        <item>Kein Handy vor dem Schlafen</item>
+        <item>Tagebuch schreiben</item>
+        <item>Dehnen</item>
+    </string-array>
+    <string-array name="praise_gentle_done">
+        <item>Gut gemacht. Schritt für Schritt.</item>
+        <item>Auch heute geschafft. Wunderbar.</item>
+        <item>Kleine Schritte summieren sich. Gut gemacht.</item>
+        <item>Danke, dass du auf dich achtest.</item>
+        <item>Wieder eins abgehakt. Du machst das toll.</item>
+        <item>Ganz in Ruhe. Gute Arbeit heute.</item>
+    </string-array>
+    <string-array name="praise_gentle_all">
+        <item>Heute ist alles erledigt. Erhol dich gut!</item>
+        <item>Ein voller Tag! Sei stolz auf dich.</item>
+        <item>Alles geschafft. Was für ein schöner Tag.</item>
+    </string-array>
+    <string-array name="praise_gentle_streak">
+        <item>%1$d in Folge. Beständig und stark.</item>
+        <item>Eine Serie von %1$d! Deine Mühe zeigt sich.</item>
+        <item>%1$d hintereinander. Ich bin stolz auf dich.</item>
+    </string-array>
+    <string-array name="praise_gentle_idle">
+        <item>Lass es heute ruhig angehen, nur ein bisschen.</item>
+        <item>Ein kleiner Schritt reicht.</item>
+        <item>Ich feuere dich auch heute an.</item>
+    </string-array>
+    <string-array name="praise_energetic_done">
+        <item>JA! Geschafft! 🔥</item>
+        <item>Bumm! Noch eins erledigt!</item>
+        <item>Stark! Bleib in Schwung!</item>
+        <item>Du brennst heute!</item>
+        <item>Klasse! High five! ✋</item>
+        <item>Voll abgeräumt!</item>
+    </string-array>
+    <string-array name="praise_energetic_all">
+        <item>ALLES ERLEDIGT! Unaufhaltsam! 🎉</item>
+        <item>Perfekter Tag! Legendär!</item>
+        <item>Jede einzelne! Champion!</item>
+    </string-array>
+    <string-array name="praise_energetic_streak">
+        <item>%1$d IN FOLGE! Unglaublich! 🔥</item>
+        <item>%1$d-er Serie! Nichts hält dich auf!</item>
+        <item>WOW, %1$d hintereinander! Weiter so!</item>
+    </string-array>
+    <string-array name="praise_energetic_idle">
+        <item>Los geht\'s! Heute ist ein toller Tag!</item>
+        <item>Bereit? Packen wir\'s!</item>
+        <item>Volle Power! Du schaffst das!</item>
+    </string-array>
+    <string-array name="praise_butler_done">
+        <item>Vortrefflich erledigt, wenn ich so sagen darf.</item>
+        <item>Eine feine Leistung. Wahrlich gut gemacht.</item>
+        <item>Ihr Fleiß ist bewundernswert.</item>
+        <item>Höchst beeindruckend. Darf ich Tee servieren?</item>
+        <item>Eine weitere Aufgabe mit Anmut vollbracht.</item>
+        <item>Vorbildliche Arbeit, wie stets.</item>
+    </string-array>
+    <string-array name="praise_butler_all">
+        <item>Alle Aufgaben vollbracht. Ein wahrhaft vornehmer Tag.</item>
+        <item>Alles erledigt. Gestatten Sie mir zu applaudieren.</item>
+        <item>Tadellos. Bitte ruhen Sie sich nun aus.</item>
+    </string-array>
+    <string-array name="praise_butler_streak">
+        <item>%1$d in Folge. Bemerkenswerte Disziplin.</item>
+        <item>Eine Serie von %1$d. Ich bin höchst beeindruckt.</item>
+        <item>%1$d hintereinander. Wahrhaft vorbildlich.</item>
+    </string-array>
+    <string-array name="praise_butler_idle">
+        <item>Guten Tag. Beginnen wir, wann es Ihnen beliebt?</item>
+        <item>Ihr Programm wartet, sobald Sie bereit sind.</item>
+        <item>Ich stehe zu Ihren Diensten.</item>
+    </string-array>
+    <string-array name="praise_coach_done">
+        <item>Gut. So wird\'s gemacht.</item>
+        <item>Wiederholung gezählt. Nächste!</item>
+        <item>Solide Arbeit. Bleib fokussiert.</item>
+        <item>Das ist Disziplin. Weiter so.</item>
+        <item>Erledigt. Jetzt nicht aufhören.</item>
+        <item>Saubere Technik heute.</item>
+    </string-array>
+    <string-array name="praise_coach_all">
+        <item>Satz komplett. Erhol dich und komm stärker zurück.</item>
+        <item>Alles erledigt. Ein Tag wie ein Champion.</item>
+        <item>Keine Wiederholung ausgelassen. Stolz auf dich.</item>
+    </string-array>
+    <string-array name="praise_coach_streak">
+        <item>%1$d in Folge. Beständigkeit gewinnt.</item>
+        <item>%1$d hintereinander. Reiß die Kette nicht ab.</item>
+        <item>%1$d-er Serie. So sieht\'s aus.</item>
+    </string-array>
+    <string-array name="praise_coach_idle">
+        <item>Aufwärmen. Heute sind wir da.</item>
+        <item>Keine Ausreden. Schritt für Schritt.</item>
+        <item>An die Arbeit.</item>
+    </string-array>
+    <string-array name="praise_poet_done">
+        <item>Ein kleiner Same, heute wieder gegossen.</item>
+        <item>Tropfen für Tropfen wächst der Fluss.</item>
+        <item>Wie Morgenlicht kehrtest du zurück.</item>
+        <item>Ein Blatt mehr an deinem stillen Baum.</item>
+        <item>Der heutige Schritt, sanft gesetzt.</item>
+        <item>Ein zarter Strich auf langer Leinwand.</item>
+    </string-array>
+    <string-array name="praise_poet_all">
+        <item>Der Tag ist voll wie der Erntemond.</item>
+        <item>Heute blühten alle Blumen.</item>
+        <item>Ein ganzes Gedicht, geschrieben in Taten.</item>
+    </string-array>
+    <string-array name="praise_poet_streak">
+        <item>%1$d Tage, ein Pfad durch den Wald.</item>
+        <item>%1$d Steine über den Bach gelegt.</item>
+        <item>%1$d Sonnenaufgänge, jeder davon deiner.</item>
+    </string-array>
+    <string-array name="praise_poet_idle">
+        <item>Eine neue Seite wartet auf deine Geschichte.</item>
+        <item>Der Tag beginnt wie ein leerer Himmel.</item>
+        <item>Auch Berge wachsen Korn für Korn.</item>
+    </string-array>
+</resources>

@@ -4,24 +4,33 @@ package com.okamejiiya.kotsukotsu.domain
 object HabitOps {
 
     /** Calendar/check toggle: done → cleared (the note is kept), not done → reaches the daily target. */
-    fun toggle(h: Habit, day: Long): Habit =
-        if (HabitMath.isDone(h, day)) setValue(h, day, 0) else setValue(h, day, h.goal.dailyTarget)
+    fun toggle(h: Habit, day: Long, time: Int? = null): Habit =
+        if (HabitMath.isDone(h, day)) setValue(h, day, 0) else setValue(h, day, h.goal.dailyTarget, time)
 
     /** "+1" for COUNT goals; once done, the next tap starts over (undo). */
-    fun tap(h: Habit, day: Long): Habit = when (h.goal.type) {
+    fun tap(h: Habit, day: Long, time: Int? = null): Habit = when (h.goal.type) {
         GoalType.COUNT -> {
             val v = HabitMath.value(h, day)
-            if (v >= h.goal.dailyTarget) setValue(h, day, 0) else setValue(h, day, v + 1)
+            if (v >= h.goal.dailyTarget) setValue(h, day, 0) else setValue(h, day, v + 1, time)
         }
-        else -> toggle(h, day)
+        else -> toggle(h, day, time)
     }
 
+    /** Adds [amount] to a day (notification button, widget, focus timer). */
+    fun add(h: Habit, day: Long, amount: Int, time: Int? = null): Habit =
+        setValue(h, day, HabitMath.value(h, day) + amount, time)
+
+    /** Raises a day to its target if it is below it. */
+    fun complete(h: Habit, day: Long, time: Int? = null): Habit =
+        setValue(h, day, maxOf(HabitMath.value(h, day), h.goal.dailyTarget), time)
+
     /** Sets the value for a day. Recording a day before the start day moves the start day back. */
-    fun setValue(h: Habit, day: Long, value: Int): Habit {
+    fun setValue(h: Habit, day: Long, value: Int, time: Int? = null): Habit {
         val old = h.entries[day]
         val note = old?.note.orEmpty()
+        val keepTime = if (value > 0) time ?: old?.time else null
         val entries = if (value <= 0 && note.isBlank()) h.entries - day
-        else h.entries + (day to Entry(value.coerceAtLeast(0), note))
+        else h.entries + (day to Entry(value.coerceAtLeast(0), note, keepTime))
         val created = if (value > 0 && day < h.createdDay) day else h.createdDay
         return h.copy(entries = entries, createdDay = created)
     }
