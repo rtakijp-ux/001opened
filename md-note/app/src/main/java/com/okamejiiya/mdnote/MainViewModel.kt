@@ -415,7 +415,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- search ----------
 
-    fun setQuery(q: String) {
+    fun updateQuery(q: String) {
         query = q
         refreshMatches(keepNear = selStart)
     }

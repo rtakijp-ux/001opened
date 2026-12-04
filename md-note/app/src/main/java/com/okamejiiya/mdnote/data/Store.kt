@@ -156,8 +156,9 @@ class Store(private val ctx: Context) {
         // Files opened from a folder listing carry their tree in the URI.
         if (DocumentsContract.isTreeUri(file)) {
             val treeId = try { DocumentsContract.getTreeDocumentId(file) } catch (_: Exception) { null }
-            if (treeId != null) {
-                val t = DocumentsContract.buildTreeDocumentUri(file.authority, treeId)
+            val auth = file.authority
+            if (treeId != null && auth != null) {
+                val t = DocumentsContract.buildTreeDocumentUri(auth, treeId)
                 if (persistedTrees().contains(t)) return t
             }
         }
@@ -184,8 +185,9 @@ class Store(private val ctx: Context) {
     /** Where the folder picker should start: the file's parent folder, if we can guess it. */
     fun initialFolderUri(file: Uri): Uri? {
         val p = parentDocId(file) ?: return null
+        val auth = file.authority ?: return null
         return try {
-            DocumentsContract.buildDocumentUri(file.authority, p)
+            DocumentsContract.buildDocumentUri(auth, p)
         } catch (_: Exception) {
             null
         }

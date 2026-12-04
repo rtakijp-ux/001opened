@@ -549,7 +549,7 @@ private fun SearchBar(vm: MainViewModel) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(
                     value = vm.query,
-                    onValueChange = { vm.setQuery(it) },
+                    onValueChange = { vm.updateQuery(it) },
                     placeholder = { Text("検索") },
                     singleLine = true,
                     isError = vm.searchError,
