@@ -140,6 +140,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     items = c.items
                     info = RunInfo(c.items.size, c.total, c.stopReason, savedSearch)
                 }
+                if (ex.blocked) {
+                    message = BLOCKED_MESSAGE
+                    if (items.isEmpty()) return@launch
+                }
                 if (items.isEmpty()) {
                     message = "商品が見つかりませんでした。ヤフオクで検索して、検索結果の画面で押してください。" +
                         if (prefs.debugLog) "（理由は動作ログで確認できます）" else ""
@@ -155,6 +159,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     saved.markSeen(savedSearch.id, items.map { it.id })
                 }
                 runInfo = info
+                if (ex.blocked) message = BLOCKED_MESSAGE
                 if (screen != Screen.RESULTS) go(Screen.RESULTS)
             } catch (e: CancellationException) {
                 log.event(System.currentTimeMillis(), "利用者が中止")
@@ -219,6 +224,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun savedLogText(): String? = runCatching { logFile.readText() }.getOrNull()
 
     companion object {
+        const val BLOCKED_MESSAGE = "Yahoo!から一時的にアクセスを制限されたため、すぐに止めました。数時間あけてから、調べる範囲を「このページのみ」など小さくして試してください。"
         /** PC 版のページ構造で読むため、WebView も取得も PC の Chrome を名乗る。 */
         const val UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     }

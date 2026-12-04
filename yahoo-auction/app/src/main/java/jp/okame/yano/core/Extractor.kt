@@ -13,13 +13,13 @@ import java.util.concurrent.atomic.AtomicInteger
 data class RunSettings(
     val maxItems: Int = 200,
     val maxPages: Int = 50,
-    val concurrency: Int = 4,
-    val intervalMs: Long = 350,
+    val concurrency: Int = 2,
+    val intervalMs: Long = 1000,
     val retryHttp: Int = 2,
     val retryMissing: Int = 1,
     val pauseBaseMs: Long = 3_000,
     /** 連続でこの件数失敗したら、アクセス制限とみなして残りを打ち切る。 */
-    val abortAfter: Int = 20,
+    val abortAfter: Int = 5,
 ) {
     fun describe() = "最大${maxItems}件・${maxPages}ページ / 同時$concurrency / 間隔${intervalMs}ms / 再試行 HTTP${retryHttp}回・記載なし${retryMissing}回 / 連続失敗${abortAfter}で打ち切り"
 }
@@ -45,6 +45,16 @@ class Extractor(
     private val now: () -> Long = System::currentTimeMillis,
 ) {
     @Volatile private var pauseUntil = 0L
+
+    /** Yahoo のブロックページが出たら true。以後は 1 件も取りに行かない。 */
+    @Volatile var blocked = false
+        private set
+
+    private fun markBlocked(where: String) {
+        if (blocked) return
+        blocked = true
+        log.event(now(), "Yahooのアクセス制限ページを検出（$where）→ 直ちに全体を停止")
+    }
 
     private suspend fun waitPause() {
         val w = pauseUntil - now()
@@ -77,11 +87,22 @@ class Extractor(
             pageNo++
             onProgress(Progress("一覧を集めています（${pageNo}ページ目）", seen.size, settings.maxItems))
             var r = fetcher.fetch(url, null)
+            if (Judge.isBlocked(r.body, rules)) {
+                markBlocked("一覧${pageNo}ページ目")
+                log.page(RunLog.PageLog(pageNo, url, r.code, r.bytes / 1024, r.ms, 0, null, 0, 0, seen.size, null, "-", Judge.BLOCKED))
+                stop = "${Judge.BLOCKED}（ブロックページ）"
+                break
+            }
             if (r.code != 200) {
                 log.retries++
                 pause(settings.pauseBaseMs, "一覧ページが ${RunLog.http(r.code)}")
                 waitPause()
                 r = fetcher.fetch(url, null)
+            }
+            if (Judge.isBlocked(r.body, rules)) {
+                markBlocked("一覧${pageNo}ページ目・再試行")
+                stop = "${Judge.BLOCKED}（ブロックページ）"
+                break
             }
             if (r.code != 200) {
                 log.page(RunLog.PageLog(pageNo, url, r.code, r.bytes / 1024, r.ms, 0, null, 0, 0, seen.size, null, "-", r.error))
@@ -149,12 +170,14 @@ class Extractor(
         val results = items.mapIndexed { idx, item ->
             async {
                 sem.withPermit {
-                    val j = if (aborted.get()) {
-                        log.item(RunLog.ItemLog(idx + 1, item.id, RunLog.HTTP_IO, 0, 0, 0, Verdict.UNKNOWN, null, null, "打ち切りで未確認", null, false))
-                        Judged(item, Verdict.UNKNOWN, reason = "打ち切りで未確認")
+                    val j = if (aborted.get() || blocked) {
+                        val why = if (blocked) "${Judge.BLOCKED}のため未確認" else "打ち切りで未確認"
+                        log.item(RunLog.ItemLog(idx + 1, item.id, RunLog.HTTP_IO, 0, 0, 0, Verdict.UNKNOWN, null, null, why, null, false))
+                        Judged(item, Verdict.UNKNOWN, reason = why)
                     } else {
                         judgeOne(idx + 1, item, failStreak)
                     }
+                    if (blocked && log.judgeStop == null) log.judgeStop = "${Judge.BLOCKED}（ブロックページ）。残りは未確認"
                     if (failStreak.get() >= settings.abortAfter && aborted.compareAndSet(false, true)) {
                         log.judgeStop = "連続${settings.abortAfter}件失敗（アクセス制限の可能性）。残りは未確認"
                         log.event(now(), "打ち切り: ${log.judgeStop}")
@@ -183,11 +206,20 @@ class Extractor(
         while (true) {
             attempts++
             waitPause()
+            if (blocked) {
+                log.item(RunLog.ItemLog(no, item.id, RunLog.HTTP_IO, 0, totalMs, attempts - 1, Verdict.UNKNOWN, null, null, "${Judge.BLOCKED}のため未確認", null, false))
+                return Judged(item, Verdict.UNKNOWN, reason = "${Judge.BLOCKED}のため未確認")
+            }
             val r = fetcher.fetch(item.url) { Judge.decided(it, rules) }
             totalMs += r.ms
             delay(settings.intervalMs)
             val host = hostOf(r.finalUrl)
             val kb = r.bytes / 1024
+            if (Judge.isBlocked(r.body, rules)) {
+                markBlocked(item.id)
+                log.item(RunLog.ItemLog(no, item.id, r.code, kb, totalMs, attempts, Verdict.UNKNOWN, null, null, Judge.BLOCKED, host, false))
+                return Judged(item, Verdict.UNKNOWN, reason = Judge.BLOCKED)
+            }
             fun fail(reason: String, snippet: String?): Judged {
                 log.item(RunLog.ItemLog(no, item.id, r.code, kb, totalMs, attempts, Verdict.UNKNOWN, null, snippet, reason, host, false))
                 return Judged(item, Verdict.UNKNOWN, reason = reason)

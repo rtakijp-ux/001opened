@@ -23,11 +23,11 @@ class Prefs(context: Context) {
         get() = Range.entries.getOrElse(p.getInt("range", Range.PAGES_200.ordinal)) { Range.PAGES_200 }
         set(v) = p.edit().putInt("range", v.ordinal).apply()
     var concurrency: Int
-        get() = p.getInt("concurrency", 4)
-        set(v) = p.edit().putInt("concurrency", v).apply()
+        get() = p.getInt("concurrency2", 2)
+        set(v) = p.edit().putInt("concurrency2", v).apply()
     var intervalMs: Int
-        get() = p.getInt("interval", 350)
-        set(v) = p.edit().putInt("interval", v).apply()
+        get() = p.getInt("interval2", 1000)
+        set(v) = p.edit().putInt("interval2", v).apply()
     var cacheDays: Int
         get() = p.getInt("cacheDays", 8)
         set(v) = p.edit().putInt("cacheDays", v).apply()

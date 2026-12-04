@@ -15,6 +15,7 @@
     "keyword": "自動延長",
     "textPatterns": ["自動延長\\s*[:：]?\\s*(あり|なし|有り|無し)"],
     "jsonPatterns": ["自動延長\"[^{}]{0,40}?\"(あり|なし)\"", "\"(?:isAutomaticExtension|isAutoExtension|autoExtension|automaticExtension)\"\\s*:\\s*\"?(true|false|1|0)\"?"],
+    "blockedPatterns": ["ご覧になろうとしているページは現在表示できません", "不正なアクセスを防止する機能"],
     "endedPatterns": ["このオークションは終了しています", "オークションは終了しました"],
     "loginHosts": ["login.yahoo.co.jp"],
     "endTimePatterns": ["終了日時\\s*[:：]?\\s*(?:[0-9]{4}[年.]\\s*)?([0-9]{1,2})[月/.]\\s*([0-9]{1,2})日?\\s*(?:[（(][^）)]{1,3}[）)])?\\s*([0-9]{1,2})[時:]\\s*([0-9]{1,2})"]

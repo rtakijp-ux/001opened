@@ -108,4 +108,22 @@ class ExtractorTest {
         assertEquals(110, c.items.size)
         assertTrue(log.pagesSnapshot()[0].next.startsWith("計算(b=101)"))
     }
+
+    @Test fun blockPageStopsEverythingAtOnce() = runTest {
+        var fetches = 0
+        val blockedHtml = TestFiles.fixture("item_blocked.html")
+        val fetcher = Fetcher { url, _ -> fetches++; FetchResult(200, blockedHtml, 100, 1, url) }
+        val log = RunLog(0, "test", rules.version)
+        val ex = Extractor(fetcher, rules, RunSettings(concurrency = 1, intervalMs = 1), MemStore(), log) { testScheduler.currentTime }
+        val r = ex.judgeAll((1..10).map { item("k$it") })
+        assertEquals(1, fetches)
+        assertTrue(ex.blocked)
+        assertTrue(r.all { it.reason!!.startsWith(Judge.BLOCKED) })
+        assertTrue(log.judgeStop!!.startsWith(Judge.BLOCKED))
+        // 一覧の段階でも同じ
+        val log2 = RunLog(0, "test", rules.version)
+        val c = Extractor(fetcher, rules, RunSettings(), MemStore(), log2) { testScheduler.currentTime }.collect("https://auctions.yahoo.co.jp/search/search?p=a")
+        assertTrue(c.stopReason, c.stopReason.startsWith(Judge.BLOCKED))
+        assertEquals(2, fetches)
+    }
 }

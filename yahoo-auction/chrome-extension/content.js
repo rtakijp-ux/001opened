@@ -83,7 +83,7 @@
   panel.id = 'yano-panel';
   panel.innerHTML = '<b>自動延長なし抽出</b><button id="yano-go">自動延長なしを探す</button><div id="yano-status"><small>このページと次の数ページ（最大200件）・約1分</small></div>' +
     '<details><summary>詳しい設定</summary>調べるページ数 <select id="yano-pages"><option value="1">このページのみ</option><option value="2" selected>最大200件</option><option value="5">最大500件</option><option value="10">最大1000件</option></select><br>' +
-    '同時に <input id="yano-conc" type="number" min="1" max="6" value="3" style="width:3em">件・間隔 <input id="yano-int" type="number" min="100" step="50" value="350" style="width:5em">ms<br>' +
+    '同時に <input id="yano-conc" type="number" min="1" max="6" value="2" style="width:3em">件・間隔 <input id="yano-int" type="number" min="100" step="50" value="1000" style="width:5em">ms<br>' +
     '<label><input id="yano-log" type="checkbox"> 動作ログを表示（原因調べ用）</label></details>';
   document.body.appendChild(panel);
   var $ = function (id) { return document.getElementById(id); };
@@ -97,12 +97,12 @@
     $('yano-go').disabled = true;
     var rules = await loadRules();
     var sel = +$('yano-pages').value, maxPages = sel === 1 ? 1 : 50, maxItems = sel === 1 ? 1000 : sel * 100;
-    var conc = Math.max(1, Math.min(6, +$('yano-conc').value || 3)), interval = Math.max(100, +$('yano-int').value || 350);
+    var conc = Math.max(1, Math.min(6, +$('yano-conc').value || 2)), interval = Math.max(100, +$('yano-int').value || 1000);
     var t0 = Date.now(), log = { pages: [], items: [], events: [], stop: '', judgeStop: '' };
     var ev = function (s) { log.events.push(((Date.now() - t0) / 1000).toFixed(1) + '秒 ' + s); };
 
     // 1) 一覧の収集（1 ページ目は今の画面、以降は取得）
-    var items = [], seen = {}, total = null, url = location.href, doc = document;
+    var items = [], seen = {}, total = null, url = location.href, doc = document, aborted = false;
     for (var pageNo = 1; ; pageNo++) {
       var p = Core.parseSearchDocument(doc, rules, url), added = 0;
       if (total === null) total = p.total;
@@ -116,6 +116,7 @@
       if (!p.next) { log.stop = '次ページなし（最後のページ）'; break; }
       await sleep(interval + 300);
       var r = await fetchText(p.next);
+      if (Core.judgeHtml(r.text || '', rules).reason === Core.BLOCKED) { log.stop = Core.BLOCKED + '（ブロックページ）'; aborted = true; break; }
       if (r.status !== 200) { log.stop = '一覧ページが HTTP ' + r.status; log.pages.push('P' + (pageNo + 1) + ' HTTP' + r.status + ' ' + (r.error || '')); break; }
       url = p.next;
       doc = new DOMParser().parseFromString(r.text, 'text/html');
@@ -124,7 +125,7 @@
     // 2) 判定
     var cache = await storeGet(), now = Date.now(), limit = now - CACHE_DAYS * 864e5;
     Object.keys(cache).forEach(function (k) { if (cache[k].at < limit) delete cache[k]; });
-    var results = new Array(items.length), next = 0, done = 0, streak = 0, pauseUntil = 0, aborted = false;
+    var results = new Array(items.length), next = 0, done = 0, streak = 0, pauseUntil = 0;
     async function worker() {
       while (next < items.length) {
         var i = next++, it = items[i];
@@ -138,9 +139,11 @@
           r = await fetchText(it.url);
           await sleep(interval);
           if (r.status === 200 && /login\.yahoo\.co\.jp/.test(r.finalUrl)) { res = { result: null, reason: 'ログイン画面に転送された', snippet: '' }; streak++; break; }
+          if (r.status !== 200 && Core.judgeHtml(r.text || '', rules).reason === Core.BLOCKED) { res = { result: null, reason: Core.BLOCKED, snippet: '' }; aborted = true; log.judgeStop = Core.BLOCKED + '（ブロックページ）'; break; }
           if (r.status === 200) {
             streak = 0;
             res = Core.judgeHtml(r.text, rules);
+            if (res.reason === Core.BLOCKED) { aborted = true; log.judgeStop = Core.BLOCKED + '（ブロックページ）'; ev('アクセス制限ページを検出 → 停止'); break; }
             if (res.result || res.reason === '終了済み' || missing >= 1) break;
             missing++; ev(it.id + ' 再試行（' + res.reason + '）'); continue;
           }
@@ -152,7 +155,7 @@
         if (res.result) cache[it.id] = { ae: res.result === 'あり', at: Date.now() };
         results[i] = { it: it, v: res.result, reason: res.reason };
         log.items.push('#' + (i + 1) + ' ' + it.id + ' HTTP' + r.status + ' ' + Math.round(r.bytes / 1024) + 'KB ' + r.ms + 'ms 試' + attempt + ' → ' + (res.result || '不明') + (res.source ? '[' + res.source + ']' : '') + (res.reason ? ' 理由:' + res.reason : '') + (res.snippet ? ' 「' + res.snippet.slice(0, 40) + '」' : ''));
-        if (streak >= 20 && !aborted) { aborted = true; log.judgeStop = '連続20件失敗（アクセス制限の可能性）'; ev('打ち切り'); }
+        if (streak >= 5 && !aborted) { aborted = true; log.judgeStop = '連続5件失敗（アクセス制限の可能性）'; ev('打ち切り'); }
         done++;
         status('自動延長を確認しています… ' + done + ' / ' + items.length);
       }

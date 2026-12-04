@@ -1,8 +1,42 @@
 {
-  "item_dl_nashi.html": { "result": "なし", "source": "本文", "endTime": [12, 5, 22, 15] },
-  "item_table_ari.html": { "result": "あり", "source": "本文", "endTime": [12, 6, 21, 30] },
-  "item_json_only.html": { "result": "なし", "source": "JSON" },
-  "item_label_json.html": { "result": "なし", "source": "JSON" },
-  "item_ended.html": { "result": null, "reason": "終了済み" },
-  "item_unknown.html": { "result": null, "reasonContains": "値が読めない" }
+  "item_dl_nashi.html": {
+    "result": "なし",
+    "source": "本文",
+    "endTime": [
+      12,
+      5,
+      22,
+      15
+    ]
+  },
+  "item_table_ari.html": {
+    "result": "あり",
+    "source": "本文",
+    "endTime": [
+      12,
+      6,
+      21,
+      30
+    ]
+  },
+  "item_json_only.html": {
+    "result": "なし",
+    "source": "JSON"
+  },
+  "item_label_json.html": {
+    "result": "なし",
+    "source": "JSON"
+  },
+  "item_ended.html": {
+    "result": null,
+    "reason": "終了済み"
+  },
+  "item_unknown.html": {
+    "result": null,
+    "reasonContains": "値が読めない"
+  },
+  "item_blocked.html": {
+    "result": null,
+    "reason": "Yahooのアクセス制限"
+  }
 }

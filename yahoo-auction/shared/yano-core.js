@@ -24,6 +24,9 @@
     return s.trim();
   }
 
+  /** Yahoo の「不正アクセス防止」ページ。出たら直ちに全体を止める。 */
+  var BLOCKED = 'Yahooのアクセス制限';
+
   function normalizeAnswer(v) {
     v = String(v).toLowerCase();
     if (v === 'あり' || v === '有り' || v === 'true' || v === '1') return 'あり';
@@ -44,6 +47,10 @@
     var j = rules.judge;
     var text = stripTags(html);
     var i, m, re;
+    var blocked = j.blockedPatterns || [];
+    for (i = 0; i < blocked.length; i++) {
+      if (text.indexOf(blocked[i]) >= 0) return { result: null, source: null, snippet: blocked[i], reason: BLOCKED };
+    }
     for (i = 0; i < j.textPatterns.length; i++) {
       re = new RegExp(j.textPatterns[i]);
       m = re.exec(text);
@@ -175,6 +182,7 @@
   }
 
   var api = {
+    BLOCKED: BLOCKED,
     stripTags: stripTags,
     judgeHtml: judgeHtml,
     findEndTime: findEndTime,

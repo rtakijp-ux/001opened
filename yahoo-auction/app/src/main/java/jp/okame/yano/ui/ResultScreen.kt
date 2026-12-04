@@ -56,6 +56,8 @@ import java.util.Locale
 /** 判定できなかった理由を、専門用語でない言い方にまとめる。 */
 fun friendlyReason(reason: String?): String = when {
     reason == null -> "確認できませんでした。"
+    reason.startsWith("Yahooのアクセス制限") ->
+        "Yahoo!から一時的にアクセスを制限されたため、途中で止めました。数時間あけてから、調べる範囲を小さくして試してください。"
     reason.startsWith("HTTP") || reason.startsWith("通信失敗") || reason.startsWith("打ち切り") ->
         "混み合っていて確認できませんでした。少し時間をおいて「もう一度確認」を押してください。"
     reason.contains("ログイン") -> "ヤフオクのログインが切れているようです。最初の画面でログインしてから「もう一度確認」を押してください。"

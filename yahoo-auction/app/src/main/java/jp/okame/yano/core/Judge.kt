@@ -42,8 +42,14 @@ object Judge {
         return text.substring(from, (from + len).coerceAtMost(text.length)).trim()
     }
 
+    /** Yahoo の「不正アクセス防止」ページ（一時的なブロック）の判定理由。 */
+    const val BLOCKED = "Yahooのアクセス制限"
+
+    fun isBlocked(html: String, rules: Rules): Boolean = rules.blockedPatterns.any { html.contains(it) }
+
     fun judge(html: String, rules: Rules): Outcome {
         val text = stripTags(html)
+        rules.blockedPatterns.firstOrNull { text.contains(it) }?.let { return Outcome(null, null, it, BLOCKED) }
         for (re in rules.textPatterns) {
             val m = re.find(text) ?: continue
             return Outcome(answer(m.groupValues[1]), "本文", around(text, m.range.first, 30), null)
