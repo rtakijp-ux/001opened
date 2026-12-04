@@ -32,7 +32,7 @@
 cd android-camera
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
-Android SDK 36・JDK 17。CI（`.github/workflows/android-camera.yml`）がテスト・lint・デバッグAPK・`bundleRelease` を行い、
+Android SDK 36・JDK 17。CI（`.github/workflows/android-camera.yml`）がテスト・lint・デバッグAPKを作り（署名用 Secrets があるときだけ `bundleRelease` も）、
 デバッグAPKを Release `android-camera-latest` に置きます。リリース署名は Secrets
 `BLACKCAM_KEYSTORE_BASE64` / `BLACKCAM_KEYSTORE_PASSWORD` / `BLACKCAM_KEY_ALIAS` / `BLACKCAM_KEY_PASSWORD` があるときだけ使います。
 
@@ -43,3 +43,9 @@ Android SDK 36・JDK 17。CI（`.github/workflows/android-camera.yml`）がテ�
 - `ui/` カメラとズーム画面（試し撮り）、録画一覧。`MainActivity` が黒画面と設定パネル。
 
 Play 公開の手順は [PLAY_STORE.md](PLAY_STORE.md)、プライバシーポリシーは [PRIVACY.md](PRIVACY.md)。
+
+## GitHub の容量を増やさない工夫
+- APK は Release `android-camera-latest` の1ファイルを毎回上書き（古いビルドは残らない）。
+- Actions のアーティファクトは、失敗時のレポート（3日で削除）と、署名用 Secrets があるときの AAB（7日で削除）だけ。
+- Gradle キャッシュは main ブランチだけが書き込み、古いものは自動で削除。
+- CI は push 時だけ実行（PR で二重に走らせない）。ビルド成果物はリポジトリに含めない（`.gitignore`）。

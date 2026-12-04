@@ -5,10 +5,6 @@ on:
     paths:
       - "android-camera/**"
       - ".github/workflows/android-camera.yml"
-  pull_request:
-    paths:
-      - "android-camera/**"
-      - ".github/workflows/android-camera.yml"
   workflow_dispatch:
 
 permissions:
@@ -21,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_RELEASE_KEY: ${{ secrets.BLACKCAM_KEYSTORE_BASE64 != '' }}
     defaults:
       run:
         working-directory: android-camera
@@ -38,6 +36,10 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null
 
       - uses: gradle/actions/setup-gradle@v5
+        with:
+          # Keep the Actions cache small: only the default branch writes it, and stale entries are removed.
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          cache-cleanup: on-success
 
       - name: Test, lint and build debug APK
         run: |
@@ -60,39 +62,40 @@ jobs:
           done
           true
 
-      - name: Upload reports
-        if: always()
+      - name: Upload reports (only when something failed)
+        if: failure()
         uses: actions/upload-artifact@v5
         with:
           name: blackcam-reports
           path: |
-            android-camera/app/build/reports/
-            android-camera/app/build/test-results/
+            android-camera/app/build/reports/lint-results-debug.html
+            android-camera/app/build/reports/tests/
           if-no-files-found: ignore
+          retention-days: 3
 
-      - name: Build release bundle (signed when secrets exist)
+      - name: Build release bundle (only when signing secrets exist)
+        if: env.HAS_RELEASE_KEY == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.BLACKCAM_KEYSTORE_BASE64 }}
           BLACKCAM_KEYSTORE_PASSWORD: ${{ secrets.BLACKCAM_KEYSTORE_PASSWORD }}
           BLACKCAM_KEY_ALIAS: ${{ secrets.BLACKCAM_KEY_ALIAS }}
           BLACKCAM_KEY_PASSWORD: ${{ secrets.BLACKCAM_KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/blackcam-release.jks"
-            export BLACKCAM_KEYSTORE_FILE="$RUNNER_TEMP/blackcam-release.jks"
-          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/blackcam-release.jks"
+          export BLACKCAM_KEYSTORE_FILE="$RUNNER_TEMP/blackcam-release.jks"
           ./gradlew --no-daemon bundleRelease
 
-      - name: Upload artifacts
+      - name: Upload signed bundle for Google Play
+        if: env.HAS_RELEASE_KEY == 'true'
         uses: actions/upload-artifact@v5
         with:
-          name: blackcam-build
-          path: |
-            android-camera/app/build/outputs/apk/debug/app-debug.apk
-            android-camera/app/build/outputs/bundle/release/app-release.aab
+          name: blackcam-release-aab
+          path: android-camera/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 7
+          compression-level: 0
 
       - name: Publish debug APK to the android-camera-latest release
-        if: github.event_name != 'pull_request'
+        # One release with one APK, replaced on every build (--clobber), so it never piles up.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
