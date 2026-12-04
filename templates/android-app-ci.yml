@@ -1,0 +1,112 @@
+# 新アプリ用 CI の雛形（容量を増やさない設定込み）。
+# 使い方: このファイルを .github/workflows/<app>.yml にコピーし、
+#   __APP__        → アプリのフォルダ名（例: kotsukotsu）
+#   __APK__        → 配布APKのファイル名（例: Kotsukotsu）
+#   __TITLE__      → Release の表示名（例: コツコツ習慣）
+#   __SECRET__     → 署名 Secrets の接頭辞（例: KOTSUKOTSU）
+# を置き換える。templates/ の中にある間は実行されない。
+name: __APP__
+
+on:
+  push:
+    paths:
+      - "__APP__/**"
+      - ".github/workflows/__APP__.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: __APP__-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_RELEASE_KEY: ${{ secrets.__SECRET___KEYSTORE_BASE64 != '' }}
+    defaults:
+      run:
+        working-directory: __APP__
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK 36
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          # 容量対策: キャッシュは main だけが書き込み、古いものは自動削除。
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          cache-cleanup: on-success
+
+      - name: Test, lint and build debug APK
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug 2>&1 | tee build.log
+
+      - name: Report build errors as annotations
+        if: failure()
+        run: |
+          if [ -f build.log ]; then
+            grep -E "^e: |error:|Error:|FAILED|What went wrong" -A3 build.log | head -60 | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}{print}' > err.txt || true
+            echo "::error title=Gradle build failed::$(cat err.txt)"
+          fi
+          true
+
+      # 容量対策: アーティファクトは失敗時のレポートだけ、3日で削除。
+      - name: Upload reports (only when something failed)
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: __APP__-reports
+          path: |
+            __APP__/app/build/reports/lint-results-debug.html
+            __APP__/app/build/reports/tests/
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Build release bundle (only when signing secrets exist)
+        if: env.HAS_RELEASE_KEY == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.__SECRET___KEYSTORE_BASE64 }}
+          __SECRET___KEYSTORE_PASSWORD: ${{ secrets.__SECRET___KEYSTORE_PASSWORD }}
+          __SECRET___KEY_ALIAS: ${{ secrets.__SECRET___KEY_ALIAS }}
+          __SECRET___KEY_PASSWORD: ${{ secrets.__SECRET___KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/__APP__-release.jks"
+          export __SECRET___KEYSTORE_FILE="$RUNNER_TEMP/__APP__-release.jks"
+          ./gradlew --no-daemon bundleRelease
+
+      # 容量対策: AAB は Secrets があるときだけ、7日で削除。
+      - name: Upload signed bundle for Google Play
+        if: env.HAS_RELEASE_KEY == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: __APP__-release-aab
+          path: __APP__/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 7
+          compression-level: 0
+
+      # 容量対策: Release は 1 つ・APK は 1 ファイルを毎回上書き（--clobber）。
+      - name: Publish debug APK to the __APP__-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk __APK__-debug.apk
+          NOTES="__APK__ debug APK built from ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7} (run ${GITHUB_RUN_NUMBER})."
+          if gh release view __APP__-latest > /dev/null 2>&1; then
+            gh release edit __APP__-latest --notes "$NOTES" --target "$GITHUB_SHA"
+            gh release upload __APP__-latest __APK__-debug.apk --clobber
+          else
+            gh release create __APP__-latest __APK__-debug.apk --title "__TITLE__ (latest debug build)" --notes "$NOTES" --target "$GITHUB_SHA" --prerelease
+          fi
