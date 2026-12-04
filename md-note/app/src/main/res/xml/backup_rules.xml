@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="mdnote.xml" />
+    <include domain="file" path="draft.md" />
+    <include domain="file" path="fonts/" />
+</full-backup-content>
