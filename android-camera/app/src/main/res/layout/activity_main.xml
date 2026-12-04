@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <TextView
+        android:id="@+id/recDot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="24dp"
+        android:text="@string/rec_dot"
+        android:textColor="#B3FF2020"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/stoppedText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="32dp"
+        android:text="@string/stopped_message"
+        android:textColor="#88FFFFFF"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/hintText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="64dp"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="@string/tap_hint"
+        android:textColor="#66FFFFFF"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <!-- First-run guide (P0) -->
+    <LinearLayout
+        android:id="@+id/onboarding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="24dp"
+        android:background="@drawable/card_bg"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/onboarding_title"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:lineSpacingMultiplier="1.2"
+            android:text="@string/onboarding_body"
+            android:textColor="#DDFFFFFF"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/onboardingOk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/onboarding_ok" />
+    </LinearLayout>
+
+    <!-- Protection stop notice (P2) -->
+    <TextView
+        android:id="@+id/protectionNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginTop="64dp"
+        android:gravity="center"
+        android:padding="24dp"
+        android:textColor="#FFFFB74D"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <!-- Settings panel -->
+    <LinearLayout
+        android:id="@+id/panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F0101010"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FF181818"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/startStop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/storageText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="#BBFFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/panelScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <Button
+                    android:id="@+id/permissionButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/permission_button"
+                    android:visibility="gone" />
+
+                <TextView
+                    style="@style/SectionLabel"
+                    android:text="@string/label_quality" />
+
+                <RadioGroup
+                    android:id="@+id/qualityGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton
+                        android:id="@+id/qualityLong"
+                        style="@style/Choice"
+                        android:text="@string/quality_long" />
+
+                    <RadioButton
+                        android:id="@+id/qualityStandard"
+                        style="@style/Choice"
+                        android:text="@string/quality_standard" />
+
+                    <RadioButton
+                        android:id="@+id/qualityHigh"
+                        style="@style/Choice"
+                        android:text="@string/quality_high" />
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/qualityCustomNote"
+                    style="@style/Note"
+                    android:text="@string/quality_custom"
+                    android:visibility="gone" />
+
+                <Switch
+                    android:id="@+id/audioSwitch"
+                    style="@style/Toggle"
+                    android:text="@string/label_audio" />
+
+                <TextView
+                    style="@style/SectionLabel"
+                    android:text="@string/label_save" />
+
+                <RadioGroup
+                    android:id="@+id/saveGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton
+                        android:id="@+id/saveAlbum"
+                        style="@style/Choice"
+                        android:text="@string/save_album" />
+
+                    <RadioButton
+                        android:id="@+id/saveFolder"
+                        style="@style/Choice"
+                        android:text="@string/save_folder" />
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/folderText"
+                    style="@style/Note" />
+
+                <TextView
+                    style="@style/SectionLabel"
+                    android:text="@string/label_camera" />
+
+                <RadioGroup
+                    android:id="@+id/lensGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton
+                        android:id="@+id/lensMain"
+                        style="@style/Choice"
+                        android:text="@string/lens_main" />
+
+                    <RadioButton
+                        android:id="@+id/lensWide"
+                        style="@style/Choice"
+                        android:text="@string/lens_ultrawide" />
+
+                    <RadioButton
+                        android:id="@+id/lensTele"
+                        style="@style/Choice"
+                        android:text="@string/lens_tele" />
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/cameraText"
+                    style="@style/Note" />
+
+                <Button
+                    android:id="@+id/recordingsButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/open_recordings" />
+
+                <Button
+                    android:id="@+id/advancedToggle"
+                    style="?android:attr/borderlessButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="start|center_vertical"
+                    android:text="@string/advanced_show" />
+
+                <LinearLayout
+                    android:id="@+id/advancedSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <Button
+                        android:id="@+id/cameraDetailButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/camera_detail_button" />
+
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="@string/label_resolution" />
+
+                    <Spinner
+                        android:id="@+id/resolutionSpinner"
+                        style="@style/Picker" />
+
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="@string/label_fps" />
+
+                    <Spinner
+                        android:id="@+id/fpsSpinner"
+                        style="@style/Picker" />
+
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="@string/label_codec" />
+
+                    <Spinner
+                        android:id="@+id/codecSpinner"
+                        style="@style/Picker" />
+
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="@string/label_bitrate" />
+
+                    <Spinner
+                        android:id="@+id/bitrateSpinner"
+                        style="@style/Picker" />
+
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="@string/label_save_detail" />
+
+                    <Spinner
+                        android:id="@+id/saveDetailSpinner"
+                        style="@style/Picker" />
+
+                    <Button
+                        android:id="@+id/chooseFolderButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/choose_folder" />
+
+                    <Switch
+                        android:id="@+id/stabilizationSwitch"
+                        style="@style/Toggle"
+                        android:text="@string/label_stabilization" />
+
+                    <Switch
+                        android:id="@+id/indicatorSwitch"
+                        style="@style/Toggle"
+                        android:text="@string/label_indicator" />
+
+                    <Switch
+                        android:id="@+id/volumeKeysSwitch"
+                        style="@style/Toggle"
+                        android:text="@string/label_volume_keys" />
+
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="@string/label_split" />
+
+                    <Spinner
+                        android:id="@+id/splitSpinner"
+                        style="@style/Picker" />
+
+                    <TextView
+                        style="@style/SectionLabel"
+                        android:text="@string/label_loop" />
+
+                    <Spinner
+                        android:id="@+id/loopSpinner"
+                        style="@style/Picker" />
+
+                    <TextView
+                        style="@style/Note"
+                        android:text="@string/loop_note" />
+
+                    <Switch
+                        android:id="@+id/overlaySwitch"
+                        style="@style/Toggle"
+                        android:text="@string/label_overlay" />
+
+                    <Switch
+                        android:id="@+id/overlayLocationSwitch"
+                        style="@style/Toggle"
+                        android:text="@string/label_overlay_location" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SectionLabel"
+                    android:text="@string/label_last_result" />
+
+                <TextView
+                    android:id="@+id/lastResultText"
+                    style="@style/Note" />
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FF181818"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/applyNote"
+                style="@style/Note"
+                android:layout_marginBottom="4dp"
+                android:text="@string/apply_note" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/closeButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/close" />
+
+                <Button
+                    android:id="@+id/applyNowButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/apply_now" />
+
+                <Button
+                    android:id="@+id/saveButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/save" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
