@@ -25,7 +25,7 @@ object HabitSuggest {
         Rule(listOf("運動", "筋トレ", "腕立て", "腹筋", "スクワット", "ジム", "exercise", "workout", "push-up", "pushup", "squat", "gym", "운동", "헬스", "运动", "健身", "ejercicio", "gimnasio", "sport", "muscu", "training", "fitness"), "💪", 3),
         Rule(listOf("瞑想", "マインドフル", "ヨガ", "ストレッチ", "深呼吸", "meditat", "mindful", "yoga", "stretch", "breath", "명상", "요가", "스트레칭", "冥想", "瑜伽", "拉伸", "伸展", "meditar", "estira", "méditer", "méditation", "étirement", "meditier", "dehn"), "🧘", 4),
         Rule(listOf("水", "白湯", "water", "hydrat", "물 ", "물을", "물2", "물 2", "喝水", "agua", "eau", "wasser"), "💧", 5),
-        Rule(listOf("スマホ", "SNS", "ゲーム", "phone", "social media", "screen", "폰", "휴대폰", "핸드폰", "手机", "手機", "móvil", "celular", "pantalla", "téléphone", "écran", "handy", "bildschirm"), "📵", 8),
+        Rule(listOf("スマホ", "SNS", "ゲーム", "phone", "social media", "screen", "폰", "휴대폰", "핸드폰", "手机", "手機", "móvil", "teléfono", "celular", "pantalla", "téléphone", "écran", "handy", "bildschirm"), "📵", 8),
         Rule(listOf("寝", "睡眠", "就寝", "早寝", "sleep", "bed", "자기", "수면", "잠", "睡", "dormir", "sueño", "coucher", "schlaf"), "😴", 9),
         Rule(listOf("野菜", "サラダ", "食", "自炊", "料理", "vegetable", "salad", "cook", "채소", "요리", "蔬菜", "做饭", "做飯", "verdura", "cocinar", "légume", "cuisiner", "gemüse", "kochen"), "🥗", 7),
         Rule(listOf("日記", "書く", "ジャーナル", "journal", "diary", "write", "일기", "日记", "写", "寫", "diario", "escribir", "écrire", "tagebuch", "schreiben"), "✍️", 6),

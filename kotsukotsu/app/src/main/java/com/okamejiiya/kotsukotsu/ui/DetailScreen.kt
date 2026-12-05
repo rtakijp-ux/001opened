@@ -43,9 +43,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.okamejiiya.kotsukotsu.R
+import com.okamejiiya.kotsukotsu.ui.theme.contentColorOn
 import com.okamejiiya.kotsukotsu.data.HabitRepository
 import com.okamejiiya.kotsukotsu.domain.AppState
 import com.okamejiiya.kotsukotsu.domain.GoalType
+import com.okamejiiya.kotsukotsu.domain.isMinutes
 import com.okamejiiya.kotsukotsu.domain.HabitMath
 import com.okamejiiya.kotsukotsu.domain.HabitOps
 import com.okamejiiya.kotsukotsu.domain.minutesLabel
@@ -139,7 +141,7 @@ fun DetailScreen(habitId: Long, state: AppState, today: Long, recorder: Recorder
                                             fontSize = 13.sp,
                                             fontWeight = if (day == today) FontWeight.Bold else FontWeight.Normal,
                                             color = when {
-                                                done -> Color.White
+                                                done -> contentColorOn(color)
                                                 future -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
                                                 HabitMath.isPaused(h, day) -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                                                 else -> MaterialTheme.colorScheme.onSurface
@@ -164,13 +166,13 @@ fun DetailScreen(habitId: Long, state: AppState, today: Long, recorder: Recorder
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatBox(stringResource(R.string.stat_rate30), HabitMath.rate30(h, today)?.let { "$it%" } ?: "—", Modifier.weight(1f))
-                StatBox(stringResource(R.string.stat_total), stringResource(R.string.n_times, HabitMath.totalDone(h)), Modifier.weight(1f))
+                StatBox(stringResource(R.string.stat_total), HabitMath.totalDone(h).let { plural(R.plurals.n_times, it, it) }, Modifier.weight(1f))
             }
 
-            if (h.goal.type == GoalType.AMOUNT) {
+            // Free focus timer, only for goals counted in minutes (not ml, pages…).
+            if (h.goal.isMinutes) {
                 OutlinedButton(onClick = onTimer, modifier = Modifier.fillMaxWidth()) {
                     Text("⏱ " + stringResource(R.string.timer_open))
-                    if (!state.hasPremium(com.okamejiiya.kotsukotsu.BuildConfig.DEBUG)) { HSpace(8.dp); PremiumTag() }
                 }
             }
 

@@ -8,7 +8,11 @@ import com.okamejiiya.kotsukotsu.domain.MAX_DO_TIMES
 import com.okamejiiya.kotsukotsu.domain.PraiseStyle
 import com.okamejiiya.kotsukotsu.domain.ThemeColor
 import com.okamejiiya.kotsukotsu.domain.Entry
+import com.okamejiiya.kotsukotsu.domain.Bond
+import com.okamejiiya.kotsukotsu.domain.Gift
 import com.okamejiiya.kotsukotsu.domain.Goal
+import com.okamejiiya.kotsukotsu.domain.Growth
+import com.okamejiiya.kotsukotsu.domain.Keepsake
 import com.okamejiiya.kotsukotsu.domain.GoalType
 import com.okamejiiya.kotsukotsu.domain.Habit
 import com.okamejiiya.kotsukotsu.domain.HabitSuggest
@@ -45,6 +49,7 @@ object StateCodec {
         root.put("darkMode", state.darkMode.name)
         root.put("streakShield", state.streakShield)
         root.put("coachGoal", state.coachGoal)
+        root.put("growth", encodeGrowth(state.growth))
         val arr = JSONArray()
         for (h in state.habits) arr.put(encodeHabit(h))
         root.put("habits", arr)
@@ -107,11 +112,43 @@ object StateCodec {
             darkMode = enumOr(root.optString("darkMode"), DarkMode.SYSTEM),
             streakShield = root.optBoolean("streakShield", false),
             coachGoal = root.optString("coachGoal").take(300),
+            growth = root.optJSONObject("growth")?.let { decodeGrowth(it) } ?: Growth(),
         )
+    }
+
+    private fun encodeGrowth(g: Growth): JSONObject = JSONObject().apply {
+        put("inv", JSONObject().apply { g.inventory.forEach { (k, n) -> put(k.name, n) } })
+        put("bonds", JSONObject().apply {
+            g.bonds.forEach { (a, b) -> put(a.name, JSONObject().put("s", b.smart).put("h", b.heart).put("g", b.gifts)) }
+        })
+        put("album", JSONObject().apply { g.keepsakes.forEach { (k, a) -> put(k.name, a.name) } })
+        put("seen", JSONArray(g.discovered.map { it.name }.sorted()))
+        put("settled", g.settledDay)
+        put("awarded", g.awardedDay)
+        put("idle", g.idleDays)
+    }
+
+    private fun decodeGrowth(o: JSONObject): Growth {
+        val inv = HashMap<Gift, Int>()
+        o.optJSONObject("inv")?.let { j -> j.keys().forEach { k -> enumOrNull<Gift>(k)?.let { g -> j.optInt(k).takeIf { it > 0 }?.let { inv[g] = it.coerceAtMost(999) } } } }
+        val bonds = HashMap<Avatar, Bond>()
+        o.optJSONObject("bonds")?.let { j ->
+            j.keys().forEach { k ->
+                val a = enumOrNull<Avatar>(k) ?: return@forEach
+                val b = j.optJSONObject(k) ?: return@forEach
+                bonds[a] = Bond(b.optInt("s").coerceIn(0, 999), b.optInt("h").coerceIn(0, 999), b.optInt("g").coerceAtLeast(0))
+            }
+        }
+        val album = HashMap<Keepsake, Avatar>()
+        o.optJSONObject("album")?.let { j -> j.keys().forEach { k -> val ks = enumOrNull<Keepsake>(k); val a = enumOrNull<Avatar>(j.optString(k)); if (ks != null && a != null) album[ks] = a } }
+        val seen = o.optJSONArray("seen")?.let { a -> (0 until a.length()).mapNotNull { enumOrNull<Gift>(a.optString(it)) }.toSet() } ?: emptySet()
+        return Growth(inv, bonds, album, seen, o.optLong("settled", -1), o.optLong("awarded", -1), o.optInt("idle", 0).coerceAtLeast(0))
     }
 
     private inline fun <reified E : Enum<E>> enumOr(name: String, default: E): E =
         runCatching { enumValueOf<E>(name) }.getOrDefault(default)
+
+    private inline fun <reified E : Enum<E>> enumOrNull(name: String): E? = runCatching { enumValueOf<E>(name) }.getOrNull()
 
     private fun minutesOrNull(o: JSONObject, key: String): Int? =
         if (!o.has(key) || o.isNull(key)) null else o.optInt(key, -1).takeIf { it in 0 until 24 * 60 }

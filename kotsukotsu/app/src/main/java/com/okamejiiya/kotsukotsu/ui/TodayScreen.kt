@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.okamejiiya.kotsukotsu.BuildConfig
 import com.okamejiiya.kotsukotsu.R
+import com.okamejiiya.kotsukotsu.ui.theme.contentColorOn
 import com.okamejiiya.kotsukotsu.data.HabitRepository
 import com.okamejiiya.kotsukotsu.domain.AppState
 import com.okamejiiya.kotsukotsu.domain.Avatar
@@ -80,6 +81,7 @@ fun TodayScreen(
     onReorder: () -> Unit,
     onPremium: () -> Unit,
     onCoach: () -> Unit,
+    onBuddy: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -166,8 +168,15 @@ fun TodayScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    if (state.avatar != Avatar.NONE) {
-                        AvatarView(state.avatar, if (total > 0 && done == total) Mood.CHEER else if (done > 0) Mood.HAPPY else Mood.IDLE, 72.dp)
+                    // Tap the buddy to raise it (gifts, growth, keepsakes).
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clickable { onBuddy() }) {
+                        if (state.avatar != Avatar.NONE) {
+                            BuddyAvatar(
+                                state.avatar, state.growth,
+                                if (total > 0 && done == total) Mood.CHEER else if (done > 0) Mood.HAPPY else Mood.IDLE, 72.dp,
+                            )
+                        }
+                        GiftBadge(state.growth.giftCount)
                     }
                 }
                 if (state.avatar != Avatar.NONE && idleLine.isNotBlank()) {
@@ -349,7 +358,7 @@ private fun HabitRow(
                 contentAlignment = Alignment.Center,
             ) {
                 when {
-                    done -> Icon(Icons.Default.Check, contentDescription = stringResource(R.string.cd_done), tint = Color.White)
+                    done -> Icon(Icons.Default.Check, contentDescription = stringResource(R.string.cd_done), tint = contentColorOn(color))
                     h.goal.type == GoalType.COUNT && value > 0 -> Text("$value", color = color, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     else -> Text(if (h.goal.type == GoalType.COUNT) "+1" else "", color = color, fontWeight = FontWeight.Bold)
                 }

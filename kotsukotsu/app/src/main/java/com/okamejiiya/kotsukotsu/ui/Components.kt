@@ -96,9 +96,9 @@ fun daysLabel(days: Set<Int>): String {
 @Composable
 fun goalLabel(g: Goal): String = when (g.type) {
     GoalType.CHECK -> stringResource(R.string.goal_check)
-    GoalType.COUNT -> stringResource(R.string.goal_count_label, g.target)
+    GoalType.COUNT -> plural(R.plurals.goal_count_label, g.target, g.target)
     GoalType.AMOUNT -> stringResource(R.string.goal_amount_label, g.target, g.unit)
-    GoalType.WEEKLY -> stringResource(R.string.goal_weekly_label, g.target)
+    GoalType.WEEKLY -> plural(R.plurals.goal_weekly_label, g.target, g.target)
 }
 
 @Composable
@@ -107,7 +107,7 @@ fun streakText(h: Habit, n: Int): String =
 
 @Composable
 fun unitText(h: Habit, n: Int): String =
-    if (h.goal.type == GoalType.WEEKLY) stringResource(R.string.n_weeks, n) else stringResource(R.string.n_days, n)
+    if (h.goal.type == GoalType.WEEKLY) plural(R.plurals.n_weeks, n, n) else plural(R.plurals.n_days, n, n)
 
 fun Long.asColor(): Color = Color(this.toInt())
 
@@ -184,6 +184,11 @@ fun StatBox(label: String, value: String, modifier: Modifier = Modifier) {
     }
 }
 
+/** Quantity string (one/other…) so "1 day" / "2 days" read correctly in every language. */
+@Composable
+fun plural(id: Int, count: Int, vararg args: Any): String =
+    androidx.compose.ui.platform.LocalContext.current.resources.getQuantityString(id, count, *args)
+
 /** "🔒 Premium" tag shown next to locked options. */
 @Composable
 fun PremiumTag() {
@@ -191,10 +196,17 @@ fun PremiumTag() {
         Modifier.background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(12.dp))
+        val c = MaterialTheme.colorScheme.onSecondaryContainer
+        Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(12.dp), tint = c)
         Spacer(Modifier.width(3.dp))
-        Text(stringResource(R.string.premium_tag), fontSize = 11.sp)
+        Text(stringResource(R.string.premium_tag), fontSize = 11.sp, color = c, maxLines = 1, softWrap = false)
     }
+}
+
+/** Small lock used inside buttons and chips (never wraps, so it cannot blow up a button's height in long languages). */
+@Composable
+fun PremiumLock(size: androidx.compose.ui.unit.Dp = 16.dp) {
+    Icon(Icons.Default.Lock, contentDescription = stringResource(R.string.premium_tag), modifier = Modifier.size(size))
 }
 
 /** Heatmap: columns are weeks (oldest first), rows Monday–Sunday. */

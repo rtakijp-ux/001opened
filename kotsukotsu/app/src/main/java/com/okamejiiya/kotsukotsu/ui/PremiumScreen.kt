@@ -68,7 +68,7 @@ fun PremiumScreen(state: AppState, billing: BillingManager, onBack: () -> Unit) 
             SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        if (state.premium) {
+                        if (state.hasPremium(com.okamejiiya.kotsukotsu.BuildConfig.DEBUG)) {
                             Text(stringResource(R.string.premium_active), style = MaterialTheme.typography.titleLarge)
                             Text(stringResource(R.string.premium_thanks), style = MaterialTheme.typography.bodyMedium)
                         } else {
@@ -79,9 +79,14 @@ fun PremiumScreen(state: AppState, billing: BillingManager, onBack: () -> Unit) 
                     AvatarView(Avatar.SORA, Mood.CHEER, 72.dp)
                 }
                 VSpace(8.dp)
+                // A peek at the Premium cheer buddies.
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    listOf(Avatar.GOU, Avatar.REIKA, Avatar.MOCHI, Avatar.MOYAPPI, Avatar.BONYO).forEach { AvatarView(it, Mood.HAPPY, 52.dp) }
+                }
+                VSpace(4.dp)
                 listOf(
                     R.string.pf_unlimited, R.string.pf_coach, R.string.pf_avatars, R.string.pf_praise, R.string.pf_themes,
-                    R.string.pf_stats, R.string.pf_shield, R.string.pf_timer, R.string.pf_csv, R.string.pf_support,
+                    R.string.pf_stats, R.string.pf_shield, R.string.pf_csv, R.string.pf_support,
                 ).forEach {
                     Text("✓ " + stringResource(it), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 2.dp))
                 }

@@ -220,8 +220,8 @@ fun EditHabitScreen(
                                 HSpace(8.dp)
                                 if (type == GoalType.AMOUNT) {
                                     OutlinedTextField(
-                                        value = unit, onValueChange = { unit = it.take(6) }, singleLine = true,
-                                        label = { Text(stringResource(R.string.unit)) }, modifier = Modifier.width(110.dp),
+                                        value = unit, onValueChange = { unit = it.take(12) }, singleLine = true,
+                                        label = { Text(stringResource(R.string.unit)) }, modifier = Modifier.width(140.dp),
                                     )
                                 } else Text(stringResource(R.string.times_suffix))
                             }

@@ -4,6 +4,9 @@ import android.content.Context
 import android.util.Log
 import com.okamejiiya.kotsukotsu.BuildConfig
 import com.okamejiiya.kotsukotsu.domain.AppState
+import com.okamejiiya.kotsukotsu.domain.Avatar
+import com.okamejiiya.kotsukotsu.domain.Gift
+import com.okamejiiya.kotsukotsu.domain.GrowthRules
 import com.okamejiiya.kotsukotsu.domain.Habit
 import com.okamejiiya.kotsukotsu.domain.HabitMath
 import com.okamejiiya.kotsukotsu.domain.HabitOps
@@ -116,6 +119,20 @@ object HabitRepository {
 
     fun move(from: Int, to: Int) = update { s -> s.copy(habits = HabitOps.move(s.habits, from, to)) }
 
+    /** Brings buddy growth up to today (gifts for reached goals, regression for idle days). */
+    fun settleGrowth(): GrowthRules.Settled? {
+        var result: GrowthRules.Settled? = null
+        update { s -> GrowthRules.settle(s, today()).also { result = it }.let { s.copy(growth = it.growth) } }
+        return result
+    }
+
+    /** Gives a gift to a buddy. Returns null when the gift is not in the inventory. */
+    fun feed(avatar: Avatar, gift: Gift): GrowthRules.Fed? {
+        var result: GrowthRules.Fed? = null
+        update { s -> GrowthRules.feed(s.growth, avatar, gift)?.also { result = it }?.let { s.copy(growth = it.growth) } ?: s }
+        return result
+    }
+
     fun setPremium(purchased: Boolean) = update { it.copy(premium = purchased) }
 
     /** Backup export: habits and settings only (purchases stay with Google Play). */
@@ -129,7 +146,7 @@ object HabitRepository {
                 habits = imported.habits, dayStartHour = imported.dayStartHour,
                 praiseOn = imported.praiseOn, confettiOn = imported.confettiOn, praiseStyle = imported.praiseStyle,
                 avatar = imported.avatar, theme = imported.theme, darkMode = imported.darkMode,
-                streakShield = imported.streakShield, coachGoal = imported.coachGoal,
+                streakShield = imported.streakShield, coachGoal = imported.coachGoal, growth = imported.growth,
             )
         }
     }

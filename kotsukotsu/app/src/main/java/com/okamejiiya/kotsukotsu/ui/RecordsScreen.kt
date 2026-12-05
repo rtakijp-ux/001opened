@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -67,7 +67,7 @@ fun RecordsScreen(modifier: Modifier, state: AppState, today: Long, onStats: () 
                     (thisRate?.let { "$it%" } ?: "—") + (diff?.let { if (it >= 0) "  (+$it)" else "  ($it)" } ?: ""),
                     Modifier.weight(1f),
                 )
-                StatBox(stringResource(R.string.records_total), stringResource(R.string.n_times, habits.sumOf { HabitMath.totalDone(it) }), Modifier.weight(1f))
+                StatBox(stringResource(R.string.records_total), habits.sumOf { HabitMath.totalDone(it) }.let { plural(R.plurals.n_times, it, it) }, Modifier.weight(1f))
             }
             val bestHabit = habits.maxByOrNull { HabitMath.longestStreak(it, today, shield) }
             if (bestHabit != null) {
@@ -79,7 +79,7 @@ fun RecordsScreen(modifier: Modifier, state: AppState, today: Long, onStats: () 
             }
             if (diff != null) {
                 Text(
-                    if (diff >= 0) stringResource(R.string.records_up, diff) else stringResource(R.string.records_down, -diff),
+                    if (diff >= 0) plural(R.plurals.records_up, diff, diff) else plural(R.plurals.records_down, -diff, -diff),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -111,12 +111,14 @@ fun RecordsScreen(modifier: Modifier, state: AppState, today: Long, onStats: () 
             }
         }
 
-        // coach & detailed stats
+        // coach & detailed stats (both open for everyone; Premium parts are locked inside the screens)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onCoach, modifier = Modifier.weight(1f)) { Text("🤖 " + stringResource(R.string.coach_title)) }
-            OutlinedButton(onClick = onStats, modifier = Modifier.weight(1f)) {
-                Text("📊 " + stringResource(R.string.stats_title), maxLines = 1)
-                if (!premium) { HSpace(4.dp); PremiumTag() }
+            val pad = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
+            OutlinedButton(onClick = onCoach, modifier = Modifier.weight(1f), contentPadding = pad) {
+                Text("🤖 " + stringResource(R.string.coach_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            OutlinedButton(onClick = onStats, modifier = Modifier.weight(1f), contentPadding = pad) {
+                Text("📊 " + stringResource(R.string.stats_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
 
@@ -125,16 +127,28 @@ fun RecordsScreen(modifier: Modifier, state: AppState, today: Long, onStats: () 
         SectionCard {
             Text(stringResource(R.string.badges_title, earned.size, Badge.entries.size), style = MaterialTheme.typography.titleSmall)
             VSpace(8.dp)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Badge.entries.forEach { b ->
-                    val got = b in earned
-                    Column(
-                        Modifier.width(76.dp).alpha(if (got) 1f else 0.35f)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp)).padding(6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Box(contentAlignment = Alignment.Center) { Text(if (got) b.emoji else "🔒", fontSize = 26.sp) }
-                        Text(badgeName(b), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
+            // Always a clean 4-column grid, whatever the screen width.
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Badge.entries.chunked(4).forEach { rowBadges ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        rowBadges.forEach { b ->
+                            val got = b in earned
+                            Column(
+                                Modifier.weight(1f)
+                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp)).padding(6.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Box(contentAlignment = Alignment.Center, modifier = Modifier.alpha(if (got) 1f else 0.4f)) {
+                                    Text(if (got) b.emoji else "🔒", fontSize = 26.sp)
+                                }
+                                Text(
+                                    badgeName(b), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    color = if (got) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                )
+                            }
+                        }
+                        repeat(4 - rowBadges.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }

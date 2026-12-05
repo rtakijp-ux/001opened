@@ -31,14 +31,34 @@
     <string name="days_weekdays">Entre semana</string>
     <string name="days_weekend">Fines de semana</string>
     <string name="goal_check">Hecho / no hecho</string>
-    <string name="goal_count_label">%1$d veces al día</string>
+    <plurals name="goal_count_label">
+        <item quantity="one">Una vez al día</item>
+        <item quantity="many">%1$d veces al día</item>
+        <item quantity="other">%1$d veces al día</item>
+    </plurals>
     <string name="goal_amount_label">%1$d %2$s al día</string>
-    <string name="goal_weekly_label">%1$d días a la semana</string>
+    <plurals name="goal_weekly_label">
+        <item quantity="one">%1$d día a la semana</item>
+        <item quantity="many">%1$d días a la semana</item>
+        <item quantity="other">%1$d días a la semana</item>
+    </plurals>
     <string name="streak_days">Racha de %1$d días</string>
     <string name="streak_weeks">Racha de %1$d semanas</string>
-    <string name="n_days">%1$d días</string>
-    <string name="n_weeks">%1$d semanas</string>
-    <string name="n_times">%1$d veces</string>
+    <plurals name="n_days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="many">%1$d días</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <plurals name="n_weeks">
+        <item quantity="one">%1$d semana</item>
+        <item quantity="many">%1$d semanas</item>
+        <item quantity="other">%1$d semanas</item>
+    </plurals>
+    <plurals name="n_times">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="many">%1$d veces</item>
+        <item quantity="other">%1$d veces</item>
+    </plurals>
     <string name="premium_tag">Premium</string>
     <string name="heatmap_less">Menos</string>
     <string name="heatmap_more">Más</string>
@@ -101,7 +121,7 @@
     <string name="per_day">por día</string>
     <string name="unit">Unidad</string>
     <string name="times_suffix">veces</string>
-    <string name="weekly_note">Cualquier %1$d días a la semana. Las rachas cuentan por semanas.</string>
+    <string name="weekly_note">Los %1$d días que prefieras de la semana. Las rachas cuentan por semanas.</string>
     <string name="days_title_weekly">Días de aviso</string>
     <string name="days_title">Días</string>
     <string name="days_required">Elige al menos un día</string>
@@ -149,8 +169,16 @@
     <string name="records_wait_text">En unos 3 días verás tu cumplimiento semanal, un mapa de calor y las rachas de cada hábito.</string>
     <string name="records_week_rate">Esta semana</string>
     <string name="records_total">Registros totales</string>
-    <string name="records_up">%1$d puntos más que la semana pasada. ¡Genial!</string>
-    <string name="records_down">%1$d puntos menos que la semana pasada. Paso a paso.</string>
+    <plurals name="records_up">
+        <item quantity="one">%1$d punto más que la semana pasada. ¡Genial!</item>
+        <item quantity="many">%1$d puntos más que la semana pasada. ¡Genial!</item>
+        <item quantity="other">%1$d puntos más que la semana pasada. ¡Genial!</item>
+    </plurals>
+    <plurals name="records_down">
+        <item quantity="one">%1$d punto menos que la semana pasada. Paso a paso.</item>
+        <item quantity="many">%1$d puntos menos que la semana pasada. Paso a paso.</item>
+        <item quantity="other">%1$d puntos menos que la semana pasada. Paso a paso.</item>
+    </plurals>
     <string name="records_15weeks">Últimas 15 semanas</string>
     <string name="records_per_habit">Por hábito</string>
     <string name="best_short">mejor %1$s</string>
@@ -177,7 +205,6 @@
     <string name="coach_hello">¡Hola! Sigamos, un pequeño paso cada vez.</string>
     <string name="coach_tips">Consejos según tus registros</string>
     <string name="coach_tips_more_soon">Aparecerán más consejos a medida que registres.</string>
-    <string name="coach_more_premium">Ver %1$d consejos más</string>
     <string name="coach_ai_title">Coach con IA (en el dispositivo)</string>
     <string name="coach_ai_desc">Gemini Nano, en tu teléfono, escribe consejos personales a partir de tus registros y tu meta. No se envía nada.</string>
     <string name="coach_goal_label">Tu meta</string>
@@ -195,16 +222,24 @@
     <string name="coach_ai_disclaimer">Consejos generados por IA. Puede que no siempre sean exactos.</string>
     <string name="coach_ai_failed">La IA no pudo responder esta vez. Inténtalo más tarde.</string>
     <string name="ins_nothing">Añade un hábito para empezar. Los pequeños funcionan mejor.</string>
-    <string name="ins_today_left">Te quedan %1$d de %2$d hábitos hoy. ¡Empieza por el más fácil!</string>
+    <plurals name="ins_today_left">
+        <item quantity="one">Te queda %1$d hábito de %2$d hoy. ¡Empieza por el más fácil!</item>
+        <item quantity="many">Te quedan %1$d hábitos de %2$d hoy. ¡Empieza por el más fácil!</item>
+        <item quantity="other">Te quedan %1$d hábitos de %2$d hoy. ¡Empieza por el más fácil!</item>
+    </plurals>
     <string name="ins_all_done">Hoy está todo hecho. ¡Buen trabajo, descansa!</string>
-    <string name="ins_near_record">“%1$s”: ¡%2$d más para un nuevo récord!</string>
+    <string name="ins_near_record">“%1$s”: ¡%2$s más para un nuevo récord!</string>
     <string name="ins_new_record">“%1$s” lleva una racha récord de %2$d. ¡Sigue así!</string>
     <string name="ins_slipping">“%1$s” bajó del %2$d%% al %3$d%% en las últimas dos semanas. Prueba a hacerlo más pequeño por ahora.</string>
     <string name="ins_too_hard">“%1$s” está al %2$d%%. Una meta más baja o menos días pueden ayudar a mantenerlo.</string>
     <string name="ins_strong">“%1$s” está al %2$d%%. ¡Ya es un hábito de verdad!</string>
     <string name="ins_weak_day">El %1$s es tu día más difícil (%2$d%%). Una meta más ligera o un aviso ese día pueden ayudar.</string>
     <string name="ins_suggest_time">Sueles hacer “%1$s” hacia las %2$s. Un aviso a esa hora puede ayudar.</string>
-    <string name="ins_long_pause">“%1$s” lleva %2$d días en pausa. Retómalo con un paso pequeño cuando quieras.</string>
+    <plurals name="ins_long_pause">
+        <item quantity="one">“%1$s” lleva %2$d día en pausa. Retómalo con un paso pequeño cuando quieras.</item>
+        <item quantity="many">“%1$s” lleva %2$d días en pausa. Retómalo con un paso pequeño cuando quieras.</item>
+        <item quantity="other">“%1$s” lleva %2$d días en pausa. Retómalo con un paso pequeño cuando quieras.</item>
+    </plurals>
     <string name="ins_getting_started">Primera semana: solo intenta marcarlo hoy. Lo que cuenta es aparecer.</string>
     <string name="language">Idioma</string>
     <string name="language_system">Predeterminado del sistema</string>
@@ -286,13 +321,12 @@
     <string name="premium_free_title">Gratis: hasta %1$d hábitos</string>
     <string name="premium_free_text">Todo lo básico es gratis. Premium añade:</string>
     <string name="pf_unlimited">Hábitos ilimitados</string>
-    <string name="pf_coach">Coach con IA (en el dispositivo) y todos los consejos</string>
-    <string name="pf_avatars">Todos los compañeros de ánimos</string>
+    <string name="pf_coach">Coach con IA (en el dispositivo)</string>
+    <string name="pf_avatars">Los 9 compañeros para cuidar</string>
     <string name="pf_praise">Todos los estilos de felicitación</string>
     <string name="pf_themes">Temas de color</string>
     <string name="pf_stats">Estadísticas detalladas</string>
     <string name="pf_shield">Escudo de racha</string>
-    <string name="pf_timer">Temporizador de enfoque</string>
     <string name="pf_csv">Exportar CSV</string>
     <string name="pf_support">Apoyas el desarrollo</string>
     <string name="premium_not_ready">Las compras aún no están disponibles. Los precios aparecerán aquí cuando la app esté en Google Play.</string>
@@ -321,7 +355,7 @@
         <item>Beber 2 L de agua</item>
         <item>Meditar 5 min</item>
         <item>Dormir antes de las 23</item>
-        <item>Sin móvil antes de dormir</item>
+        <item>Sin teléfono antes de dormir</item>
         <item>Escribir un diario</item>
         <item>Estiramientos</item>
     </string-array>
@@ -354,7 +388,7 @@
         <item>¡Increíble! ¡Mantén esa energía!</item>
         <item>¡Hoy estás que ardes!</item>
         <item>¡Buen trabajo! ¡Choca esos cinco! ✋</item>
-        <item>¡Lo petaste!</item>
+        <item>¡Lo lograste!</item>
     </string-array>
     <string-array name="praise_energetic_all">
         <item>¡TODO HECHO! ¡Imparable! 🎉</item>
@@ -431,7 +465,7 @@
         <item>Un poema completo, escrito con actos.</item>
     </string-array>
     <string-array name="praise_poet_streak">
-        <item>%1$d días, un sendero por el bosque.</item>
+        <item>%1$d pasos, un sendero por el bosque.</item>
         <item>%1$d piedras sobre el arroyo.</item>
         <item>%1$d amaneceres, todos tuyos.</item>
     </string-array>
@@ -647,5 +681,143 @@
         <item>Bonyo~ sin prisa, la Tierra sigue girando igual~</item>
         <item>Vamos a tocar solo una cosita hoy con calma~</item>
         <item>En modo gelatina~ pulsa cuando te apetezca~</item>
+    </string-array>
+    <string name="hour_short">%1$dh</string>
+    <string name="gift_received">🎁 Regalo para tu compañero: %1$s</string>
+    <string name="buddy_title">Sala del compañero</string>
+    <string name="buddy_tap">Cuídame</string>
+    <string name="buddy_none">Elige un compañero abajo para empezar a cuidarlo.</string>
+    <string name="buddy_smart">Inteligencia</string>
+    <string name="buddy_heart">Corazón</string>
+    <string name="buddy_level">Nv %1$d</string>
+    <string name="buddy_next">Faltan %1$d para el siguiente nivel</string>
+    <string name="buddy_max">¡Nivel máximo!</string>
+    <string name="buddy_level_up">✨ ¡Sube de nivel! %1$s ha crecido un poco.</string>
+    <string name="mood_happy">De muy buen humor</string>
+    <string name="mood_lonely">Un poco solo. Ayer te echó de menos.</string>
+    <string name="mood_sad">Decaído: su crecimiento retrocede mientras no registras nada. Con un solo registro hoy se anima.</string>
+    <string name="gifts_title">Regalos (%1$d)</string>
+    <string name="gifts_empty">Cumple tus metas para conseguir regalos: completar el día da un regalo, la mitad un tentempié, y los hitos de racha o una semana perfecta dan regalos raros.</string>
+    <string name="gift_give_hint">Toca un regalo para dárselo.</string>
+    <string name="gift_rice_ball">Bola de arroz</string>
+    <string name="gift_cookie">Galleta</string>
+    <string name="gift_picture_book">Libro ilustrado</string>
+    <string name="gift_flower">Tulipán</string>
+    <string name="gift_puzzle">Puzle</string>
+    <string name="gift_music_box">Caja de música</string>
+    <string name="gift_cake">Pastel</string>
+    <string name="gift_telescope">Telescopio</string>
+    <string name="gift_star_jar">Frasco de estrellas</string>
+    <string name="keepsake_got">🎀 %1$s te devuelve el detalle: %2$s</string>
+    <string name="album_title">Álbum de recuerdos %1$d/%2$d</string>
+    <string name="album_hint">Los compañeros a veces te devuelven el detalle, más a menudo cuanto más corazón tienen. ¡Colecciónalos todos!</string>
+    <string name="collection_title">Colección de regalos %1$d/%2$d</string>
+    <string name="ks_clover">Trébol de cuatro hojas</string>
+    <string name="ks_acorn">Bellota</string>
+    <string name="ks_shell">Concha</string>
+    <string name="ks_gem">Piedra brillante</string>
+    <string name="ks_letter">Carta</string>
+    <string name="ks_drawing">Tu retrato</string>
+    <string name="ks_flower_crown">Corona de flores</string>
+    <string name="ks_balloon">Globo</string>
+    <string name="ks_feather">Pluma</string>
+    <string name="ks_maple">Hoja roja</string>
+    <string name="ks_ribbon">Lazo</string>
+    <string name="ks_bell">Campanita</string>
+    <string name="ks_snowflake">Copo de nieve</string>
+    <string name="ks_rainbow">Arcoíris</string>
+    <string name="ks_moon">Luna creciente</string>
+    <string name="ks_treasure_map">Mapa del tesoro</string>
+    <string name="buddy_friends">Tus compañeros</string>
+    <string name="buddy_rules_title">Cómo funciona</string>
+    <string name="buddy_rules">• Completa todos los hábitos previstos del día: 1 regalo. La mitad: un tentempié.\n• Los hitos de racha (7, 21, 30, 50, 66, 100…) dan un regalo raro y una semana perfecta de lunes a domingo da 🌟.\n• Dar regalos hace crecer la inteligencia (🧠) y el corazón (💗). Cuanto más corazón, más fuerte el vínculo (🤍→💖) y más detalles a cambio.\n• Si un día previsto no haces nada, tus compañeros se sienten solos. Desde el segundo día seguido, todos pierden un poco de crecimiento cada día, y uno decaído crece a la mitad. Un solo registro les devuelve la sonrisa.</string>
+    <string name="stage_0">Recién conocidos</string>
+    <string name="stage_1">Amigos</string>
+    <string name="stage_2">Amigos íntimos</string>
+    <string name="stage_3">Compañeros inseparables</string>
+    <string name="stage_4">Almas gemelas</string>
+    <string name="stats_more_title">Análisis por hora, mes y hábito</string>
+    <string name="stats_locked">Con Premium verás cuándo sueles registrar, cómo fue cada mes y el cumplimiento de 90 días de cada hábito.</string>
+    <string name="notif_timing_note">Para ahorrar batería, Android puede enviar los avisos unos minutos antes o después.</string>
+    <string-array name="thanks_hina">
+        <item>¿Para mí? ¡Muchas gracias, me hace muy feliz!</item>
+        <item>Lo guardaré con cariño. Siempre me cuidas tan bien.</item>
+        <item>¡Gracias! Tu cariño también me llena de energía.</item>
+    </string-array>
+    <string-array name="lonely_hina">
+        <item>Te eché un poquito de menos… ¿hacemos solo una cosita hoy?</item>
+        <item>Descansar está bien, pero me encantará volver a verte.</item>
+    </string-array>
+    <string-array name="thanks_sora">
+        <item>¿En serio, para mí? ¡Gracias, colega!</item>
+        <item>¡Genial! Tú sí que me entiendes.</item>
+        <item>Ja, eres lo más. Te debo una.</item>
+    </string-array>
+    <string-array name="lonely_sora">
+        <item>Oye, ¿dónde te metiste? Sin ti esto es un rollo.</item>
+        <item>Sin presión, pero… ¿una rapidita hoy? Te acompaño.</item>
+    </string-array>
+    <string-array name="thanks_gou">
+        <item>Hmph. Combustible para entrenar. Lo acepto.</item>
+        <item>Bien. Te lo has ganado, y yo también.</item>
+        <item>Gracias. ¡Y ahora no te relajes!</item>
+    </string-array>
+    <string-array name="lonely_gou">
+        <item>¡¿Dónde estabas?! ¡El entrenamiento no se hace solo!</item>
+        <item>Un día fallado es descanso. Dos, una costumbre. ¡Vuelve aquí!</item>
+    </string-array>
+    <string-array name="thanks_reika">
+        <item>Gracias. Una elección muy acertada, debo decir.</item>
+        <item>…Me alegra. Le daré buen uso.</item>
+        <item>Tu constancia se lo ha ganado. Bien hecho, por ambas partes.</item>
+    </string-array>
+    <string-array name="lonely_reika">
+        <item>Has estado ausente. No estaba… preocupada. En absoluto.</item>
+        <item>Saltártelo baja la curva. Corrijamos el rumbo hoy.</item>
+    </string-array>
+    <string-array name="thanks_pippo">
+        <item>Regalo recibido. Nivel de felicidad: subiendo. Gracias.</item>
+        <item>Análisis: esto ha sido muy amable. Guardado en mi memoria.</item>
+        <item>Gracias. Mi núcleo-corazón brilla más.</item>
+    </string-array>
+    <string-array name="lonely_pippo">
+        <item>Conexión perdida… Buscándote… Por favor, registra algo.</item>
+        <item>Faltan datos de actividad. Pippo está en modo ahorro triste.</item>
+    </string-array>
+    <string-array name="thanks_koro">
+        <item>¡¿Para mí?! ¡Gracias, gracias! *mueve la cola*</item>
+        <item>¡Bien! ¡Lo guardaré para siempre, guau!</item>
+        <item>¡Eres el mejor humano del mundo! ¡Te quiero!</item>
+    </string-array>
+    <string-array name="lonely_koro">
+        <item>*gimotea* …¿Dónde estabas? Te esperé junto a la puerta.</item>
+        <item>¿Jugamos mañana, vale? Estaré aquí mismo, guau…</item>
+    </string-array>
+    <string-array name="thanks_mochi">
+        <item>Mm, no está mal, miau. Lo acepto… ronroneo.</item>
+        <item>Vale, lo admito. Estoy contento, miau~</item>
+        <item>Conoces mis gustos, miau. Luego me acaricias.</item>
+    </string-array>
+    <string-array name="lonely_mochi">
+        <item>Hmph. No te estaba esperando ni nada, miau.</item>
+        <item>…Sin ti está todo muy callado, miau. Solo un poco.</item>
+    </string-array>
+    <string-array name="thanks_moyappi">
+        <item>Jojo… un regalo. Mi brote tiembla de alegría…</item>
+        <item>Lo absorberé… despacito… gracias…</item>
+        <item>Misterioso. Mis raíces se sienten calentitas…</item>
+    </string-array>
+    <string-array name="lonely_moyappi">
+        <item>El bosque está callado… demasiado… ¿dónde estás…?</item>
+        <item>Mi brote se marchita… riégame con un registro…</item>
+    </string-array>
+    <string-array name="thanks_bonyo">
+        <item>Bonyo~ ¿para mí? Me derrito de felicidad~</item>
+        <item>Blandito… gracias~ qué calentito~</item>
+        <item>¡Bien~! Lo guardo en mi barriguita blandita~</item>
+    </string-array>
+    <string-array name="lonely_bonyo">
+        <item>Bonyo… sin ti estoy todo aplastado y triste…</item>
+        <item>Temblequeo… ¿solo una cosita chiquitita hoy~?</item>
     </string-array>
 </resources>

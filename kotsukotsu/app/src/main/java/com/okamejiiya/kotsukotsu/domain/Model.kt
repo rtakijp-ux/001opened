@@ -60,6 +60,12 @@ data class Habit(
     val hasNotifications: Boolean get() = doTimes.isNotEmpty() || nudgeMinutes != null
 }
 
+/** Units that mean minutes in the supported languages (the focus timer only makes sense for these). */
+private val MINUTE_UNITS = setOf("分", "分間", "min", "mins", "min.", "minute", "minutes", "분", "分钟", "分鐘", "minuto", "minutos", "minuten", "minuti")
+
+/** True for an amount goal counted in minutes (e.g. "Read 30 min"), where the focus timer can record the time. */
+val Goal.isMinutes: Boolean get() = type == GoalType.AMOUNT && unit.trim().lowercase() in MINUTE_UNITS
+
 enum class PraiseStyle(val premium: Boolean) { GENTLE(false), ENERGETIC(true), BUTLER(true), COACH(true), POET(true) }
 
 /**
@@ -70,8 +76,8 @@ enum class PraiseStyle(val premium: Boolean) { GENTLE(false), ENERGETIC(true), B
  * - GOU: strict male coach (stoic, no-excuses sports coach)
  * - REIKA: strict female mentor (cool, sharp, articulate instructor)
  * - PIPPO: approachable companion robot (calm, analytical yet encouraging)
- * - KORO: Chiikawa-style adorable puppy (earnest & pure)
- * - MOCHI: Chiikawa-style adorable kitten (laid-back & affectionate)
+ * - KORO: chibi-style adorable puppy (earnest & pure)
+ * - MOCHI: chibi-style adorable kitten (laid-back & affectionate)
  * - MOYAPPI: weird-cute (kimo-kawa) sprout-bean yuru-chara (surreal & quirky)
  * - BONYO: weird-cute (kimo-kawa) squishy blob yuru-chara (ultra-chill & goofy)
  */
@@ -81,8 +87,8 @@ enum class Avatar(val premium: Boolean) {
     SORA(true),
     GOU(true),
     REIKA(true),
-    PIPPO(true),
-    KORO(true),
+    PIPPO(false),
+    KORO(false),
     MOCHI(true),
     MOYAPPI(true),
     BONYO(true),
@@ -112,6 +118,8 @@ data class AppState(
     val streakShield: Boolean = false,
     /** What the user wants to achieve; given to the coach. */
     val coachGoal: String = "",
+    /** Gifts, buddy growth and the keepsake album. */
+    val growth: Growth = Growth(),
 ) {
     fun hasPremium(debugBuild: Boolean): Boolean = premium || (debugBuild && devPremium)
 

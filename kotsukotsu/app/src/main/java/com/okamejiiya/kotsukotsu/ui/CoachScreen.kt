@@ -106,7 +106,8 @@ fun CoachScreen(state: AppState, today: Long, onBack: () -> Unit, onPremium: () 
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            val shown = if (premium) insights else insights.take(1)
+            // Rule-based tips are free (all of them); the on-device AI coach below is the Premium part.
+            val shown = insights
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (state.avatar != Avatar.NONE) {
                     AvatarView(state.avatar, Mood.HAPPY, 84.dp)
@@ -126,10 +127,6 @@ fun CoachScreen(state: AppState, today: Long, onBack: () -> Unit, onPremium: () 
                 shown.drop(1).forEach { Text("• " + insightText(it), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(vertical = 3.dp)) }
                 if (shown.size <= 1) Text(stringResource(R.string.coach_tips_more_soon), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (!premium && insights.size > 1) {
-                    VSpace(6.dp)
-                    OutlinedButton(onClick = onPremium) { Text(stringResource(R.string.coach_more_premium, insights.size - 1)); HSpace(6.dp); PremiumTag() }
-                }
             }
 
             SectionCard {
@@ -201,15 +198,15 @@ fun CoachScreen(state: AppState, today: Long, onBack: () -> Unit, onPremium: () 
 @Composable
 fun insightText(i: Insight): String = when (i) {
     is Insight.NothingYet -> stringResource(R.string.ins_nothing)
-    is Insight.TodayLeft -> stringResource(R.string.ins_today_left, i.left, i.total)
+    is Insight.TodayLeft -> plural(R.plurals.ins_today_left, i.left, i.left, i.total)
     Insight.AllDoneToday -> stringResource(R.string.ins_all_done)
-    is Insight.NearRecord -> stringResource(R.string.ins_near_record, i.habit.name, i.best - i.current + 1)
+    is Insight.NearRecord -> stringResource(R.string.ins_near_record, i.habit.name, unitText(i.habit, i.best - i.current + 1))
     is Insight.NewRecord -> stringResource(R.string.ins_new_record, i.habit.name, i.current)
     is Insight.Slipping -> stringResource(R.string.ins_slipping, i.habit.name, i.before, i.recent)
     is Insight.TooHard -> stringResource(R.string.ins_too_hard, i.habit.name, i.rate)
     is Insight.Strong -> stringResource(R.string.ins_strong, i.habit.name, i.rate)
     is Insight.WeakDay -> stringResource(R.string.ins_weak_day, dayName(i.weekday, currentLocale(), java.time.format.TextStyle.FULL), i.rate)
     is Insight.SuggestTime -> stringResource(R.string.ins_suggest_time, i.habit.name, minutesLabel(i.minutes))
-    is Insight.LongPause -> stringResource(R.string.ins_long_pause, i.habit.name, i.days.toInt())
+    is Insight.LongPause -> plural(R.plurals.ins_long_pause, i.days.toInt(), i.habit.name, i.days.toInt())
     Insight.GettingStarted -> stringResource(R.string.ins_getting_started)
 }

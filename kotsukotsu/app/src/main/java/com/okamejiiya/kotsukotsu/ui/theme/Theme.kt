@@ -1,12 +1,20 @@
 package com.okamejiiya.kotsukotsu.ui.theme
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import com.okamejiiya.kotsukotsu.domain.DarkMode
 import com.okamejiiya.kotsukotsu.domain.ThemeColor
 
@@ -22,7 +30,14 @@ private fun seed(t: ThemeColor): Seed = when (t) {
     ThemeColor.MONO -> Seed(0xFF3D3D3D, 0xFFD6D6D6, 0xFF8A8A8A, 0xFFE4E4E4, 0xFF454545)
 }
 
-fun themeSwatch(t: ThemeColor): Color = Color(seed(t).light)
+/** Swatch shown in Settings: the primary color the theme will actually use in the current light/dark mode. */
+fun themeSwatch(t: ThemeColor, dark: Boolean = false): Color = Color(if (dark) seed(t).dark else seed(t).light)
+
+/** Readable text/icon color on top of [background] (habit colors can be light, e.g. yellow or cyan). */
+fun contentColorOn(background: Color): Color = if (background.luminance() > 0.40f) Color(0xFF1A1C1A) else Color.White
+
+private val LIGHT_BG = Color(0xFFFAFAF7)
+private val DARK_BG = Color(0xFF121411)
 
 private fun light(s: Seed): ColorScheme = lightColorScheme(
     primary = Color(s.light),
@@ -30,8 +45,10 @@ private fun light(s: Seed): ColorScheme = lightColorScheme(
     primaryContainer = Color(s.tintLight),
     onPrimaryContainer = Color(0xFF1A1C1A),
     secondary = Color(s.accent),
-    secondaryContainer = Color(s.accent).copy(alpha = 0.25f),
-    background = Color(0xFFFAFAF7),
+    // Opaque tone (not translucent) so text on it keeps a stable contrast with every theme.
+    secondaryContainer = Color(s.accent).copy(alpha = 0.22f).compositeOver(LIGHT_BG),
+    onSecondaryContainer = Color(0xFF1A1C1A),
+    background = LIGHT_BG,
     surface = Color(0xFFFAFAF7),
     surfaceVariant = Color(0xFFE5E8E2),
     surfaceContainer = Color(0xFFF0F2ED),
@@ -44,8 +61,9 @@ private fun dark(s: Seed): ColorScheme = darkColorScheme(
     primaryContainer = Color(s.tintDark),
     onPrimaryContainer = Color(0xFFF0F0F0),
     secondary = Color(s.accent),
-    secondaryContainer = Color(s.accent).copy(alpha = 0.35f),
-    background = Color(0xFF121411),
+    secondaryContainer = Color(s.accent).copy(alpha = 0.30f).compositeOver(DARK_BG),
+    onSecondaryContainer = Color(0xFFF0F0F0),
+    background = DARK_BG,
     surface = Color(0xFF121411),
     surfaceVariant = Color(0xFF3F4643),
     surfaceContainer = Color(0xFF1C1F1C),
@@ -60,5 +78,22 @@ fun KotsuTheme(theme: ThemeColor = ThemeColor.MATCHA, darkMode: DarkMode = DarkM
         DarkMode.DARK -> true
     }
     val s = seed(theme)
+    // The in-app light/dark choice can differ from the system's, so the status/navigation bar icons follow it here.
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = view.context.findActivity()?.window ?: return@SideEffect
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = !isDark
+                isAppearanceLightNavigationBars = !isDark
+            }
+        }
+    }
     MaterialTheme(colorScheme = if (isDark) dark(s) else light(s), content = content)
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

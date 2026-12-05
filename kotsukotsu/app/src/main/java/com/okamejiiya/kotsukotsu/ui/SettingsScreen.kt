@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Button
@@ -45,6 +46,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -135,6 +137,7 @@ fun SettingsScreen(modifier: Modifier, state: AppState, onPremium: () -> Unit) {
         SectionCard {
             Text(stringResource(R.string.notifications), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(if (notifyOk) R.string.notif_status_on else R.string.notif_status_off), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.notif_timing_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (!notifyOk) {
                 VSpace(6.dp)
                 Button(onClick = {
@@ -183,7 +186,10 @@ fun SettingsScreen(modifier: Modifier, state: AppState, onPremium: () -> Unit) {
                         Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
                             if (a == Avatar.NONE) Text("—") else AvatarView(a, if (selected) Mood.HAPPY else Mood.IDLE, 64.dp)
                         }
-                        Text(avatarName(a) + if (locked) " 🔒" else "", style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(avatarName(a), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+                            if (locked) { HSpace(2.dp); PremiumLock(12.dp) }
+                        }
                         if (tagRes != null) {
                             Text(
                                 stringResource(tagRes),
@@ -204,7 +210,8 @@ fun SettingsScreen(modifier: Modifier, state: AppState, onPremium: () -> Unit) {
                         FilterChip(
                             selected = state.praiseStyle == st,
                             onClick = { if (locked) onPremium() else HabitRepository.update { it.copy(praiseStyle = st) } },
-                            label = { Text(stringResource(Praise.styleName(st)) + if (locked) " 🔒" else "") },
+                            label = { Text(stringResource(Praise.styleName(st))) },
+                            trailingIcon = if (locked) ({ PremiumLock(14.dp) }) else null,
                         )
                     }
                 }
@@ -253,15 +260,25 @@ fun SettingsScreen(modifier: Modifier, state: AppState, onPremium: () -> Unit) {
             SectionCard {
                 Text(stringResource(R.string.theme), style = MaterialTheme.typography.titleMedium)
                 VSpace(6.dp)
+                val darkNow = MaterialTheme.colorScheme.background.luminance() < 0.5f
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     ThemeColor.entries.forEach { t ->
                         val locked = t.premium && !premium
                         Box(
-                            Modifier.size(36.dp).background(themeSwatch(t), CircleShape)
-                                .then(if (state.theme == t) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, CircleShape) else Modifier)
+                            Modifier.size(36.dp).background(themeSwatch(t, darkNow), CircleShape)
+                                .border(
+                                    if (state.theme == t) 3.dp else 1.dp,
+                                    if (state.theme == t) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outlineVariant,
+                                    CircleShape,
+                                )
                                 .clickable { if (locked) onPremium() else HabitRepository.update { it.copy(theme = t) } },
                             contentAlignment = Alignment.Center,
-                        ) { if (locked) Text("🔒", style = MaterialTheme.typography.labelSmall) }
+                        ) {
+                            if (locked) Icon(
+                                Icons.Default.Lock, contentDescription = stringResource(R.string.premium_tag), modifier = Modifier.size(14.dp),
+                                tint = com.okamejiiya.kotsukotsu.ui.theme.contentColorOn(themeSwatch(t, darkNow)),
+                            )
+                        }
                     }
                 }
                 VSpace(8.dp)

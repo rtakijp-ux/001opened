@@ -87,4 +87,17 @@ class StateCodecTest {
             assertEquals(if (a.premium) Avatar.HINA else a, effFree.avatar)
         }
     }
+
+    @Test fun growthRoundTrip() {
+        val g = com.okamejiiya.kotsukotsu.domain.Growth(
+            inventory = mapOf(com.okamejiiya.kotsukotsu.domain.Gift.CAKE to 2),
+            bonds = mapOf(Avatar.KORO to com.okamejiiya.kotsukotsu.domain.Bond(12, 30, 7)),
+            keepsakes = mapOf(com.okamejiiya.kotsukotsu.domain.Keepsake.CLOVER to Avatar.KORO),
+            discovered = setOf(com.okamejiiya.kotsukotsu.domain.Gift.CAKE),
+            settledDay = 20_100, awardedDay = 20_099, idleDays = 2,
+        )
+        val s = AppState(growth = g)
+        assertEquals(g, StateCodec.decode(StateCodec.encode(s)).growth)
+        assertEquals(g, StateCodec.decode(StateCodec.encode(s, forBackup = true)).growth)
+    }
 }

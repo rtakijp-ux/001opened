@@ -32,7 +32,7 @@ import java.time.format.TextStyle
 /** Premium: detailed statistics (weekday, time of day, months, per habit). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StatsScreen(state: AppState, today: Long, onBack: () -> Unit) {
+fun StatsScreen(state: AppState, today: Long, premium: Boolean, onBack: () -> Unit, onPremium: () -> Unit) {
     val locale = currentLocale()
     val habits = state.habits
     Scaffold(
@@ -54,40 +54,54 @@ fun StatsScreen(state: AppState, today: Long, onBack: () -> Unit) {
                 VSpace(8.dp)
                 BarChart((1..7).map { dayName(it, locale) }, HabitMath.weekdayRates(habits, today))
             }
-            SectionCard {
-                Text(stringResource(R.string.stats_time), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.stats_time_note), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                VSpace(8.dp)
-                val tod = HabitMath.timeOfDay(habits)
-                BarChart((0..7).map { "${it * 3}" }, tod, maxValue = tod.maxOrNull()?.coerceAtLeast(1) ?: 1)
-            }
-            SectionCard {
-                Text(stringResource(R.string.stats_months), style = MaterialTheme.typography.titleSmall)
-                VSpace(8.dp)
-                val months = HabitMath.monthlyRates(habits, today, 6)
-                BarChart(months.map { (m, _) ->
-                    java.time.Month.of(m % 12 + 1).getDisplayName(TextStyle.SHORT, locale)
-                }, months.map { it.second })
-            }
-            SectionCard {
-                Text(stringResource(R.string.stats_habits), style = MaterialTheme.typography.titleSmall)
-                VSpace(6.dp)
-                habits.forEach { h ->
-                    val r90 = HabitMath.habitRate(h, today - 89, today)
-                    Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-                        HabitIcon(h, 30.dp)
-                        HSpace(10.dp)
-                        Column(Modifier.weight(1f)) {
-                            Text(h.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            val typical = HabitMath.typicalTime(h)
-                            Text(
-                                stringResource(R.string.stats_since, formatDate(HabitMath.firstDay(h), locale, "yMMMd")) +
-                                    (typical?.let { "  ·  " + stringResource(R.string.stats_usual_time, minutesLabel(it)) } ?: ""),
-                                style = MaterialTheme.typography.bodySmall,
-                            )
+            if (!premium) {
+                // Weekday stats are free; the deeper analysis is a Premium preview.
+                SectionCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.stats_more_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                        PremiumTag()
+                    }
+                    Text(stringResource(R.string.stats_locked), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    VSpace(8.dp)
+                    androidx.compose.material3.Button(onClick = onPremium) { Text(stringResource(R.string.limit_see_premium)) }
+                }
+            } else {
+                SectionCard {
+                    Text(stringResource(R.string.stats_time), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.stats_time_note), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    VSpace(8.dp)
+                    val tod = HabitMath.timeOfDay(habits)
+                    BarChart((0..7).map { stringResource(R.string.hour_short, it * 3) }, tod, maxValue = tod.maxOrNull()?.coerceAtLeast(1) ?: 1)
+                }
+                SectionCard {
+                    Text(stringResource(R.string.stats_months), style = MaterialTheme.typography.titleSmall)
+                    VSpace(8.dp)
+                    val months = HabitMath.monthlyRates(habits, today, 6)
+                    BarChart(months.map { (m, _) ->
+                        java.time.Month.of(m % 12 + 1).getDisplayName(TextStyle.SHORT, locale)
+                    }, months.map { it.second })
+                }
+                SectionCard {
+                    Text(stringResource(R.string.stats_habits), style = MaterialTheme.typography.titleSmall)
+                    VSpace(6.dp)
+                    habits.forEach { h ->
+                        val r90 = HabitMath.habitRate(h, today - 89, today)
+                        Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+                            HabitIcon(h, 30.dp)
+                            HSpace(10.dp)
+                            Column(Modifier.weight(1f)) {
+                                Text(h.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                val typical = HabitMath.typicalTime(h)
+                                Text(
+                                    stringResource(R.string.stats_since, formatDate(HabitMath.firstDay(h), locale, "yMMMd")) +
+                                        (typical?.let { "  ·  " + stringResource(R.string.stats_usual_time, minutesLabel(it)) } ?: ""),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            Text(stringResource(R.string.rate90_short, r90?.let { "$it%" } ?: "—"), style = MaterialTheme.typography.labelLarge)
                         }
-                        Text(stringResource(R.string.rate90_short, r90?.let { "$it%" } ?: "—"), style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }

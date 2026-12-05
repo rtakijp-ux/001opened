@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.okamejiiya.kotsukotsu.R
+import com.okamejiiya.kotsukotsu.ui.theme.contentColorOn
 import com.okamejiiya.kotsukotsu.data.HabitRepository
 import com.okamejiiya.kotsukotsu.domain.AppState
 import com.okamejiiya.kotsukotsu.domain.GoalType
@@ -131,7 +132,7 @@ fun CalendarScreen(modifier: Modifier, state: AppState, today: Long, recorder: R
                                         Text("${idx + 1}", fontSize = 13.sp,
                                             fontWeight = if (day == today) FontWeight.Bold else FontWeight.Normal,
                                             color = when {
-                                                done -> Color.White
+                                                done -> contentColorOn(color)
                                                 future -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
                                                 else -> MaterialTheme.colorScheme.onSurface
                                             })
@@ -152,7 +153,7 @@ fun CalendarScreen(modifier: Modifier, state: AppState, today: Long, recorder: R
             val to = minOf(month.atEndOfMonth().toEpochDay(), today)
             val doneCount = (from..to).count { HabitMath.isDone(single, it) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatBox(stringResource(R.string.calendar_month_done), stringResource(R.string.n_times, doneCount), Modifier.weight(1f))
+                StatBox(stringResource(R.string.calendar_month_done), plural(R.plurals.n_times, doneCount, doneCount), Modifier.weight(1f))
                 StatBox(stringResource(R.string.calendar_month_rate),
                     (if (from <= to) HabitMath.habitRate(single, from, to) else null)?.let { "$it%" } ?: "—", Modifier.weight(1f))
             }

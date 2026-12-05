@@ -22,24 +22,34 @@
     <string name="billing_launch_failed">無法開啟購買頁面（%1$d）</string>
     <string name="billing_check_failed">無法確認購買記錄，請稍後再試。</string>
     <string name="billing_purchase_failed">購買未完成（%1$d）</string>
-    <string name="billing_restored">已恢復高階版，謝謝！</string>
-    <string name="billing_thanks">謝謝！高階版已啟用。</string>
-    <string name="billing_pending">正在等待付款完成，完成後即可使用高階版。</string>
-    <string name="billing_not_found">此 Google 賬號下沒有找到購買記錄。</string>
+    <string name="billing_restored">已恢復進階版，謝謝！</string>
+    <string name="billing_thanks">謝謝！進階版已啟用。</string>
+    <string name="billing_pending">正在等待付款完成，完成後即可使用進階版。</string>
+    <string name="billing_not_found">此 Google 帳號下沒有找到購買記錄。</string>
     <string name="ring_done">完成</string>
     <string name="days_every">每天</string>
     <string name="days_weekdays">工作日</string>
     <string name="days_weekend">週末</string>
     <string name="goal_check">做了 / 沒做</string>
-    <string name="goal_count_label">每天 %1$d 次</string>
+    <plurals name="goal_count_label">
+        <item quantity="other">每天 %1$d 次</item>
+    </plurals>
     <string name="goal_amount_label">每天 %1$d %2$s</string>
-    <string name="goal_weekly_label">每週 %1$d 天</string>
+    <plurals name="goal_weekly_label">
+        <item quantity="other">每週 %1$d 天</item>
+    </plurals>
     <string name="streak_days">連續 %1$d 天</string>
-    <string name="streak_weeks">連續 %1$d 周</string>
-    <string name="n_days">%1$d 天</string>
-    <string name="n_weeks">%1$d 周</string>
-    <string name="n_times">%1$d 次</string>
-    <string name="premium_tag">高階版</string>
+    <string name="streak_weeks">連續 %1$d 週</string>
+    <plurals name="n_days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <plurals name="n_weeks">
+        <item quantity="other">%1$d 週</item>
+    </plurals>
+    <plurals name="n_times">
+        <item quantity="other">%1$d 次</item>
+    </plurals>
+    <string name="premium_tag">進階版</string>
     <string name="heatmap_less">少</string>
     <string name="heatmap_more">多</string>
     <string name="ok">確定</string>
@@ -52,8 +62,8 @@
     <string name="none">無</string>
     <string name="resume">恢復</string>
     <string name="offer_title">要在 %1$s 提醒你嗎？</string>
-    <string name="offer_text">僅在“%1$s”還沒完成的日子提醒。</string>
-    <string name="offer_change_time">更改時間（當前 %1$s）</string>
+    <string name="offer_text">僅在「%1$s」還沒完成的日子提醒。</string>
+    <string name="offer_change_time">更改時間（目前 %1$s）</string>
     <string name="offer_never">不再詢問</string>
     <string name="offer_yes">提醒我</string>
     <string name="offer_no">不用了</string>
@@ -72,11 +82,11 @@
     <string name="today_paused_section">暫停中（連續記錄會保留）</string>
     <string name="add_habit">新增習慣</string>
     <string name="edit_habit">編輯習慣</string>
-    <string name="free_limit_note">免費版最多 %1$d 個習慣。⭐ 高階版不限數量。</string>
+    <string name="free_limit_note">免費版最多 %1$d 個習慣。⭐ 進階版不限數量。</string>
     <string name="long_press_hint">長按習慣可以調整順序、暫停或寫備註。</string>
     <string name="limit_title">免費版：最多 %1$d 個習慣</string>
-    <string name="limit_text">開通 ⭐ 高階版即可新增任意數量的習慣。</string>
-    <string name="limit_see_premium">檢視高階版</string>
+    <string name="limit_text">開通 ⭐ 進階版即可新增任意數量的習慣。</string>
+    <string name="limit_see_premium">檢視進階版</string>
     <string name="empty_title">選一個你的第一個習慣</string>
     <string name="empty_text">點一下就能新增。名稱和日期之後都可以修改。</string>
     <string name="empty_custom">自己建立</string>
@@ -101,7 +111,7 @@
     <string name="per_day">每天</string>
     <string name="unit">單位</string>
     <string name="times_suffix">次</string>
-    <string name="weekly_note">每週任選 %1$d 天。連續記錄按周計算。</string>
+    <string name="weekly_note">每週任選 %1$d 天。連續記錄按週計算。</string>
     <string name="days_title_weekly">提醒的日子</string>
     <string name="days_title">星期</string>
     <string name="days_required">請至少選擇一天</string>
@@ -117,12 +127,12 @@
     <string name="time_button">時間：%1$s</string>
     <string name="notif_blocked">通知已關閉，收不到提醒。</string>
     <string name="notif_allow">允許通知</string>
-    <string name="delete_title">刪除“%1$s”？</string>
-    <string name="delete_text">所有記錄也會一起刪除。如果只是想休息一下，請在今日頁面長按並選擇“暫停”。</string>
+    <string name="delete_title">刪除「%1$s」？</string>
+    <string name="delete_text">所有記錄也會一起刪除。如果只是想休息一下，請在今日頁面長按並選擇「暫停」。</string>
     <string name="prev_month">上個月</string>
     <string name="next_month">下個月</string>
     <string name="calendar_hint">點日期即可打卡或取消（忘記的日子也可以）。長按可寫備註。</string>
-    <string name="stat_current">當前連續</string>
+    <string name="stat_current">目前連續</string>
     <string name="stat_best">最長連續</string>
     <string name="stat_rate30">30天完成率</string>
     <string name="stat_total">累計</string>
@@ -133,7 +143,7 @@
     <string name="status_active">進行中</string>
     <string name="pause_button">暫停（保留連續記錄）</string>
     <string name="notes_title">回顧備註</string>
-    <string name="notes_empty">完成習慣後，點“新增備註”寫一句話吧。</string>
+    <string name="notes_empty">完成習慣後，點「新增備註」寫一句話吧。</string>
     <string name="tab_today">今天</string>
     <string name="tab_calendar">日曆</string>
     <string name="tab_records">記錄</string>
@@ -146,12 +156,16 @@
     <string name="calendar_month_rate">本月完成率</string>
     <string name="calendar_rest">休息日</string>
     <string name="records_wait_title">記錄多了就會出現圖表</string>
-    <string name="records_wait_text">大約3天后，就能看到每週完成率、熱力圖和每個習慣的連續記錄。</string>
+    <string name="records_wait_text">大約3 天後，就能看到每週完成率、熱力圖和每個習慣的連續記錄。</string>
     <string name="records_week_rate">本週</string>
     <string name="records_total">累計打卡</string>
-    <string name="records_up">比上週提高了 %1$d 個百分點，真棒！</string>
-    <string name="records_down">比上週下降了 %1$d 個百分點。一步一步來。</string>
-    <string name="records_15weeks">最近15周</string>
+    <plurals name="records_up">
+        <item quantity="other">比上週提高了 %1$d 個百分點，真棒！</item>
+    </plurals>
+    <plurals name="records_down">
+        <item quantity="other">比上週下降了 %1$d 個百分點。一步一步來。</item>
+    </plurals>
+    <string name="records_15weeks">最近 15 週</string>
     <string name="records_per_habit">按習慣</string>
     <string name="best_short">最長 %1$s</string>
     <string name="rate30_short">30天 %1$s</string>
@@ -166,7 +180,7 @@
     <string name="badge_early">早上7點前 %1$d 次</string>
     <string name="badge_multi">同時 %1$d 個習慣</string>
     <string name="stats_weekday">按星期</string>
-    <string name="stats_weekday_note" formatted="false">最近12周的完成率（%）</string>
+    <string name="stats_weekday_note" formatted="false">最近 12 週的完成率（%）</string>
     <string name="stats_time">按時段</string>
     <string name="stats_time_note">打卡時間（每3小時，次數）</string>
     <string name="stats_months" formatted="false">每月完成率（%）</string>
@@ -177,7 +191,6 @@
     <string name="coach_hello">你好！我們一小步一小步地堅持吧。</string>
     <string name="coach_tips">來自記錄的建議</string>
     <string name="coach_tips_more_soon">記錄越多，建議越多。</string>
-    <string name="coach_more_premium">再看 %1$d 條建議</string>
     <string name="coach_ai_title">AI 教練（裝置端）</string>
     <string name="coach_ai_desc">手機上的 Gemini Nano 會根據你的記錄和目標寫出專屬建議。不會傳送到任何地方。</string>
     <string name="coach_goal_label">我的目標</string>
@@ -187,7 +200,7 @@
     <string name="coach_ai_download_text">需要下載一次裝置端 AI 模型（建議使用 Wi-Fi）。</string>
     <string name="coach_ai_download">下載 AI 模型</string>
     <string name="coach_ai_downloading">下載中… %1$d MB</string>
-    <string name="coach_ai_today">獲取今天的建議</string>
+    <string name="coach_ai_today">取得今天的建議</string>
     <string name="coach_ai_question">問問教練</string>
     <string name="coach_ai_question_hint">例：週末總是偷懶，怎麼辦？</string>
     <string name="coach_ai_ask">提問</string>
@@ -195,28 +208,32 @@
     <string name="coach_ai_disclaimer">AI 生成的建議，不一定總是準確。</string>
     <string name="coach_ai_failed">AI 這次沒能回答，請稍後再試。</string>
     <string name="ins_nothing">先新增一個習慣吧，越小越好。</string>
-    <string name="ins_today_left">今天 %2$d 個習慣還剩 %1$d 個。從最簡單的開始！</string>
+    <plurals name="ins_today_left">
+        <item quantity="other">今天 %2$d 個習慣還剩 %1$d 個。從最簡單的開始！</item>
+    </plurals>
     <string name="ins_all_done">今天全部完成了，辛苦啦，好好休息！</string>
-    <string name="ins_near_record">“%1$s”：再堅持 %2$d 次就破紀錄了！</string>
-    <string name="ins_new_record">“%1$s”正以 %2$d 連續重新整理紀錄，繼續保持！</string>
-    <string name="ins_slipping">“%1$s”最近兩週從 %2$d%% 降到了 %3$d%%。先把目標調小一點試試。</string>
-    <string name="ins_too_hard">“%1$s”的完成率是 %2$d%%。降低目標或減少天數會更容易堅持。</string>
-    <string name="ins_strong">“%1$s”的完成率是 %2$d%%，已經成為真正的習慣了！</string>
+    <string name="ins_near_record">「%1$s」：再堅持 %2$s 就破紀錄了！</string>
+    <string name="ins_new_record">「%1$s」正以連續 %2$d 刷新紀錄，繼續保持！</string>
+    <string name="ins_slipping">「%1$s」最近兩週從 %2$d%% 降到了 %3$d%%。先把目標調小一點試試。</string>
+    <string name="ins_too_hard">「%1$s」的完成率是 %2$d%%。降低目標或減少天數會更容易堅持。</string>
+    <string name="ins_strong">「%1$s」的完成率是 %2$d%%，已經成為真正的習慣了！</string>
     <string name="ins_weak_day">%1$s是你最難堅持的一天（%2$d%%）。那天把目標調輕一點或加個提醒會有幫助。</string>
-    <string name="ins_suggest_time">你通常在 %2$s 左右做“%1$s”。在那個時間設個提醒會有幫助。</string>
-    <string name="ins_long_pause">“%1$s”已經暫停 %2$d 天了。準備好時，用一小步重新開始吧。</string>
+    <string name="ins_suggest_time">你通常在 %2$s 左右做「%1$s」。在那個時間設個提醒會有幫助。</string>
+    <plurals name="ins_long_pause">
+        <item quantity="other">「%1$s」已經暫停 %2$d 天了。準備好時，用一小步重新開始吧。</item>
+    </plurals>
     <string name="ins_getting_started">第一週：今天打個卡就好。堅持出現最重要。</string>
     <string name="language">語言</string>
     <string name="language_system">跟隨系統</string>
     <string name="settings_common">常用</string>
-    <string name="settings_more">更多（高階版、語言、主題、一天的開始…）</string>
+    <string name="settings_more">更多（進階版、語言、主題、一天的開始…）</string>
     <string name="notifications">通知</string>
-    <string name="notif_status_on">已允許。每個習慣都可以設定“執行時間”和“忘記提醒”。</string>
+    <string name="notif_status_on">已允許。每個習慣都可以設定「執行時間」和「忘記提醒」。</string>
     <string name="notif_status_off">未允許，因此不會收到通知。</string>
     <string name="notif_open_settings">開啟通知設定</string>
     <string name="notif_sound_settings">各類通知的聲音和振動</string>
     <string name="backup">備份</string>
-    <string name="backup_text">把習慣和記錄儲存為檔案。在新手機上選擇“匯入”（會替換當前資料）。</string>
+    <string name="backup_text">把習慣和記錄儲存為檔案。在新手機上選擇「匯入」（會替換目前資料）。</string>
     <string name="backup_export">匯出</string>
     <string name="backup_import">匯入</string>
     <string name="cheer_title">加油</string>
@@ -248,7 +265,7 @@
     <string name="avatar_tag_mochi">慵懶小貓</string>
     <string name="avatar_tag_moyappi">奇異哲人</string>
     <string name="avatar_tag_bonyo">呆萌軟團</string>
-    <string name="premium">高階版</string>
+    <string name="premium">進階版</string>
     <string name="premium_active_short">已啟用，謝謝！</string>
     <string name="premium_pitch_short">習慣不限數量、AI 教練、全部加油夥伴等</string>
     <string name="theme">主題</string>
@@ -256,7 +273,7 @@
     <string name="dark_light">淺色</string>
     <string name="dark_dark">深色</string>
     <string name="shield_title">連續記錄護盾</string>
-    <string name="shield_text">每週錯過一次計劃日也不會中斷連續記錄。</string>
+    <string name="shield_text">每週錯過一次計畫日也不會中斷連續記錄。</string>
     <string name="day_start_title">一天開始的時間</string>
     <string name="day_start_text">給夜貓子：深夜打卡算作前一天。</string>
     <string name="day_start_midnight">午夜（預設）</string>
@@ -265,12 +282,12 @@
     <string name="csv_title">匯出 CSV</string>
     <string name="csv_text">把所有記錄匯出為表格檔案。</string>
     <string name="csv_export">匯出 CSV</string>
-    <string name="widget_settings_title">桌面小元件</string>
-    <string name="widget_settings_text">長按桌面空白處 → 小元件 → Kotsu Habits。點小元件上的習慣即可完成。</string>
+    <string name="widget_settings_title">桌面小工具</string>
+    <string name="widget_settings_text">長按桌面空白處 → 小工具 → Kotsu Habits。點小工具上的習慣即可完成。</string>
     <string name="about">關於</string>
     <string name="about_version">%1$s 版本 %2$s（%3$d）</string>
     <string name="about_privacy">資料只儲存在你的手機上（僅購買資訊會向 Google Play 確認）。</string>
-    <string name="recovered_note">無法讀取已儲存的資料，應用以空白狀態啟動（舊檔案已保留為 state.broken.json）。如有備份請匯入。</string>
+    <string name="recovered_note">無法讀取已儲存的資料，應用程式以空白狀態啟動（舊檔案已保留為 state.broken.json）。如有備份請匯入。</string>
     <string name="toast_exported">已匯出</string>
     <string name="toast_export_failed">匯出失敗</string>
     <string name="toast_read_failed">無法讀取檔案</string>
@@ -278,30 +295,29 @@
     <string name="toast_broken">檔案已損壞，無法匯入</string>
     <string name="toast_imported">已匯入</string>
     <string name="toast_import_failed">匯入失敗</string>
-    <string name="import_title">替換當前資料？</string>
-    <string name="import_text">匯入後，當前所有習慣和記錄都會被備份內容替換。</string>
+    <string name="import_title">替換目前資料？</string>
+    <string name="import_text">匯入後，目前所有習慣和記錄都會被備份內容替換。</string>
     <string name="import_replace">替換</string>
-    <string name="premium_active">高階版已啟用 🎉</string>
+    <string name="premium_active">進階版已啟用 🎉</string>
     <string name="premium_thanks">感謝你的支援。</string>
     <string name="premium_free_title">免費：最多 %1$d 個習慣</string>
-    <string name="premium_free_text">基本功能全部免費。高階版增加：</string>
+    <string name="premium_free_text">基本功能全部免費。進階版增加：</string>
     <string name="pf_unlimited">習慣不限數量</string>
-    <string name="pf_coach">AI 教練（裝置端）和全部建議</string>
-    <string name="pf_avatars">全部加油夥伴</string>
+    <string name="pf_coach">AI 教練（裝置端）</string>
+    <string name="pf_avatars">可以培養全部 9 位加油夥伴</string>
     <string name="pf_praise">全部誇獎風格</string>
     <string name="pf_themes">配色主題</string>
     <string name="pf_stats">詳細統計</string>
     <string name="pf_shield">連續記錄護盾</string>
-    <string name="pf_timer">專注計時器</string>
     <string name="pf_csv">匯出 CSV</string>
     <string name="pf_support">支援開發</string>
-    <string name="premium_not_ready">暫時還不能購買。應用在 Google Play 上架後，這裡會顯示價格。</string>
+    <string name="premium_not_ready">暫時還不能購買。應用程式在 Google Play 上架後，這裡會顯示價格。</string>
     <string name="premium_cancel_anytime">隨時可取消</string>
     <string name="premium_restore">恢復購買</string>
-    <string name="premium_restore_note">換手機或重新安裝後，請點“恢復購買”。會確認同一 Google 賬號的購買記錄。</string>
+    <string name="premium_restore_note">換手機或重新安裝後，請點「恢復購買」。會確認同一 Google 帳號的購買記錄。</string>
     <string name="premium_manage">管理訂閱（Google Play）</string>
     <string name="dev_title">開發者 / 測試</string>
-    <string name="dev_text">僅限除錯版：無需購買即可試用高階版（正式版沒有此項）。</string>
+    <string name="dev_text">僅限除錯版：無需購買即可試用進階版（正式版沒有此項）。</string>
     <string name="plan_lifetime">終身</string>
     <string name="plan_yearly">按年</string>
     <string name="plan_monthly">按月</string>
@@ -431,7 +447,7 @@
         <item>一首用行動寫成的詩。</item>
     </string-array>
     <string-array name="praise_poet_streak">
-        <item>%1$d 天，一條穿過森林的小路。</item>
+        <item>%1$d 步，一條穿過森林的小路。</item>
         <item>%1$d 塊石頭，鋪過溪流。</item>
         <item>%1$d 次日出，每一次都屬於你。</item>
     </string-array>
@@ -647,5 +663,143 @@
         <item>軟軟~別著急，地球照樣轉呀~</item>
         <item>今天也慢吞吞地先碰一個吧~</item>
         <item>軟呼呼待機中~想做的時候點我就好~</item>
+    </string-array>
+    <string name="hour_short">%1$d點</string>
+    <string name="gift_received">🎁 獲得禮物：%1$s</string>
+    <string name="buddy_title">夥伴小屋</string>
+    <string name="buddy_tap">去培養</string>
+    <string name="buddy_none">在下面選擇一位加油夥伴，就可以開始培養了。</string>
+    <string name="buddy_smart">智慧</string>
+    <string name="buddy_heart">心靈</string>
+    <string name="buddy_level">Lv %1$d</string>
+    <string name="buddy_next">距離下一級還差 %1$d</string>
+    <string name="buddy_max">已達最高等級！</string>
+    <string name="buddy_level_up">✨ 升級了！%1$s 又成長了一點。</string>
+    <string name="mood_happy">心情很好</string>
+    <string name="mood_lonely">有點寂寞，昨天沒見到你。</string>
+    <string name="mood_sad">情緒低落：一直不打卡，成長會一點點退回去。今天打一次卡就能恢復精神。</string>
+    <string name="gifts_title">禮物（%1$d）</string>
+    <string name="gifts_empty">達成目標就能獲得禮物：當天全部完成得到禮物，完成一半得到零食，連續紀錄的里程碑或完美一週會得到稀有禮物。</string>
+    <string name="gift_give_hint">點一下禮物送給它。</string>
+    <string name="gift_rice_ball">飯糰</string>
+    <string name="gift_cookie">餅乾</string>
+    <string name="gift_picture_book">繪本</string>
+    <string name="gift_flower">鬱金香</string>
+    <string name="gift_puzzle">拼圖</string>
+    <string name="gift_music_box">音樂盒</string>
+    <string name="gift_cake">蛋糕</string>
+    <string name="gift_telescope">望遠鏡</string>
+    <string name="gift_star_jar">星星瓶</string>
+    <string name="keepsake_got">🎀 %1$s 送你回禮：%2$s</string>
+    <string name="album_title">回憶相簿 %1$d/%2$d</string>
+    <string name="album_hint">夥伴們有時會回禮，心靈越成長越常收到。全部集齊吧！</string>
+    <string name="collection_title">禮物圖鑑 %1$d/%2$d</string>
+    <string name="ks_clover">四葉草</string>
+    <string name="ks_acorn">橡實</string>
+    <string name="ks_shell">貝殼</string>
+    <string name="ks_gem">亮晶晶的石頭</string>
+    <string name="ks_letter">信</string>
+    <string name="ks_drawing">你的畫像</string>
+    <string name="ks_flower_crown">花冠</string>
+    <string name="ks_balloon">氣球</string>
+    <string name="ks_feather">羽毛</string>
+    <string name="ks_maple">紅葉</string>
+    <string name="ks_ribbon">緞帶</string>
+    <string name="ks_bell">鈴鐺</string>
+    <string name="ks_snowflake">雪花</string>
+    <string name="ks_rainbow">彩虹</string>
+    <string name="ks_moon">彎月</string>
+    <string name="ks_treasure_map">藏寶圖</string>
+    <string name="buddy_friends">夥伴們</string>
+    <string name="buddy_rules_title">培養規則</string>
+    <string name="buddy_rules">• 當天計畫的習慣全部完成：禮物 1 個。完成一半：零食 1 個。\n• 連續紀錄的里程碑（7、21、30、50、66、100…）得到稀有禮物，週一到週日完美的一週得到 🌟。\n• 送禮物會讓智慧（🧠）和心靈（💗）成長。心靈越成長，親密度越高（🤍→💖），也更容易收到回禮。\n• 有計畫的日子什麼都不做，夥伴們會寂寞。連續兩天後，每天所有夥伴的成長都會退回一點，情緒低落時成長減半。打一次卡就能讓它們重新笑起來。</string>
+    <string name="stage_0">初次見面</string>
+    <string name="stage_1">好朋友</string>
+    <string name="stage_2">摯友</string>
+    <string name="stage_3">搭檔</string>
+    <string name="stage_4">心有靈犀</string>
+    <string name="stats_more_title">時段、月度和各習慣分析</string>
+    <string name="stats_locked">進階版可查看打卡時段、每月完成率和各習慣的 90 天完成率。</string>
+    <string name="notif_timing_note">為了省電，通知可能會提前或延後幾分鐘。</string>
+    <string-array name="thanks_hina">
+        <item>哇，是給我的嗎？謝謝你，好開心！</item>
+        <item>我會好好珍惜的。謝謝你一直這麼溫柔。</item>
+        <item>謝謝你！你的溫柔也讓我充滿了力量。</item>
+    </string-array>
+    <string-array name="lonely_hina">
+        <item>有點想你了……今天要不要一起做一件小事？</item>
+        <item>休息也很重要，不過能再見到你我會很開心。</item>
+    </string-array>
+    <string-array name="thanks_sora">
+        <item>真的？給我的？謝啦，兄弟！</item>
+        <item>不錯嘛！你果然懂我。</item>
+        <item>哈，你太夠意思了，下次請你。</item>
+    </string-array>
+    <string-array name="lonely_sora">
+        <item>喂，你去哪了？沒有你好無聊啊。</item>
+        <item>不勉強啦……今天就做一件？我陪你。</item>
+    </string-array>
+    <string-array name="thanks_gou">
+        <item>哼，訓練的燃料。我收下了。</item>
+        <item>好。這是你贏來的，我就不客氣了。</item>
+        <item>謝了。但別給我鬆懈！</item>
+    </string-array>
+    <string-array name="lonely_gou">
+        <item>你跑哪去了？！訓練可不會等人！</item>
+        <item>休一天是休息，休兩天就成習慣了。快回來！</item>
+    </string-array>
+    <string-array name="thanks_reika">
+        <item>謝謝。真是用心的選擇。</item>
+        <item>……我很高興，會好好利用的。</item>
+        <item>這是你堅持的成果。我們都做得很好。</item>
+    </string-array>
+    <string-array name="lonely_reika">
+        <item>你好一陣子沒出現了。我才沒有……擔心呢。</item>
+        <item>偷懶會讓曲線下滑。今天開始修正軌道吧。</item>
+    </string-array>
+    <string-array name="thanks_pippo">
+        <item>已接收禮物。開心指數上升中。謝謝。</item>
+        <item>分析結果：非常溫柔的行為。已存入記憶。</item>
+        <item>謝謝。心臟核心的光變亮了。</item>
+    </string-array>
+    <string-array name="lonely_pippo">
+        <item>連線中斷……正在搜尋你……請打卡。</item>
+        <item>沒有活動資料。嗶波進入省電沮喪模式。</item>
+    </string-array>
+    <string-array name="thanks_koro">
+        <item>給我的？！謝謝謝謝！（尾巴狂搖）</item>
+        <item>耶！我會永永遠遠珍惜的，汪！</item>
+        <item>你是全世界最好的主人！最喜歡你了！</item>
+    </string-array>
+    <string-array name="lonely_koro">
+        <item>嗚嗚……你去哪了？我一直在門口等你。</item>
+        <item>明天陪我玩好不好？我會在這裡等你的，汪……</item>
+    </string-array>
+    <string-array name="thanks_mochi">
+        <item>嗯，還不錯喵。勉強收下喵……呼嚕。</item>
+        <item>好吧我承認，我很開心喵~</item>
+        <item>你很懂我的口味喵。等會兒可以摸摸我喵。</item>
+    </string-array>
+    <string-array name="lonely_mochi">
+        <item>哼。我才不是在等你喵。</item>
+        <item>……沒有你好安靜喵。就一點點。</item>
+    </string-array>
+    <string-array name="thanks_moyappi">
+        <item>呵呵……是禮物啊。嫩芽高興得發抖……</item>
+        <item>我會慢慢……吸收的……謝謝……</item>
+        <item>真神奇。根鬚變得暖洋洋的……</item>
+    </string-array>
+    <string-array name="lonely_moyappi">
+        <item>森林好安靜……太安靜了……你在哪……</item>
+        <item>嫩芽蔫了……打一次卡給我澆點水吧……</item>
+    </string-array>
+    <string-array name="thanks_bonyo">
+        <item>啵呦~給我的？開心得要化掉了~</item>
+        <item>軟軟的……謝謝~暖洋洋~</item>
+        <item>耶~放進我軟軟的肚子裡收好~</item>
+    </string-array>
+    <string-array name="lonely_bonyo">
+        <item>啵呦……沒有你，我扁扁的好沮喪……</item>
+        <item>晃晃……今天就做一點點好不好~？</item>
     </string-array>
 </resources>

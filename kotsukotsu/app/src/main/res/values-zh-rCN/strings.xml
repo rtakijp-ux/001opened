@@ -31,14 +31,24 @@
     <string name="days_weekdays">工作日</string>
     <string name="days_weekend">周末</string>
     <string name="goal_check">做了 / 没做</string>
-    <string name="goal_count_label">每天 %1$d 次</string>
+    <plurals name="goal_count_label">
+        <item quantity="other">每天 %1$d 次</item>
+    </plurals>
     <string name="goal_amount_label">每天 %1$d %2$s</string>
-    <string name="goal_weekly_label">每周 %1$d 天</string>
+    <plurals name="goal_weekly_label">
+        <item quantity="other">每周 %1$d 天</item>
+    </plurals>
     <string name="streak_days">连续 %1$d 天</string>
     <string name="streak_weeks">连续 %1$d 周</string>
-    <string name="n_days">%1$d 天</string>
-    <string name="n_weeks">%1$d 周</string>
-    <string name="n_times">%1$d 次</string>
+    <plurals name="n_days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <plurals name="n_weeks">
+        <item quantity="other">%1$d 周</item>
+    </plurals>
+    <plurals name="n_times">
+        <item quantity="other">%1$d 次</item>
+    </plurals>
     <string name="premium_tag">高级版</string>
     <string name="heatmap_less">少</string>
     <string name="heatmap_more">多</string>
@@ -149,8 +159,12 @@
     <string name="records_wait_text">大约3天后，就能看到每周完成率、热力图和每个习惯的连续记录。</string>
     <string name="records_week_rate">本周</string>
     <string name="records_total">累计打卡</string>
-    <string name="records_up">比上周提高了 %1$d 个百分点，真棒！</string>
-    <string name="records_down">比上周下降了 %1$d 个百分点。一步一步来。</string>
+    <plurals name="records_up">
+        <item quantity="other">比上周提高了 %1$d 个百分点，真棒！</item>
+    </plurals>
+    <plurals name="records_down">
+        <item quantity="other">比上周下降了 %1$d 个百分点。一步一步来。</item>
+    </plurals>
     <string name="records_15weeks">最近15周</string>
     <string name="records_per_habit">按习惯</string>
     <string name="best_short">最长 %1$s</string>
@@ -177,7 +191,6 @@
     <string name="coach_hello">你好！我们一小步一小步地坚持吧。</string>
     <string name="coach_tips">来自记录的建议</string>
     <string name="coach_tips_more_soon">记录越多，建议越多。</string>
-    <string name="coach_more_premium">再看 %1$d 条建议</string>
     <string name="coach_ai_title">AI 教练（设备端）</string>
     <string name="coach_ai_desc">手机上的 Gemini Nano 会根据你的记录和目标写出专属建议。不会发送到任何地方。</string>
     <string name="coach_goal_label">我的目标</string>
@@ -195,16 +208,20 @@
     <string name="coach_ai_disclaimer">AI 生成的建议，不一定总是准确。</string>
     <string name="coach_ai_failed">AI 这次没能回答，请稍后再试。</string>
     <string name="ins_nothing">先添加一个习惯吧，越小越好。</string>
-    <string name="ins_today_left">今天 %2$d 个习惯还剩 %1$d 个。从最简单的开始！</string>
+    <plurals name="ins_today_left">
+        <item quantity="other">今天 %2$d 个习惯还剩 %1$d 个。从最简单的开始！</item>
+    </plurals>
     <string name="ins_all_done">今天全部完成了，辛苦啦，好好休息！</string>
-    <string name="ins_near_record">“%1$s”：再坚持 %2$d 次就破纪录了！</string>
+    <string name="ins_near_record">“%1$s”：再坚持 %2$s 就破纪录了！</string>
     <string name="ins_new_record">“%1$s”正以 %2$d 连续刷新纪录，继续保持！</string>
     <string name="ins_slipping">“%1$s”最近两周从 %2$d%% 降到了 %3$d%%。先把目标调小一点试试。</string>
     <string name="ins_too_hard">“%1$s”的完成率是 %2$d%%。降低目标或减少天数会更容易坚持。</string>
     <string name="ins_strong">“%1$s”的完成率是 %2$d%%，已经成为真正的习惯了！</string>
     <string name="ins_weak_day">%1$s是你最难坚持的一天（%2$d%%）。那天把目标调轻一点或加个提醒会有帮助。</string>
     <string name="ins_suggest_time">你通常在 %2$s 左右做“%1$s”。在那个时间设个提醒会有帮助。</string>
-    <string name="ins_long_pause">“%1$s”已经暂停 %2$d 天了。准备好时，用一小步重新开始吧。</string>
+    <plurals name="ins_long_pause">
+        <item quantity="other">“%1$s”已经暂停 %2$d 天了。准备好时，用一小步重新开始吧。</item>
+    </plurals>
     <string name="ins_getting_started">第一周：今天打个卡就好。坚持出现最重要。</string>
     <string name="language">语言</string>
     <string name="language_system">跟随系统</string>
@@ -286,13 +303,12 @@
     <string name="premium_free_title">免费：最多 %1$d 个习惯</string>
     <string name="premium_free_text">基本功能全部免费。高级版增加：</string>
     <string name="pf_unlimited">习惯不限数量</string>
-    <string name="pf_coach">AI 教练（设备端）和全部建议</string>
-    <string name="pf_avatars">全部加油伙伴</string>
+    <string name="pf_coach">AI 教练（设备端）</string>
+    <string name="pf_avatars">可以培养全部 9 位加油伙伴</string>
     <string name="pf_praise">全部夸奖风格</string>
     <string name="pf_themes">配色主题</string>
     <string name="pf_stats">详细统计</string>
     <string name="pf_shield">连续记录护盾</string>
-    <string name="pf_timer">专注计时器</string>
     <string name="pf_csv">导出 CSV</string>
     <string name="pf_support">支持开发</string>
     <string name="premium_not_ready">暂时还不能购买。应用在 Google Play 上架后，这里会显示价格。</string>
@@ -431,7 +447,7 @@
         <item>一首用行动写成的诗。</item>
     </string-array>
     <string-array name="praise_poet_streak">
-        <item>%1$d 天，一条穿过森林的小路。</item>
+        <item>%1$d 步，一条穿过森林的小路。</item>
         <item>%1$d 块石头，铺过溪流。</item>
         <item>%1$d 次日出，每一次都属于你。</item>
     </string-array>
@@ -647,5 +663,143 @@
         <item>软软~别着急，地球照样转呀~</item>
         <item>今天也慢吞吞地先碰一个吧~</item>
         <item>软乎乎待机中~想做的时候点我就好~</item>
+    </string-array>
+    <string name="hour_short">%1$d点</string>
+    <string name="gift_received">🎁 获得礼物：%1$s</string>
+    <string name="buddy_title">伙伴小屋</string>
+    <string name="buddy_tap">去培养</string>
+    <string name="buddy_none">在下面选择一位加油伙伴，就可以开始培养了。</string>
+    <string name="buddy_smart">智慧</string>
+    <string name="buddy_heart">心灵</string>
+    <string name="buddy_level">Lv %1$d</string>
+    <string name="buddy_next">距离下一级还差 %1$d</string>
+    <string name="buddy_max">已达最高等级！</string>
+    <string name="buddy_level_up">✨ 升级了！%1$s 又成长了一点。</string>
+    <string name="mood_happy">心情很好</string>
+    <string name="mood_lonely">有点寂寞，昨天没见到你。</string>
+    <string name="mood_sad">情绪低落：一直不打卡，成长会一点点退回去。今天打一次卡就能恢复精神。</string>
+    <string name="gifts_title">礼物（%1$d）</string>
+    <string name="gifts_empty">达成目标就能获得礼物：当天全部完成得到礼物，完成一半得到零食，连续纪录的里程碑或完美一周会得到稀有礼物。</string>
+    <string name="gift_give_hint">点一下礼物送给它。</string>
+    <string name="gift_rice_ball">饭团</string>
+    <string name="gift_cookie">饼干</string>
+    <string name="gift_picture_book">绘本</string>
+    <string name="gift_flower">郁金香</string>
+    <string name="gift_puzzle">拼图</string>
+    <string name="gift_music_box">八音盒</string>
+    <string name="gift_cake">蛋糕</string>
+    <string name="gift_telescope">望远镜</string>
+    <string name="gift_star_jar">星星瓶</string>
+    <string name="keepsake_got">🎀 %1$s 送你回礼：%2$s</string>
+    <string name="album_title">回忆相册 %1$d/%2$d</string>
+    <string name="album_hint">伙伴们有时会回礼，心灵越成长越常收到。全部集齐吧！</string>
+    <string name="collection_title">礼物图鉴 %1$d/%2$d</string>
+    <string name="ks_clover">四叶草</string>
+    <string name="ks_acorn">橡果</string>
+    <string name="ks_shell">贝壳</string>
+    <string name="ks_gem">亮晶晶的石头</string>
+    <string name="ks_letter">信</string>
+    <string name="ks_drawing">你的画像</string>
+    <string name="ks_flower_crown">花环</string>
+    <string name="ks_balloon">气球</string>
+    <string name="ks_feather">羽毛</string>
+    <string name="ks_maple">红叶</string>
+    <string name="ks_ribbon">丝带</string>
+    <string name="ks_bell">铃铛</string>
+    <string name="ks_snowflake">雪花</string>
+    <string name="ks_rainbow">彩虹</string>
+    <string name="ks_moon">弯月</string>
+    <string name="ks_treasure_map">藏宝图</string>
+    <string name="buddy_friends">伙伴们</string>
+    <string name="buddy_rules_title">培养规则</string>
+    <string name="buddy_rules">• 当天计划的习惯全部完成：礼物 1 个。完成一半：零食 1 个。\n• 连续纪录的里程碑（7、21、30、50、66、100…）得到稀有礼物，周一到周日完美的一周得到 🌟。\n• 送礼物会让智慧（🧠）和心灵（💗）成长。心灵越成长，亲密度越高（🤍→💖），也更容易收到回礼。\n• 有计划的日子什么都不做，伙伴们会寂寞。连续两天后，每天所有伙伴的成长都会退回一点，情绪低落时成长减半。打一次卡就能让它们重新笑起来。</string>
+    <string name="stage_0">初次见面</string>
+    <string name="stage_1">好朋友</string>
+    <string name="stage_2">挚友</string>
+    <string name="stage_3">搭档</string>
+    <string name="stage_4">心有灵犀</string>
+    <string name="stats_more_title">时段、月度和各习惯分析</string>
+    <string name="stats_locked">高级版可查看打卡时段、每月完成率和各习惯的 90 天完成率。</string>
+    <string name="notif_timing_note">为了省电，通知可能会提前或延后几分钟。</string>
+    <string-array name="thanks_hina">
+        <item>哇，是给我的吗？谢谢你，好开心！</item>
+        <item>我会好好珍惜的。谢谢你一直这么温柔。</item>
+        <item>谢谢你！你的温柔也让我充满了力量。</item>
+    </string-array>
+    <string-array name="lonely_hina">
+        <item>有点想你了……今天要不要一起做一件小事？</item>
+        <item>休息也很重要，不过能再见到你我会很开心。</item>
+    </string-array>
+    <string-array name="thanks_sora">
+        <item>真的？给我的？谢啦，兄弟！</item>
+        <item>不错嘛！你果然懂我。</item>
+        <item>哈，你太够意思了，下次请你。</item>
+    </string-array>
+    <string-array name="lonely_sora">
+        <item>喂，你去哪了？没有你好无聊啊。</item>
+        <item>不勉强啦……今天就做一件？我陪你。</item>
+    </string-array>
+    <string-array name="thanks_gou">
+        <item>哼，训练的燃料。我收下了。</item>
+        <item>好。这是你赢来的，我就不客气了。</item>
+        <item>谢了。但别给我松懈！</item>
+    </string-array>
+    <string-array name="lonely_gou">
+        <item>你跑哪去了？！训练可不会等人！</item>
+        <item>休一天是休息，休两天就成习惯了。快回来！</item>
+    </string-array>
+    <string-array name="thanks_reika">
+        <item>谢谢。真是用心的选择。</item>
+        <item>……我很高兴，会好好利用的。</item>
+        <item>这是你坚持的成果。我们都做得很好。</item>
+    </string-array>
+    <string-array name="lonely_reika">
+        <item>你好一阵子没出现了。我才没有……担心呢。</item>
+        <item>偷懒会让曲线下滑。今天开始修正轨道吧。</item>
+    </string-array>
+    <string-array name="thanks_pippo">
+        <item>已接收礼物。开心指数上升中。谢谢。</item>
+        <item>分析结果：非常温柔的行为。已存入记忆。</item>
+        <item>谢谢。心脏核心的光变亮了。</item>
+    </string-array>
+    <string-array name="lonely_pippo">
+        <item>连接中断……正在搜索你……请打卡。</item>
+        <item>没有活动数据。哔波进入省电沮丧模式。</item>
+    </string-array>
+    <string-array name="thanks_koro">
+        <item>给我的？！谢谢谢谢！（尾巴狂摇）</item>
+        <item>耶！我会永永远远珍惜的，汪！</item>
+        <item>你是全世界最好的主人！最喜欢你了！</item>
+    </string-array>
+    <string-array name="lonely_koro">
+        <item>呜呜……你去哪了？我一直在门口等你。</item>
+        <item>明天陪我玩好不好？我会在这里等你的，汪……</item>
+    </string-array>
+    <string-array name="thanks_mochi">
+        <item>嗯，还不错喵。勉强收下喵……呼噜。</item>
+        <item>好吧我承认，我很开心喵~</item>
+        <item>你很懂我的口味喵。等会儿可以摸摸我喵。</item>
+    </string-array>
+    <string-array name="lonely_mochi">
+        <item>哼。我才不是在等你喵。</item>
+        <item>……没有你好安静喵。就一点点。</item>
+    </string-array>
+    <string-array name="thanks_moyappi">
+        <item>呵呵……是礼物啊。嫩芽高兴得发抖……</item>
+        <item>我会慢慢……吸收的……谢谢……</item>
+        <item>真神奇。根须变得暖洋洋的……</item>
+    </string-array>
+    <string-array name="lonely_moyappi">
+        <item>森林好安静……太安静了……你在哪……</item>
+        <item>嫩芽蔫了……打一次卡给我浇点水吧……</item>
+    </string-array>
+    <string-array name="thanks_bonyo">
+        <item>啵呦~给我的？开心得要化掉了~</item>
+        <item>软软的……谢谢~暖洋洋~</item>
+        <item>耶~放进我软软的肚子里收好~</item>
+    </string-array>
+    <string-array name="lonely_bonyo">
+        <item>啵呦……没有你，我扁扁的好沮丧……</item>
+        <item>晃晃……今天就做一点点好不好~？</item>
     </string-array>
 </resources>

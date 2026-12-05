@@ -18,7 +18,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
@@ -75,6 +77,7 @@ private sealed interface Route {
     data object Coach : Route
     data object Stats : Route
     data class Timer(val id: Long) : Route
+    data object Buddy : Route
 
     fun encode(): String = when (this) {
         Tabs -> "tabs"
@@ -85,6 +88,7 @@ private sealed interface Route {
         Coach -> "coach"
         Stats -> "stats"
         is Timer -> "timer:$id"
+        Buddy -> "buddy"
     }
 
     companion object {
@@ -99,6 +103,7 @@ private sealed interface Route {
             s == "reorder" -> Reorder
             s == "coach" -> Coach
             s == "stats" -> Stats
+            s == "buddy" -> Buddy
             else -> Tabs
         }
     }
@@ -112,6 +117,7 @@ class Nav(private val get: () -> List<String>, private val set: (List<String>) -
     fun openCoach() = push(Route.Coach.encode())
     fun openStats() = push(Route.Stats.encode())
     fun openTimer(id: Long) = push(Route.Timer(id).encode())
+    fun openBuddy() = push(Route.Buddy.encode())
     fun back() { val s = get(); if (s.size > 1) set(s.dropLast(1)) }
     fun backToTabs() = set(listOf("tabs"))
     private fun push(r: String) = set(get() + r)
@@ -152,13 +158,16 @@ class Recorder(
 ) {
     private var serial = 0
 
-    /** Call after changing a habit; shows praise when it just became done. */
+    /** Call after changing a habit; shows praise when it just became done, plus any gifts earned for the buddies. */
     fun afterChange(id: Long, wasDone: Boolean, day: Long = today()) {
-        if (wasDone || day != today()) return
+        val gifts = HabitRepository.settleGrowth()?.newGifts.orEmpty()
+        val giftText = if (gifts.isEmpty()) null else context.getString(R.string.gift_received, gifts.joinToString(" ") { it.emoji })
+        fun giftOnly() { if (giftText != null) onCheer(Cheer(giftText, Mood.CHEER, ++serial)) }
+        if (wasDone || day != today()) return giftOnly()
         val s = state()
         val eff = s.effective(BuildConfig.DEBUG)
-        val h = HabitRepository.habit(id) ?: return
-        if (!HabitMath.isDone(h, day) || !s.praiseOn) return
+        val h = HabitRepository.habit(id) ?: return giftOnly()
+        if (!HabitMath.isDone(h, day) || !s.praiseOn) return giftOnly()
         val streak = HabitMath.currentStreak(h, day, eff.streakShield)
         val (done, total) = HabitMath.dayProgress(HabitRepository.state.value.habits, day)
         val kind = when {
@@ -167,7 +176,8 @@ class Recorder(
             else -> PraiseKind.DONE
         }
         val line = Praise.line(context, eff.avatar, eff.praiseStyle, kind, streak)
-        onCheer(Cheer(line, if (kind == PraiseKind.DONE) Mood.HAPPY else Mood.CHEER, ++serial))
+        val text = listOfNotNull(line.ifBlank { null }, giftText).joinToString("\n")
+        onCheer(Cheer(text, if (kind == PraiseKind.DONE && giftText == null) Mood.HAPPY else Mood.CHEER, ++serial))
     }
 
     fun record(id: Long, change: () -> Unit) {
@@ -208,6 +218,8 @@ private fun Root(raw: AppState, state: AppState, billing: BillingManager) {
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { now = LocalDateTime.now() }
     val today = HabitMath.logicalDay(now, state.dayStartHour)
+    // Buddy growth: hand out gifts for finished days and apply regression for idle days.
+    LaunchedEffect(today) { HabitRepository.settleGrowth() }
 
     var cheer by remember { mutableStateOf<Cheer?>(null) }
     var confetti by remember { mutableIntStateOf(0) }
@@ -246,13 +258,14 @@ private fun Root(raw: AppState, state: AppState, billing: BillingManager) {
             is Route.Detail -> DetailScreen(
                 habitId = route.id, state = state, today = today, recorder = recorder,
                 onBack = { nav.back() }, onEdit = { nav.openEdit(route.id) },
-                onTimer = { if (premium) nav.openTimer(route.id) else nav.openPremium() },
+                onTimer = { nav.openTimer(route.id) },
             )
             Route.Premium -> PremiumScreen(state = raw, billing = billing, onBack = { nav.back() })
             Route.Reorder -> ReorderScreen(state = state, onBack = { nav.back() })
             Route.Coach -> CoachScreen(state = state, today = today, onBack = { nav.back() }, onPremium = { nav.openPremium() })
-            Route.Stats -> StatsScreen(state = state, today = today, onBack = { nav.back() })
+            Route.Stats -> StatsScreen(state = state, today = today, premium = premium, onBack = { nav.back() }, onPremium = { nav.openPremium() })
             is Route.Timer -> TimerScreen(habitId = route.id, state = state, recorder = recorder, onBack = { nav.back() })
+            Route.Buddy -> BuddyScreen(state = state, onBack = { nav.back() }, onPremium = { nav.openPremium() })
             Route.Tabs -> Scaffold(
                 snackbarHost = { SnackbarHost(snackbar) },
                 bottomBar = {
@@ -274,10 +287,11 @@ private fun Root(raw: AppState, state: AppState, billing: BillingManager) {
                         onReorder = { nav.openReorder() },
                         onPremium = { nav.openPremium() },
                         onCoach = { nav.openCoach() },
+                        onBuddy = { nav.openBuddy() },
                     )
                     1 -> CalendarScreen(modifier = m, state = state, today = today, recorder = recorder)
                     2 -> RecordsScreen(modifier = m, state = state, today = today,
-                        onStats = { if (premium) nav.openStats() else nav.openPremium() }, onCoach = { nav.openCoach() })
+                        onStats = { nav.openStats() }, onCoach = { nav.openCoach() })
                     else -> SettingsScreen(modifier = m, state = state, onPremium = { nav.openPremium() })
                 }
             }
@@ -328,7 +342,7 @@ private fun Root(raw: AppState, state: AppState, billing: BillingManager) {
 }
 
 @Composable
-fun HSpace(w: androidx.compose.ui.unit.Dp) = androidx.compose.foundation.layout.Spacer(Modifier.padding(start = w))
+fun HSpace(w: androidx.compose.ui.unit.Dp) = androidx.compose.foundation.layout.Spacer(Modifier.width(w))
 
 @Composable
-fun VSpace(h: androidx.compose.ui.unit.Dp) = androidx.compose.foundation.layout.Spacer(Modifier.padding(top = h))
+fun VSpace(h: androidx.compose.ui.unit.Dp) = androidx.compose.foundation.layout.Spacer(Modifier.height(h))

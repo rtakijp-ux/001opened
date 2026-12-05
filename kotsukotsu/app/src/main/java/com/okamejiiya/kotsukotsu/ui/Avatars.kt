@@ -38,8 +38,8 @@ enum class Mood { IDLE, HAPPY, CHEER }
  * - GOU: strict male coach (swept-back dark hair, red headband, track jacket, determined gaze)
  * - REIKA: strict female mentor (sleek dark ponytail, glasses, navy blazer, cool composure)
  * - PIPPO: approachable companion robot (ivory & mint dome, glowing cyan LED visor, heart core)
- * - KORO: Chiikawa-style adorable puppy (plump cream silhouette, floppy caramel ears, coral collar)
- * - MOCHI: Chiikawa-style adorable kitten (plump white mochi silhouette, apricot spot, tiny paws)
+ * - KORO: chibi-style adorable puppy (plump cream silhouette, floppy caramel ears, coral collar)
+ * - MOCHI: chibi-style adorable kitten (plump white mochi silhouette, apricot spot, tiny paws)
  * - MOYAPPI: weird-cute sprout-bean yuru-chara (lumpy lime body, uneven googly eyes, wiggling sprout)
  * - BONYO: weird-cute squishy blob yuru-chara (lavender jelly body, sleepy wide eyes, pouty lips)
  */
@@ -589,7 +589,7 @@ private fun DrawScope.drawKoro(mood: Mood, blink: Float, bob: Float) {
         drawOval(line, p(0.70f, 0.28f), sz(0.19f, 0.30f), style = stroke(0.026f))
     }
 
-    // Plump Chiikawa-like marshmallow body+head silhouette
+    // Plump round marshmallow body+head silhouette
     val body = Path().apply {
         moveTo(size.width * 0.22f, size.height * 0.46f)
         cubicTo(size.width * 0.21f, size.height * 0.18f, size.width * 0.79f, size.height * 0.18f, size.width * 0.78f, size.height * 0.46f)
@@ -613,7 +613,7 @@ private fun DrawScope.drawKoro(mood: Mood, blink: Float, bob: Float) {
     drawCircle(Color(0xFFFFD54F), size.width * 0.036f, p(0.50f, 0.73f))
     drawCircle(line, size.width * 0.036f, p(0.50f, 0.73f), style = stroke(0.016f))
 
-    // Glossy Chiikawa-style round eyes
+    // Glossy round eyes
     drawMascotEyes(mood, blink, y = 0.45f, gap = 0.24f, line = line)
 
     // Tiny button nose & ω muzzle
