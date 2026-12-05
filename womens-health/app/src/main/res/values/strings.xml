@@ -239,7 +239,7 @@
     <string name="cycle_auto">Learn from my records (recommended)</string>
     <string name="cycle_auto_desc">Predictions adjust as you log more periods.</string>
     <string name="cycle_fixed">Use a fixed number of days</string>
-    <string name="cycle_fixed_desc">Predictions always use this length. If your records differ, we'll suggest a change, but never change it on our own.</string>
+    <string name="cycle_fixed_desc">Predictions always use this length. If your records differ, we\'ll suggest a change, but never change it on our own.</string>
     <string name="home_layout_title">Home screen</string>
     <string name="start_screen">Open the app on</string>
     <string name="home_customize">Choose and reorder cards and buttons</string>
