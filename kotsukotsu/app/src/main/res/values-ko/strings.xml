@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kotsu Habits</string>
+    <string name="widget_name">오늘의 습관</string>
+    <string name="widget_description">오늘 남은 습관을 보여줘요. 탭하면 완료돼요.</string>
+    <string name="widget_title">오늘</string>
+    <string name="widget_empty">탭해서 첫 습관을 추가하세요</string>
+    <string name="widget_all_done">모두 완료! 🎉</string>
+    <string name="widget_rest_day">오늘은 쉬는 날</string>
+    <string name="channel_do">실행 시간</string>
+    <string name="channel_do_desc">습관마다 정한 시간에 알려 드려요</string>
+    <string name="channel_nudge">잊었을 때 알림</string>
+    <string name="channel_nudge_desc">그날 아직 하지 않았을 때만 보내요</string>
+    <string name="notif_do_text">시간이 됐어요! 작은 한 걸음이 연속 기록을 이어 줘요.</string>
+    <string name="notif_nudge_text">오늘은 아직 기록이 없어요. 아직 늦지 않았어요!</string>
+    <string name="action_done">완료</string>
+    <string name="action_plus_one">+1</string>
+    <string name="action_fill">목표 달성</string>
+    <string name="action_snooze">%1$d분 후</string>
+    <string name="billing_connect_failed_detail">Google Play에 연결하지 못했어요. 네트워크와 Play 스토어 로그인을 확인하세요.</string>
+    <string name="billing_connect_failed">Google Play에 연결하지 못했어요</string>
+    <string name="billing_launch_failed">구매 화면을 열지 못했어요 (%1$d)</string>
+    <string name="billing_check_failed">구매 내역을 확인하지 못했어요. 잠시 후 다시 시도하세요.</string>
+    <string name="billing_purchase_failed">구매가 완료되지 않았어요 (%1$d)</string>
+    <string name="billing_restored">프리미엄을 복원했어요. 감사합니다!</string>
+    <string name="billing_thanks">감사합니다! 프리미엄이 활성화되었어요.</string>
+    <string name="billing_pending">결제 완료를 기다리는 중이에요. 완료되면 프리미엄이 시작돼요.</string>
+    <string name="billing_not_found">이 Google 계정에서 구매 내역을 찾지 못했어요.</string>
+    <string name="ring_done">완료</string>
+    <string name="days_every">매일</string>
+    <string name="days_weekdays">평일</string>
+    <string name="days_weekend">주말</string>
+    <string name="goal_check">했다 / 안 했다</string>
+    <plurals name="goal_count_label">
+        <item quantity="other">하루 %1$d회</item>
+    </plurals>
+    <string name="goal_amount_label">하루 %1$d %2$s</string>
+    <plurals name="goal_weekly_label">
+        <item quantity="other">주 %1$d일</item>
+    </plurals>
+    <string name="streak_days">%1$d일 연속</string>
+    <string name="streak_weeks">%1$d주 연속</string>
+    <plurals name="n_days">
+        <item quantity="other">%1$d일</item>
+    </plurals>
+    <plurals name="n_weeks">
+        <item quantity="other">%1$d주</item>
+    </plurals>
+    <plurals name="n_times">
+        <item quantity="other">%1$d회</item>
+    </plurals>
+    <string name="premium_tag">프리미엄</string>
+    <string name="heatmap_less">적음</string>
+    <string name="heatmap_more">많음</string>
+    <string name="ok">확인</string>
+    <string name="cancel">취소</string>
+    <string name="save">저장</string>
+    <string name="close">닫기</string>
+    <string name="back">뒤로</string>
+    <string name="delete">삭제</string>
+    <string name="remove">제거</string>
+    <string name="none">없음</string>
+    <string name="resume">다시 시작</string>
+    <string name="offer_title">%1$s에 알려 드릴까요?</string>
+    <string name="offer_text">“%1$s”을(를) 아직 하지 않은 날에만 알려요.</string>
+    <string name="offer_change_time">시간 변경 (현재 %1$s)</string>
+    <string name="offer_never">다시 묻지 않기</string>
+    <string name="offer_yes">알려 주세요</string>
+    <string name="offer_no">괜찮아요</string>
+    <string name="record_value_amount">양 (목표 %1$d %2$s)</string>
+    <string name="record_value_count">횟수 (목표 %1$d)</string>
+    <string name="record_note">한 줄 메모 (선택)</string>
+    <string name="snack_memo">메모 추가</string>
+    <string name="snack_recorded">기록했어요</string>
+    <string name="day_start_note">%1$d시까지의 기록은 전날로 계산돼요</string>
+    <string name="today_title">오늘의 습관</string>
+    <string name="today_none">오늘 예정된 습관이 없어요</string>
+    <string name="today_all_done">오늘 습관을 모두 마쳤어요! 🎉</string>
+    <string name="today_left">%1$d개 남음</string>
+    <string name="today_beginner">오늘은 체크만 해도 충분해요. 연속 기록과 그래프는 하다 보면 쌓여요.</string>
+    <string name="today_rest_section">쉬는 날 (해도 보너스)</string>
+    <string name="today_paused_section">일시정지 중 (연속 기록 유지)</string>
+    <string name="add_habit">습관 추가</string>
+    <string name="edit_habit">습관 편집</string>
+    <string name="free_limit_note">무료 버전은 습관을 %1$d개까지 만들 수 있어요. ⭐ 프리미엄은 제한이 없어요.</string>
+    <string name="long_press_hint">습관을 길게 누르면 순서 변경, 일시정지, 메모를 할 수 있어요.</string>
+    <string name="limit_title">무료 버전: 습관 %1$d개까지</string>
+    <string name="limit_text">⭐ 프리미엄이면 습관을 얼마든지 추가할 수 있어요.</string>
+    <string name="limit_see_premium">프리미엄 보기</string>
+    <string name="empty_title">첫 습관을 골라 보세요</string>
+    <string name="empty_text">탭하면 바로 추가돼요. 이름과 요일은 나중에 바꿀 수 있어요.</string>
+    <string name="empty_custom">직접 만들기</string>
+    <string name="progress_count">%1$d/%2$d회</string>
+    <string name="progress_amount">%1$d/%2$d %3$s</string>
+    <string name="progress_week">이번 주 %1$d/%2$d</string>
+    <string name="cd_done">완료 (탭하면 취소)</string>
+    <string name="menu_note">메모 추가</string>
+    <string name="menu_reorder">순서 변경</string>
+    <string name="menu_pause">일시정지 (여행 등)</string>
+    <string name="menu_edit">편집</string>
+    <string name="unit_default">분</string>
+    <string name="name_hint">이름 (예: 독서 10분)</string>
+    <string name="easy_note">매일 하는 습관으로 저장돼요. 아이콘과 색은 이름에 맞춰 골라 드려요.</string>
+    <string name="advanced_close">자세한 설정 닫기</string>
+    <string name="advanced_open">자세한 설정 (요일, 목표, 아이콘, 알림)</string>
+    <string name="goal_title">목표</string>
+    <string name="goal_count">하루 N회</string>
+    <string name="goal_amount">양 (분, 페이지)</string>
+    <string name="goal_weekly">주 N일</string>
+    <string name="per_week">주당</string>
+    <string name="per_day">하루</string>
+    <string name="unit">단위</string>
+    <string name="times_suffix">회</string>
+    <string name="weekly_note">일주일 중 아무 날이나 %1$d일. 연속 기록은 주 단위로 세요.</string>
+    <string name="days_title_weekly">알림 받을 요일</string>
+    <string name="days_title">요일</string>
+    <string name="days_required">요일을 하나 이상 골라 주세요</string>
+    <string name="icon">아이콘</string>
+    <string name="color">색</string>
+    <string name="delete_habit">이 습관 삭제</string>
+    <string name="notif_do_title">실행 시간</string>
+    <string name="notif_do_desc">이 시간에 알려 드려요. 필요한 만큼 추가할 수 있어요.</string>
+    <string name="notif_add_time">+ 시간 추가</string>
+    <string name="notif_nudge_title">잊었을 때 알림</string>
+    <string name="notif_nudge_on">%1$s, 아직 안 했을 때만</string>
+    <string name="notif_off">끔</string>
+    <string name="time_button">시간: %1$s</string>
+    <string name="notif_blocked">알림이 꺼져 있어서 알림이 오지 않아요.</string>
+    <string name="notif_allow">알림 허용</string>
+    <string name="delete_title">“%1$s”을(를) 삭제할까요?</string>
+    <string name="delete_text">기록도 모두 삭제돼요. 잠시 쉬고 싶다면 오늘 화면에서 길게 눌러 “일시정지”를 고르세요.</string>
+    <string name="prev_month">이전 달</string>
+    <string name="next_month">다음 달</string>
+    <string name="calendar_hint">날짜를 탭하면 체크/해제돼요 (깜빡한 날도). 길게 누르면 메모를 남겨요.</string>
+    <string name="stat_current">현재 연속</string>
+    <string name="stat_best">최고 연속</string>
+    <string name="stat_rate30">30일 달성률</string>
+    <string name="stat_total">누적</string>
+    <string name="timer_open">집중 타이머</string>
+    <string name="info_started">시작일</string>
+    <string name="info_status">상태</string>
+    <string name="status_paused">일시정지 중</string>
+    <string name="status_active">진행 중</string>
+    <string name="pause_button">일시정지 (연속 기록 유지)</string>
+    <string name="notes_title">되돌아보기 메모</string>
+    <string name="notes_empty">습관을 완료한 뒤 “메모 추가”를 탭해 한 줄 남겨 보세요.</string>
+    <string name="tab_today">오늘</string>
+    <string name="tab_calendar">캘린더</string>
+    <string name="tab_records">기록</string>
+    <string name="tab_settings">설정</string>
+    <string name="calendar_empty">먼저 습관을 추가하세요.</string>
+    <string name="calendar_all">전체</string>
+    <string name="calendar_all_hint">날짜를 탭해 습관별로 체크하세요.</string>
+    <string name="calendar_single_hint">날짜를 탭하면 체크/해제돼요.</string>
+    <string name="calendar_month_done">이번 달 완료</string>
+    <string name="calendar_month_rate">이번 달 달성률</string>
+    <string name="calendar_rest">쉬는 날</string>
+    <string name="records_wait_title">기록이 쌓이면 그래프가 나타나요</string>
+    <string name="records_wait_text">3일 정도 지나면 주간 달성률, 히트맵, 습관별 연속 기록을 볼 수 있어요.</string>
+    <string name="records_week_rate">이번 주</string>
+    <string name="records_total">누적 체크</string>
+    <plurals name="records_up">
+        <item quantity="other">지난주보다 %1$d포인트 올랐어요. 멋져요!</item>
+    </plurals>
+    <plurals name="records_down">
+        <item quantity="other">지난주보다 %1$d포인트 내려갔어요. 한 걸음씩 가요.</item>
+    </plurals>
+    <string name="records_15weeks">최근 15주</string>
+    <string name="records_per_habit">습관별</string>
+    <string name="best_short">최고 %1$s</string>
+    <string name="rate30_short">30일 %1$s</string>
+    <string name="coach_title">코치</string>
+    <string name="stats_title">자세한 통계</string>
+    <string name="badges_title">배지 %1$d/%2$d</string>
+    <string name="badge_first">첫 체크</string>
+    <string name="badge_streak">%1$d 연속</string>
+    <string name="badge_total">%1$d회 체크</string>
+    <string name="badge_perfect_week">완벽한 한 주</string>
+    <string name="badge_notes">메모 %1$d개</string>
+    <string name="badge_early">아침 7시 전 %1$d회</string>
+    <string name="badge_multi">습관 %1$d개 동시</string>
+    <string name="stats_weekday">요일별</string>
+    <string name="stats_weekday_note" formatted="false">최근 12주 달성률 (%)</string>
+    <string name="stats_time">시간대별</string>
+    <string name="stats_time_note">체크한 시간 (3시간 단위, 횟수)</string>
+    <string name="stats_months" formatted="false">월별 달성률 (%)</string>
+    <string name="stats_habits">최근 90일 습관별</string>
+    <string name="stats_since">%1$s부터</string>
+    <string name="stats_usual_time">보통 %1$s</string>
+    <string name="rate90_short">90일 %1$s</string>
+    <string name="coach_hello">안녕하세요! 작은 한 걸음씩 꾸준히 해 봐요.</string>
+    <string name="coach_tips">기록에서 찾은 조언</string>
+    <string name="coach_tips_more_soon">기록이 쌓이면 조언이 더 늘어나요.</string>
+    <string name="coach_ai_title">AI 코치 (기기 내)</string>
+    <string name="coach_ai_desc">휴대폰 속 Gemini Nano가 기록과 목표를 바탕으로 맞춤 코칭을 써 줘요. 어디에도 전송되지 않아요.</string>
+    <string name="coach_goal_label">나의 목표</string>
+    <string name="coach_goal_hint">예: 건강해지고 올해 책 20권 읽기</string>
+    <string name="coach_ai_checking">이 휴대폰이 기기 내 AI를 지원하는지 확인 중…</string>
+    <string name="coach_ai_unavailable">이 휴대폰은 기기 내 AI(Gemini Nano)를 지원하지 않아요. 대신 위의 조언(휴대폰에서 계산)을 사용해요.</string>
+    <string name="coach_ai_download_text">기기 내 AI 모델을 한 번 다운로드해야 해요 (Wi-Fi 권장).</string>
+    <string name="coach_ai_download">AI 모델 다운로드</string>
+    <string name="coach_ai_downloading">다운로드 중… %1$d MB</string>
+    <string name="coach_ai_today">오늘의 코칭 받기</string>
+    <string name="coach_ai_question">코치에게 질문</string>
+    <string name="coach_ai_question_hint">예: 주말에 자꾸 빼먹어요. 어떻게 하죠?</string>
+    <string name="coach_ai_ask">질문</string>
+    <string name="coach_ai_thinking">생각 중…</string>
+    <string name="coach_ai_disclaimer">AI가 만든 조언이에요. 항상 정확하지는 않을 수 있어요.</string>
+    <string name="coach_ai_failed">이번에는 AI가 답하지 못했어요. 잠시 후 다시 시도하세요.</string>
+    <string name="ins_nothing">습관을 하나 추가해 시작해요. 작을수록 좋아요.</string>
+    <plurals name="ins_today_left">
+        <item quantity="other">오늘 습관 %2$d개 중 %1$d개 남았어요. 가장 쉬운 것부터!</item>
+    </plurals>
+    <string name="ins_all_done">오늘은 모두 끝났어요. 수고했어요, 푹 쉬세요!</string>
+    <string name="ins_near_record">“%1$s”: %2$s 더 하면 신기록이에요!</string>
+    <string name="ins_new_record">“%1$s”이(가) %2$d 연속으로 신기록 중이에요. 계속 가요!</string>
+    <string name="ins_slipping">“%1$s”의 달성률이 최근 2주 동안 %2$d%%에서 %3$d%%로 내려갔어요. 잠시 목표를 작게 해 보세요.</string>
+    <string name="ins_too_hard">“%1$s”의 달성률은 %2$d%%예요. 목표를 낮추거나 요일을 줄이면 이어 가기 쉬워요.</string>
+    <string name="ins_strong">“%1$s”의 달성률은 %2$d%%. 확실한 습관이 되고 있어요!</string>
+    <string name="ins_weak_day">%1$s이 가장 힘든 요일이에요 (%2$d%%). 그날만 목표를 가볍게 하거나 알림을 추가해 보세요.</string>
+    <string name="ins_suggest_time">“%1$s”은(는) 보통 %2$s쯤 하고 있어요. 그 시간에 알림을 두면 도움이 될 거예요.</string>
+    <plurals name="ins_long_pause">
+        <item quantity="other">“%1$s”을(를) %2$d일째 쉬고 있어요. 준비되면 작은 한 걸음으로 다시 시작해요.</item>
+    </plurals>
+    <string name="ins_getting_started">첫 주예요. 오늘 체크하는 것만 목표로 해요. 꾸준히 나타나는 게 중요해요.</string>
+    <string name="language">언어</string>
+    <string name="language_system">시스템 기본값</string>
+    <string name="settings_common">자주 쓰는 설정</string>
+    <string name="settings_more">더 보기 (프리미엄, 언어, 테마, 하루 시작…)</string>
+    <string name="notifications">알림</string>
+    <string name="notif_status_on">허용됨. 습관마다 “실행 시간”과 “잊었을 때” 알림을 설정할 수 있어요.</string>
+    <string name="notif_status_off">허용되지 않아 알림이 오지 않아요.</string>
+    <string name="notif_open_settings">알림 설정 열기</string>
+    <string name="notif_sound_settings">종류별 소리와 진동</string>
+    <string name="backup">백업</string>
+    <string name="backup_text">습관과 기록을 파일로 저장해요. 새 휴대폰에서 “가져오기”를 고르세요 (현재 데이터는 바뀌어요).</string>
+    <string name="backup_export">내보내기</string>
+    <string name="backup_import">가져오기</string>
+    <string name="cheer_title">응원</string>
+    <string name="cheer_praise">완료하면 칭찬해 주기</string>
+    <string name="cheer_confetti">꽃가루</string>
+    <string name="cheer_style">칭찬 스타일</string>
+    <string name="cheer_avatar">응원 친구</string>
+    <string name="style_gentle">다정하게</string>
+    <string name="style_energetic">힘차게</string>
+    <string name="style_butler">집사</string>
+    <string name="style_coach">코치</string>
+    <string name="style_poet">시인</string>
+    <string name="avatar_none">없음</string>
+    <string name="avatar_hina">히나</string>
+    <string name="avatar_sora">소라</string>
+    <string name="avatar_gou">고우</string>
+    <string name="avatar_reika">레이카</string>
+    <string name="avatar_pippo">삐뽀</string>
+    <string name="avatar_koro">코로</string>
+    <string name="avatar_mochi">모찌</string>
+    <string name="avatar_moyappi">모야삐</string>
+    <string name="avatar_bonyo">보뇨</string>
+    <string name="avatar_tag_hina">다정함</string>
+    <string name="avatar_tag_sora">편한 친구</string>
+    <string name="avatar_tag_gou">호랑이 코치</string>
+    <string name="avatar_tag_reika">쿨한 교관</string>
+    <string name="avatar_tag_pippo">차분한 로봇</string>
+    <string name="avatar_tag_koro">열심 강아지</string>
+    <string name="avatar_tag_mochi">느긋한 고양이</string>
+    <string name="avatar_tag_moyappi">엉뚱 현자</string>
+    <string name="avatar_tag_bonyo">흐물 느긋</string>
+    <string name="premium">프리미엄</string>
+    <string name="premium_active_short">활성화됨. 감사합니다!</string>
+    <string name="premium_pitch_short">습관 무제한, AI 코치, 모든 응원 친구 등</string>
+    <string name="theme">테마</string>
+    <string name="dark_system">시스템</string>
+    <string name="dark_light">라이트</string>
+    <string name="dark_dark">다크</string>
+    <string name="shield_title">연속 기록 보호</string>
+    <string name="shield_text">예정된 날을 주 1회 놓쳐도 연속 기록이 끊기지 않아요.</string>
+    <string name="day_start_title">하루 시작 시각</string>
+    <string name="day_start_text">밤늦게 자는 분을 위해: 심야 체크를 전날로 계산해요.</string>
+    <string name="day_start_midnight">자정 (기본)</string>
+    <string name="day_start_hour">%1$d시</string>
+    <string name="day_start_option">%1$d시 (그 전은 전날로 계산)</string>
+    <string name="csv_title">CSV 내보내기</string>
+    <string name="csv_text">모든 기록을 표 계산 파일로 저장해요.</string>
+    <string name="csv_export">CSV 내보내기</string>
+    <string name="widget_settings_title">홈 화면 위젯</string>
+    <string name="widget_settings_text">홈 화면 빈 곳을 길게 누르기 → 위젯 → Kotsu Habits. 위젯의 습관을 탭하면 완료돼요.</string>
+    <string name="about">앱 정보</string>
+    <string name="about_version">%1$s 버전 %2$s (%3$d)</string>
+    <string name="about_privacy">데이터는 휴대폰에만 저장돼요 (구매만 Google Play에서 확인해요).</string>
+    <string name="recovered_note">저장된 데이터를 읽지 못해 빈 상태로 시작했어요 (기존 파일은 state.broken.json으로 남겨 두었어요). 백업이 있으면 가져오세요.</string>
+    <string name="toast_exported">내보냈어요</string>
+    <string name="toast_export_failed">내보내지 못했어요</string>
+    <string name="toast_read_failed">파일을 읽지 못했어요</string>
+    <string name="toast_not_ours">Kotsu Habits 백업 파일이 아니에요</string>
+    <string name="toast_broken">파일이 손상되어 가져올 수 없어요</string>
+    <string name="toast_imported">가져왔어요</string>
+    <string name="toast_import_failed">가져오지 못했어요</string>
+    <string name="import_title">현재 데이터를 바꿀까요?</string>
+    <string name="import_text">가져오면 현재 습관과 기록이 모두 백업 내용으로 바뀌어요.</string>
+    <string name="import_replace">바꾸기</string>
+    <string name="premium_active">프리미엄 활성화됨 🎉</string>
+    <string name="premium_thanks">응원해 주셔서 감사합니다.</string>
+    <string name="premium_free_title">무료: 습관 %1$d개까지</string>
+    <string name="premium_free_text">기본 기능은 모두 무료예요. 프리미엄에서는 다음이 추가돼요:</string>
+    <string name="pf_unlimited">습관 무제한</string>
+    <string name="pf_coach">AI 코치 (기기 내)</string>
+    <string name="pf_avatars">9명의 응원 친구 모두 키우기</string>
+    <string name="pf_praise">모든 칭찬 스타일</string>
+    <string name="pf_themes">색상 테마</string>
+    <string name="pf_stats">자세한 통계</string>
+    <string name="pf_shield">연속 기록 보호</string>
+    <string name="pf_csv">CSV 내보내기</string>
+    <string name="pf_support">개발 응원</string>
+    <string name="premium_not_ready">아직 구매할 수 없어요. 앱이 Google Play에 공개되면 여기에 가격이 표시돼요.</string>
+    <string name="premium_cancel_anytime">언제든 해지 가능</string>
+    <string name="premium_restore">구매 복원</string>
+    <string name="premium_restore_note">휴대폰을 바꾸거나 다시 설치한 뒤에는 “구매 복원”을 탭하세요. 같은 Google 계정의 구매를 확인해요.</string>
+    <string name="premium_manage">구독 관리 (Google Play)</string>
+    <string name="dev_title">개발자 / 테스트</string>
+    <string name="dev_text">디버그 빌드 전용: 구매 없이 프리미엄을 시험해요 (출시 앱에는 없어요).</string>
+    <string name="plan_lifetime">평생</string>
+    <string name="plan_yearly">연간</string>
+    <string name="plan_monthly">월간</string>
+    <string name="plan_other">구독</string>
+    <string name="reorder_hint">길게 누른 채 위아래로 끌어 순서를 바꾸세요.</string>
+    <string name="move_up">위로</string>
+    <string name="move_down">아래로</string>
+    <string name="timer_today">오늘: %1$d / %2$d %3$s</string>
+    <string name="timer_pause">일시정지</string>
+    <string name="timer_start">시작</string>
+    <string name="timer_save">시간 저장</string>
+    <string name="timer_finished">시간 종료! 저장하면 기록돼요.</string>
+    <string name="timer_note">분 단위로 반올림해 오늘 기록에 더해요. 타이머가 도는 동안 화면이 켜져 있어요.</string>
+    <string-array name="habit_examples">
+        <item>독서 10분</item>
+        <item>운동하기</item>
+        <item>물 2L 마시기</item>
+        <item>명상 5분</item>
+        <item>11시 전에 자기</item>
+        <item>자기 전 폰 금지</item>
+        <item>일기 쓰기</item>
+        <item>스트레칭</item>
+    </string-array>
+    <string-array name="praise_gentle_done">
+        <item>잘했어요. 한 걸음씩.</item>
+        <item>오늘도 해냈네요. 정말 멋져요.</item>
+        <item>작은 걸음이 쌓이고 있어요. 수고했어요.</item>
+        <item>자신을 아껴 줘서 고마워요.</item>
+        <item>또 하나 완료. 잘하고 있어요.</item>
+        <item>천천히, 차근차근. 오늘도 잘했어요.</item>
+    </string-array>
+    <string-array name="praise_gentle_all">
+        <item>오늘 할 일 모두 끝! 푹 쉬세요.</item>
+        <item>꽉 찬 하루! 스스로를 칭찬해 주세요.</item>
+        <item>모두 완료. 정말 멋진 하루예요.</item>
+    </string-array>
+    <string-array name="praise_gentle_streak">
+        <item>%1$d 연속. 꾸준함이 힘이에요.</item>
+        <item>%1$d 연속! 노력이 보여요.</item>
+        <item>%1$d번 연속. 자랑스러워요.</item>
+    </string-array>
+    <string-array name="praise_gentle_idle">
+        <item>오늘은 가볍게 조금만 해 봐요.</item>
+        <item>작은 한 걸음이면 충분해요.</item>
+        <item>오늘도 응원하고 있어요.</item>
+    </string-array>
+    <string-array name="praise_energetic_done">
+        <item>좋아! 해냈다! 🔥</item>
+        <item>쾅! 또 하나 완료!</item>
+        <item>최고! 그 기세 그대로!</item>
+        <item>오늘 완전 불타오른다!</item>
+        <item>잘했어! 하이파이브! ✋</item>
+        <item>완벽하게 해치웠어!</item>
+    </string-array>
+    <string-array name="praise_energetic_all">
+        <item>전부 완료! 아무도 못 말려! 🎉</item>
+        <item>완벽한 하루! 전설이다!</item>
+        <item>하나도 빠짐없이! 챔피언!</item>
+    </string-array>
+    <string-array name="praise_energetic_streak">
+        <item>%1$d 연속! 대단해! 🔥</item>
+        <item>%1$d 연속! 이제 아무도 못 막아!</item>
+        <item>와, %1$d 연속! 계속 달려!</item>
+    </string-array>
+    <string-array name="praise_energetic_idle">
+        <item>가자! 오늘은 좋은 날!</item>
+        <item>준비됐어? 해치우자!</item>
+        <item>파워 업! 할 수 있어!</item>
+    </string-array>
+    <string-array name="praise_butler_done">
+        <item>훌륭하게 해내셨습니다.</item>
+        <item>참으로 멋진 성과이십니다.</item>
+        <item>그 성실함에 감탄했습니다.</item>
+        <item>놀랍습니다. 차를 준비해 드릴까요?</item>
+        <item>또 하나를 우아하게 마치셨군요.</item>
+        <item>언제나처럼 모범적이십니다.</item>
+    </string-array>
+    <string-array name="praise_butler_all">
+        <item>모든 일을 마치셨습니다. 참으로 품격 있는 하루입니다.</item>
+        <item>전부 끝내셨군요. 박수를 보내 드립니다.</item>
+        <item>완벽하십니다. 이제 편히 쉬십시오.</item>
+    </string-array>
+    <string-array name="praise_butler_streak">
+        <item>%1$d 연속이라니, 놀라운 자기 관리이십니다.</item>
+        <item>%1$d 연속. 깊이 감탄했습니다.</item>
+        <item>%1$d 연속, 참으로 모범적이십니다.</item>
+    </string-array>
+    <string-array name="praise_butler_idle">
+        <item>좋은 하루입니다. 편하실 때 시작하시지요.</item>
+        <item>준비되시면 언제든 일정이 기다리고 있습니다.</item>
+        <item>곁에서 도와드리겠습니다.</item>
+    </string-array>
+    <string-array name="praise_coach_done">
+        <item>좋아. 바로 그거야.</item>
+        <item>1회 카운트. 다음!</item>
+        <item>탄탄해. 집중 유지.</item>
+        <item>그게 자기 관리야. 계속해.</item>
+        <item>완료. 여기서 멈추지 마.</item>
+        <item>오늘 자세 좋다.</item>
+    </string-array>
+    <string-array name="praise_coach_all">
+        <item>풀세트 완료. 회복하고 더 강해져서 와.</item>
+        <item>전부 끝. 챔피언의 하루다.</item>
+        <item>한 번도 안 빼먹었어. 자랑스럽다.</item>
+    </string-array>
+    <string-array name="praise_coach_streak">
+        <item>%1$d 연속. 꾸준함이 이긴다.</item>
+        <item>%1$d 연속. 사슬을 끊지 마.</item>
+        <item>%1$d 연속. 이제야 제대로다.</item>
+    </string-array>
+    <string-array name="praise_coach_idle">
+        <item>워밍업. 오늘도 나타나는 거야.</item>
+        <item>핑계는 없어. 한 걸음씩.</item>
+        <item>자, 시작하자.</item>
+    </string-array>
+    <string-array name="praise_poet_done">
+        <item>작은 씨앗에 오늘도 물을 주었네.</item>
+        <item>한 방울씩, 강은 자라나네.</item>
+        <item>아침 햇살처럼 그대는 돌아왔네.</item>
+        <item>조용한 나무에 잎이 하나 더.</item>
+        <item>오늘의 한 걸음, 살며시 놓였네.</item>
+        <item>긴 화폭 위의 부드러운 붓질 하나.</item>
+    </string-array>
+    <string-array name="praise_poet_all">
+        <item>오늘은 보름달처럼 가득 찼네.</item>
+        <item>모든 꽃이 오늘 피어났네.</item>
+        <item>행동으로 쓴 한 편의 시가 완성되었네.</item>
+    </string-array>
+    <string-array name="praise_poet_streak">
+        <item>%1$d걸음, 숲을 지나는 오솔길.</item>
+        <item>냇물 위에 놓인 %1$d개의 징검돌.</item>
+        <item>%1$d번의 해돋이, 모두 그대의 것.</item>
+    </string-array>
+    <string-array name="praise_poet_idle">
+        <item>새 페이지가 그대의 이야기를 기다리네.</item>
+        <item>하루는 빈 하늘처럼 시작되네.</item>
+        <item>산도 한 알 한 알 쌓여 솟는다네.</item>
+    </string-array>
+    <!-- Character-specific voices (9 distinct personalities) -->
+    <string-array name="praise_hina_done">
+        <item>잘했어요~ 오늘도 한 걸음 나아갔네요</item>
+        <item>정말 기특해요! 그 페이스 딱 좋아요</item>
+        <item>차곡차곡 쌓이고 있어요, 멋져요</item>
+        <item>오늘도 자신을 잘 챙겨 줬네요</item>
+        <item>또 하나 완료! 수고 많았어요~</item>
+        <item>무리하지 않고 이어 가는 게 제일 대단해요</item>
+    </string-array>
+    <string-array name="praise_hina_all">
+        <item>오늘 할 일 모두 끝! 이제 푹 쉬어요~</item>
+        <item>만점짜리 하루예요! 스스로에게 상을 주세요</item>
+        <item>전부 완료! 오늘도 정말 수고했어요</item>
+    </string-array>
+    <string-array name="praise_hina_streak">
+        <item>%1$d 연속이에요~! 꾸준히 이어 가다니 대단해요</item>
+        <item>%1$d 연속 달성! 매일의 노력이 빛나고 있어요</item>
+        <item>%1$d 연속! 진심으로 자랑스러워요</item>
+    </string-array>
+    <string-array name="praise_hina_idle">
+        <item>오늘도 무리하지 말고 할 수 있는 것부터 해 봐요</item>
+        <item>작은 한 걸음이면 충분해요~</item>
+        <item>오늘도 곁에서 응원하고 있을게요</item>
+    </string-array>
+    <string-array name="praise_sora_done">
+        <item>오, 해냈네! 느낌 좋은데?</item>
+        <item>나이스! 오늘도 깔끔하게 클리어!</item>
+        <item>역시~ 그 속도 딱 좋다니까</item>
+        <item>좋아 좋아, 꾸준히 쌓이고 있어</item>
+        <item>오케이, 또 하나 끝! 수고했어!</item>
+        <item>힘 빼고 꾸준히 하는 게 제일 센 거야</item>
+    </string-array>
+    <string-array name="praise_sora_all">
+        <item>오늘 거 다 끝났네! 남은 시간은 푹 쉬자고</item>
+        <item>완벽한데? 오늘은 어깨 좀 펴도 돼!</item>
+        <item>전부 클리어! 야, 진짜 대단하다!</item>
+    </string-array>
+    <string-array name="praise_sora_streak">
+        <item>우와, %1$d 연속! 꽤 대단하지 않아?</item>
+        <item>%1$d 연속 달성! 이제 완전히 몸에 익었네</item>
+        <item>%1$d 연속이라니, 제대로 탄력 붙었는걸!</item>
+    </string-array>
+    <string-array name="praise_sora_idle">
+        <item>자, 오늘도 내 페이스대로 가 보자</item>
+        <item>준비됐어? 가볍게 하나만 해치워 보자</item>
+        <item>편하게 가자, 나도 옆에서 보고 있으니까</item>
+    </string-array>
+    <string-array name="praise_gou_done">
+        <item>좋아, 바로 그거다. 다음!</item>
+        <item>하나 끝냈다. 방심하지 마라!</item>
+        <item>자세 좋다. 그 집중력을 유지해</item>
+        <item>그게 규율이다. 내일도 반드시 해라</item>
+        <item>완료다. 여기서 만족하지 마라</item>
+        <item>타협 없이 해냈군. 훌륭하다</item>
+    </string-array>
+    <string-array name="praise_gou_all">
+        <item>전 메뉴 완료! 확실히 회복하고 내일을 대비해라</item>
+        <item>모두 해냈군. 이견 없는 합격이다!</item>
+        <item>하나도 빼먹지 않았어. 오늘만큼은 당당해져라</item>
+    </string-array>
+    <string-array name="praise_gou_streak">
+        <item>%1$d 연속이다! 꾸준함이 최강의 무기다</item>
+        <item>%1$d 연속! 이 사슬을 절대 끊지 마라</item>
+        <item>%1$d 연속인가. 이제야 진짜가 되어 가는군!</item>
+    </string-array>
+    <string-array name="praise_gou_idle">
+        <item>핑계는 필요 없다. 일단 하나부터 끝내라!</item>
+        <item>정신 차려. 오늘도 해내는 거다!</item>
+        <item>고민하기 전에 움직여라. 첫걸음이 전부다</item>
+    </string-array>
+    <string-array name="praise_reika_done">
+        <item>합격점입니다. 긴장을 늦추지 마세요</item>
+        <item>나쁘지 않군요. 다음도 같은 정확도로</item>
+        <item>당연한 결과입니다. …뭐, 잘 해냈어요</item>
+        <item>예정대로군요. 방심은 금물입니다</item>
+        <item>하나 완료. 이 수준을 유지하세요</item>
+        <item>평가할 만한 행동입니다. 계속하세요</item>
+    </string-array>
+    <string-array name="praise_reika_all">
+        <item>오늘의 과제는 모두 완료. 훌륭한 자기 관리군요</item>
+        <item>완벽합니다. 오늘은 제대로 휴식을 취하세요</item>
+        <item>끝까지 해내셨군요. …조금은 다시 봤습니다</item>
+    </string-array>
+    <string-array name="praise_reika_streak">
+        <item>%1$d 연속인가요. 상당한 자제력이군요</item>
+        <item>%1$d 연속 달성. 이 수준을 떨어뜨리지 마세요</item>
+        <item>%1$d 연속. …솔직히 칭찬해 드리죠</item>
+    </string-array>
+    <string-array name="praise_reika_idle">
+        <item>시간은 유한합니다. 어서 시작하시죠</item>
+        <item>계획은 실행해야 의미가 있습니다</item>
+        <item>준비되셨나요? 오늘도 결과를 내세요</item>
+    </string-array>
+    <string-array name="praise_pippo_done">
+        <item>기록 확인 완료. 순조로운 추이입니다</item>
+        <item>작업 완료 감지. 지속성 지표가 양호합니다</item>
+        <item>달성 로그 저장됨. 우수한 퍼포먼스입니다</item>
+        <item>데이터 갱신 완료. 꾸준함의 효율이 상승 중입니다</item>
+        <item>계산상 오늘의 당신은 매우 우수합니다</item>
+        <item>1건 완료 확인. 안정 가동을 유지합니다</item>
+    </string-array>
+    <string-array name="praise_pippo_all">
+        <item>금일 전 항목 완료. 휴식 모드를 권장합니다</item>
+        <item>달성률 100% 기록. 훌륭한 하루로 판정했습니다</item>
+        <item>모든 일정 처리 완료. 수고하셨습니다</item>
+    </string-array>
+    <string-array name="praise_pippo_streak">
+        <item>%1$d 연속 기록. 통계적으로 매우 안정된 습관입니다</item>
+        <item>%1$d 연속 달성 확인. 신뢰도 높은 지속 데이터입니다</item>
+        <item>%1$d 연속 도달. 시스템 상태 최상입니다</item>
+    </string-array>
+    <string-array name="praise_pippo_idle">
+        <item>대기 중입니다. 편하신 시점에 시작해 주세요</item>
+        <item>오늘 일정 확인됨. 작은 항목부터 권장합니다</item>
+        <item>무리 없는 가동을 권장합니다. 언제든 기록 가능합니다</item>
+    </string-array>
+    <string-array name="praise_koro_done">
+        <item>해냈다! 진짜 최고야, 장해 멍!</item>
+        <item>와아! 오늘도 열심히 했네!</item>
+        <item>차근차근 해냈어! 꼬리가 붕붕 흔들려!</item>
+        <item>신난다! 같이 기뻐서 폴짝폴짝!</item>
+        <item>제대로 해내다니 정말 너무 장해!</item>
+        <item>멍! 또 한 걸음 앞으로 갔어!</item>
+    </string-array>
+    <string-array name="praise_koro_all">
+        <item>벌써 다 끝냈어?! 최고 최고, 쓰담쓰담~!</item>
+        <item>오늘 만점! 같이 데굴데굴 쉬자!</item>
+        <item>전부 해냈어~! 오늘도 참 잘했어요 멍!</item>
+    </string-array>
+    <string-array name="praise_koro_streak">
+        <item>%1$d 연속! 너무 멋져서 폴짝폴짝 뛰어!</item>
+        <item>%1$d 연속이야! 매일 너무 장해 멍!</item>
+        <item>%1$d 연속! 계속 이어져서 너무 좋아!</item>
+    </string-array>
+    <string-array name="praise_koro_idle">
+        <item>오늘도 조금만 같이 힘내 보자!</item>
+        <item>여기서 기다릴게 멍! 제일 쉬운 것부터 해 봐!</item>
+        <item>오늘도 아자아자! 할 수 있어!</item>
+    </string-array>
+    <string-array name="praise_mochi_done">
+        <item>오, 해냈냥. 다시 봤다냥~</item>
+        <item>꾸준해서 기특하다냥. 그르릉~</item>
+        <item>열심히 하는 거 다 보고 있었다냥</item>
+        <item>후후, 느낌 좋다냥. 간식 시간인가냥?</item>
+        <item>또 하나 끝냈다냥~ 역시라냥</item>
+        <item>무리하진 말라냥. 그래도 잘했다냥</item>
+    </string-array>
+    <string-array name="praise_mochi_all">
+        <item>다 끝냈냥? 같이 낮잠 자자냥~</item>
+        <item>오늘은 완벽하다냥! 쓰다듬게 해 줄게냥</item>
+        <item>전부 클리어냥~ 기분 최고다냥!</item>
+    </string-array>
+    <string-array name="praise_mochi_streak">
+        <item>%1$d 연속이냥?! 깜짝 놀랐다냥~</item>
+        <item>%1$d 연속이냥. 이제 습관의 달인이냥</item>
+        <item>%1$d 연속이냥~ 계속 지켜보고 있었다냥</item>
+    </string-array>
+    <string-array name="praise_mochi_idle">
+        <item>마음 내킬 때 하면 된다냥. 느긋하게 가자냥</item>
+        <item>오늘도 하나만 살짝 해 볼까냥?</item>
+        <item>여기서 둥글게 말고 기다릴게냥~</item>
+    </string-array>
+    <string-array name="praise_moyappi_done">
+        <item>으음… 정말 해냈군…</item>
+        <item>허허, 서서히 뿌리가 내리고 있구나…</item>
+        <item>오늘도 기특하구먼, 흐흐흐…</item>
+        <item>그대의 꾸준함에 내 새싹이 근질거리네…</item>
+        <item>음, 심상치 않은 기운이 감도는구나</item>
+        <item>꾸준함이 곧 진리… 잘 해냈네</item>
+    </string-array>
+    <string-array name="praise_moyappi_all">
+        <item>모두 달성이라니… 그대, 범상치 않군…</item>
+        <item>완벽하구먼… 내 머리 위 잎사귀도 떨고 있네…</item>
+        <item>다 마쳤는가… 오늘 밤은 좋은 꿈을 꾸게나…</item>
+    </string-array>
+    <string-array name="praise_moyappi_streak">
+        <item>%1$d 연속이라니… 전설의 냄새가 나는군…</item>
+        <item>%1$d 연속… 이미 숲의 현자 경지일세…</item>
+        <item>허억, %1$d 연속… 탄복했네 그려…</item>
+    </string-array>
+    <string-array name="praise_moyappi_idle">
+        <item>으음… 오늘도 스멀스멀 시작해 볼까나…</item>
+        <item>서두르지 말게, 이끼도 하루아침에 자라지 않네…</item>
+        <item>나는 여기서 조용히 지켜보고 있겠네… 흐흐흐…</item>
+    </string-array>
+    <string-array name="praise_bonyo_done">
+        <item>보뇨~ 오, 해냈잖아~</item>
+        <item>너무 기특해서 녹을 것 같아~ 말랑…</item>
+        <item>우와~ 진짜 해내다니 대단해~</item>
+        <item>보뇨보뇨~ 느낌 아주 좋은데~</item>
+        <item>또 하나 클리어~ 잘했어 잘했어~</item>
+        <item>열심히 하네에~ 몽글몽글~</item>
+    </string-array>
+    <string-array name="praise_bonyo_all">
+        <item>다 끝났어~? 수고했어, 이제 뒹굴자~</item>
+        <item>만점이라니 깜짝 보뇨~!</item>
+        <item>오늘은 이제 아무것도 안 해도 돼~ 말랑말랑~</item>
+    </string-array>
+    <string-array name="praise_bonyo_streak">
+        <item>%1$d 연속~?! 너무 멋져서 머리가 뽀용뽀용해~</item>
+        <item>%1$d 연속이라니~ 완전 달인 보뇨~</item>
+        <item>%1$d 연속~ 쭉 이어 가다니 진짜 대단해~</item>
+    </string-array>
+    <string-array name="praise_bonyo_idle">
+        <item>보뇨~ 서두르지 않아도 지구는 돌아가~</item>
+        <item>오늘도 느긋~하게 하나만 건드려 보자~</item>
+        <item>말랑하게 대기 중~ 생각나면 눌러 줘~</item>
+    </string-array>
+    <string name="hour_short">%1$d시</string>
+    <string name="gift_received">🎁 친구에게 줄 선물: %1$s</string>
+    <string name="buddy_title">친구 방</string>
+    <string name="buddy_tap">키우기</string>
+    <string name="buddy_none">아래에서 응원 친구를 고르면 키울 수 있어요.</string>
+    <string name="buddy_smart">지혜</string>
+    <string name="buddy_heart">마음</string>
+    <string name="buddy_level">Lv %1$d</string>
+    <string name="buddy_next">다음 레벨까지 %1$d</string>
+    <string name="buddy_max">최고 레벨!</string>
+    <string name="buddy_level_up">✨ 레벨 업! %1$s이(가) 조금 자랐어요.</string>
+    <string name="mood_happy">기분 최고</string>
+    <string name="mood_lonely">조금 외로워요. 어제는 못 만났네요.</string>
+    <string name="mood_sad">시무룩해요: 쉬는 날이 이어지면 성장이 조금씩 줄어요. 오늘 하나만 체크해도 기운을 차려요.</string>
+    <string name="gifts_title">선물 (%1$d)</string>
+    <string name="gifts_empty">목표를 달성하면 선물을 받아요. 하루를 모두 달성하면 선물, 절반이면 간식, 연속 기록의 고비나 완벽한 한 주엔 희귀한 선물을 받아요.</string>
+    <string name="gift_give_hint">선물을 탭해서 건네 보세요.</string>
+    <string name="gift_rice_ball">주먹밥</string>
+    <string name="gift_cookie">쿠키</string>
+    <string name="gift_picture_book">그림책</string>
+    <string name="gift_flower">튤립</string>
+    <string name="gift_puzzle">퍼즐</string>
+    <string name="gift_music_box">오르골</string>
+    <string name="gift_cake">케이크</string>
+    <string name="gift_telescope">망원경</string>
+    <string name="gift_star_jar">별 병</string>
+    <string name="keepsake_got">🎀 %1$s의 답례 선물: %2$s</string>
+    <string name="album_title">추억 앨범 %1$d/%2$d</string>
+    <string name="album_hint">친구들은 가끔 답례 선물을 줘요. 마음이 자랄수록 더 자주 줘요. 모두 모아 보세요!</string>
+    <string name="collection_title">선물 도감 %1$d/%2$d</string>
+    <string name="ks_clover">네잎클로버</string>
+    <string name="ks_acorn">도토리</string>
+    <string name="ks_shell">조개껍데기</string>
+    <string name="ks_gem">반짝이는 돌</string>
+    <string name="ks_letter">편지</string>
+    <string name="ks_drawing">당신의 초상화</string>
+    <string name="ks_flower_crown">꽃관</string>
+    <string name="ks_balloon">풍선</string>
+    <string name="ks_feather">깃털</string>
+    <string name="ks_maple">단풍잎</string>
+    <string name="ks_ribbon">리본</string>
+    <string name="ks_bell">방울</string>
+    <string name="ks_snowflake">눈 결정</string>
+    <string name="ks_rainbow">무지개</string>
+    <string name="ks_moon">초승달</string>
+    <string name="ks_treasure_map">보물 지도</string>
+    <string name="buddy_friends">친구들</string>
+    <string name="buddy_rules_title">키우는 방법</string>
+    <string name="buddy_rules">• 그날 예정된 습관을 모두 달성: 선물 1개. 절반 달성: 간식 1개.\n• 연속 기록의 고비(7, 21, 30, 50, 66, 100…)엔 희귀한 선물, 월~일 완벽한 한 주엔 🌟.\n• 선물을 주면 지혜(🧠)와 마음(💗)이 자라요. 마음이 자라면 친밀도가 오르고(🤍→💖) 답례 선물도 자주 받아요.\n• 예정된 날에 아무것도 안 하면 친구들이 외로워해요. 이틀 연속이면 그날부터 매일 성장이 조금씩 줄고, 시무룩한 동안은 절반만 자라요. 하나만 체크해도 웃음이 돌아와요.</string>
+    <string name="stage_0">처음 만남</string>
+    <string name="stage_1">친구</string>
+    <string name="stage_2">단짝</string>
+    <string name="stage_3">파트너</string>
+    <string name="stage_4">영혼의 단짝</string>
+    <string name="stats_more_title">시간대·월별·습관별 분석</string>
+    <string name="stats_locked">언제 체크하는지, 월별 달성률, 습관별 90일 달성률은 프리미엄에서 볼 수 있어요.</string>
+    <string name="notif_timing_note">배터리 절약을 위해 알림이 몇 분 정도 빠르거나 늦을 수 있어요.</string>
+    <string-array name="thanks_hina">
+        <item>와, 나한테? 정말 고마워, 너무 기뻐!</item>
+        <item>소중히 간직할게. 늘 다정하게 대해 줘서 고마워.</item>
+        <item>고마워! 네 다정함 덕분에 나도 힘이 나.</item>
+    </string-array>
+    <string-array name="lonely_hina">
+        <item>조금 보고 싶었어… 오늘은 딱 하나만 같이 해 볼래?</item>
+        <item>쉬는 것도 좋지만, 또 만나면 기쁠 거야.</item>
+    </string-array>
+    <string-array name="thanks_sora">
+        <item>진짜, 나한테? 고마워, 친구!</item>
+        <item>좋다! 역시 넌 날 잘 알아.</item>
+        <item>하하, 최고다. 다음에 꼭 갚을게.</item>
+    </string-array>
+    <string-array name="lonely_sora">
+        <item>야, 어디 갔었어? 너 없으니까 심심하잖아.</item>
+        <item>무리 안 해도 되는데… 오늘 하나만 같이 할래?</item>
+    </string-array>
+    <string-array name="thanks_gou">
+        <item>흥, 훈련 연료로군. 고맙게 받겠다.</item>
+        <item>좋아. 네가 따낸 거다, 사양 않고 받지.</item>
+        <item>고맙다. 하지만 긴장 풀지 마라!</item>
+    </string-array>
+    <string-array name="lonely_gou">
+        <item>어디 갔었나! 훈련은 기다려 주지 않는다!</item>
+        <item>하루 쉬면 휴식, 이틀이면 버릇이다. 돌아와라!</item>
+    </string-array>
+    <string-array name="thanks_reika">
+        <item>고마워요. 꽤 사려 깊은 선택이네요.</item>
+        <item>…기쁘네요. 잘 활용할게요.</item>
+        <item>당신의 꾸준함이 만든 결과예요. 우리 둘 다 잘했어요.</item>
+    </string-array>
+    <string-array name="lonely_reika">
+        <item>한동안 안 보이더군요. 걱정은… 안 했어요. 전혀요.</item>
+        <item>쉬면 곡선이 내려가요. 오늘부터 궤도를 수정하죠.</item>
+    </string-array>
+    <string-array name="thanks_pippo">
+        <item>선물 수신 완료. 기쁨 레벨 상승 중. 고마워요.</item>
+        <item>분석 결과: 아주 다정한 행동. 메모리에 저장합니다.</item>
+        <item>고마워요. 하트 코어가 더 밝게 빛나요.</item>
+    </string-array>
+    <string-array name="lonely_pippo">
+        <item>연결 끊김… 당신을 탐색 중… 체크해 주세요.</item>
+        <item>활동 데이터 없음. 피포는 절전 시무룩 모드입니다.</item>
+    </string-array>
+    <string-array name="thanks_koro">
+        <item>나한테?! 고마워 고마워! (꼬리 살랑살랑)</item>
+        <item>야호! 평생평생 간직할게, 멍!</item>
+        <item>넌 세상에서 최고야! 정말 좋아해!</item>
+    </string-array>
+    <string-array name="lonely_koro">
+        <item>끼잉… 어디 갔었어? 문 앞에서 기다렸어.</item>
+        <item>내일은 같이 놀아 줄 거지? 여기서 기다릴게, 멍…</item>
+    </string-array>
+    <string-array name="thanks_mochi">
+        <item>흠, 나쁘지 않다냥. 받아 줄게냥… 골골.</item>
+        <item>어쩔 수 없이 인정할게냥. 기쁘다냥~</item>
+        <item>내 취향을 잘 아는구냥. 이따 쓰다듬어도 돼냥.</item>
+    </string-array>
+    <string-array name="lonely_mochi">
+        <item>흥. 딱히 기다린 건 아니다냥.</item>
+        <item>…네가 없으니 너무 조용하다냥. 조금만.</item>
+    </string-array>
+    <string-array name="thanks_moyappi">
+        <item>호오… 선물인가. 새싹이 기뻐서 떨리는구나…</item>
+        <item>천천히… 흡수하겠노라… 고맙구나…</item>
+        <item>신기하도다. 뿌리가 따끈해졌어…</item>
+    </string-array>
+    <string-array name="lonely_moyappi">
+        <item>숲이 조용하구나… 너무 조용해… 어디 있느냐…</item>
+        <item>새싹이 시들고 있어… 체크 하나로 물을 주거라…</item>
+    </string-array>
+    <string-array name="thanks_bonyo">
+        <item>보뇨~ 나한테? 기뻐서 녹아 버려~</item>
+        <item>말랑말랑… 고마워~ 포근해~</item>
+        <item>야호~ 말랑한 배에 넣어 둘게~</item>
+    </string-array>
+    <string-array name="lonely_bonyo">
+        <item>보뇨… 네가 없으니 납작하게 시무룩해…</item>
+        <item>말랑말랑… 오늘은 아주 쪼끔만 해 볼래~?</item>
+    </string-array>
+</resources>

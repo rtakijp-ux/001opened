@@ -1,0 +1,814 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kotsu Habits</string>
+    <string name="widget_name">Today\'s habits</string>
+    <string name="widget_description">Today\'s remaining habits. Tap one to complete it.</string>
+    <string name="widget_title">Today</string>
+    <string name="widget_empty">Tap to add your first habit</string>
+    <string name="widget_all_done">All done! 🎉</string>
+    <string name="widget_rest_day">Rest day today</string>
+    <string name="channel_do">Time to do it</string>
+    <string name="channel_do_desc">Notifications at the times you set for each habit</string>
+    <string name="channel_nudge">Forgot? reminders</string>
+    <string name="channel_nudge_desc">Sent only if the habit isn\'t done yet that day</string>
+    <string name="notif_do_text">It\'s time! One small step keeps the streak going.</string>
+    <string name="notif_nudge_text">Not recorded yet today. There\'s still time!</string>
+    <string name="action_done">Done</string>
+    <string name="action_plus_one">+1</string>
+    <string name="action_fill">Goal reached</string>
+    <string name="action_snooze">In %1$d min</string>
+    <string name="billing_connect_failed_detail">Couldn\'t connect to Google Play. Check your network and Play Store sign-in.</string>
+    <string name="billing_connect_failed">Couldn\'t connect to Google Play</string>
+    <string name="billing_launch_failed">Couldn\'t open the purchase screen (%1$d)</string>
+    <string name="billing_check_failed">Couldn\'t check your purchases. Please try again later.</string>
+    <string name="billing_purchase_failed">The purchase didn\'t go through (%1$d)</string>
+    <string name="billing_restored">Premium restored. Thank you!</string>
+    <string name="billing_thanks">Thank you! Premium is now active.</string>
+    <string name="billing_pending">Waiting for your payment to complete. Premium starts once it\'s done.</string>
+    <string name="billing_not_found">No purchase was found for this Google account.</string>
+    <string name="ring_done">done</string>
+    <string name="days_every">Every day</string>
+    <string name="days_weekdays">Weekdays</string>
+    <string name="days_weekend">Weekends</string>
+    <string name="goal_check">Done / not done</string>
+    <plurals name="goal_count_label">
+        <item quantity="one">Once a day</item>
+        <item quantity="other">%1$d times a day</item>
+    </plurals>
+    <string name="goal_amount_label">%1$d %2$s a day</string>
+    <plurals name="goal_weekly_label">
+        <item quantity="one">%1$d day a week</item>
+        <item quantity="other">%1$d days a week</item>
+    </plurals>
+    <string name="streak_days">%1$d-day streak</string>
+    <string name="streak_weeks">%1$d-week streak</string>
+    <plurals name="n_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="n_weeks">
+        <item quantity="one">%1$d week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+    <plurals name="n_times">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+    <string name="premium_tag">Premium</string>
+    <string name="heatmap_less">Less</string>
+    <string name="heatmap_more">More</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="delete">Delete</string>
+    <string name="remove">Remove</string>
+    <string name="none">None</string>
+    <string name="resume">Resume</string>
+    <string name="offer_title">Remind you at %1$s?</string>
+    <string name="offer_text">Only on days when “%1$s” isn\'t done yet.</string>
+    <string name="offer_change_time">Change time (now %1$s)</string>
+    <string name="offer_never">Don\'t ask again</string>
+    <string name="offer_yes">Remind me</string>
+    <string name="offer_no">No thanks</string>
+    <string name="record_value_amount">Amount (goal %1$d %2$s)</string>
+    <string name="record_value_count">Count (goal %1$d)</string>
+    <string name="record_note">Short note (optional)</string>
+    <string name="snack_memo">Add note</string>
+    <string name="snack_recorded">Recorded</string>
+    <string name="day_start_note">Until %1$d:00, check-ins count for the previous day</string>
+    <string name="today_title">Today\'s habits</string>
+    <string name="today_none">Nothing planned today</string>
+    <string name="today_all_done">All of today\'s habits are done! 🎉</string>
+    <string name="today_left">%1$d to go</string>
+    <string name="today_beginner">Just checking in today is enough. Streaks and charts grow as you go.</string>
+    <string name="today_rest_section">Rest day (doing it anyway is a bonus)</string>
+    <string name="today_paused_section">Paused (streaks are kept)</string>
+    <string name="add_habit">Add habit</string>
+    <string name="edit_habit">Edit habit</string>
+    <string name="free_limit_note">The free version holds up to %1$d habits. ⭐ Premium removes the limit.</string>
+    <string name="long_press_hint">Long-press a habit to reorder, pause or add a note.</string>
+    <string name="limit_title">Free version: up to %1$d habits</string>
+    <string name="limit_text">With ⭐ Premium you can add as many habits as you like.</string>
+    <string name="limit_see_premium">See Premium</string>
+    <string name="empty_title">Pick your first habit</string>
+    <string name="empty_text">Tap one to add it right away. You can change the name and days later.</string>
+    <string name="empty_custom">Create my own</string>
+    <string name="progress_count">%1$d/%2$d times</string>
+    <string name="progress_amount">%1$d/%2$d %3$s</string>
+    <string name="progress_week">This week %1$d/%2$d</string>
+    <string name="cd_done">Done (tap to undo)</string>
+    <string name="menu_note">Add a note</string>
+    <string name="menu_reorder">Reorder</string>
+    <string name="menu_pause">Pause (travel etc.)</string>
+    <string name="menu_edit">Edit</string>
+    <string name="unit_default">min</string>
+    <string name="name_hint">Name (e.g. Read 10 min)</string>
+    <string name="easy_note">Saved as a daily habit. The icon and color are picked from the name.</string>
+    <string name="advanced_close">Close detailed settings</string>
+    <string name="advanced_open">More settings (days, goal, icon, notifications)</string>
+    <string name="goal_title">Goal</string>
+    <string name="goal_count">N times a day</string>
+    <string name="goal_amount">Amount (min, pages)</string>
+    <string name="goal_weekly">N days a week</string>
+    <string name="per_week">per week</string>
+    <string name="per_day">per day</string>
+    <string name="unit">Unit</string>
+    <string name="times_suffix">times</string>
+    <string name="weekly_note">Any %1$d days a week. Streaks count in weeks.</string>
+    <string name="days_title_weekly">Days for notifications</string>
+    <string name="days_title">Days</string>
+    <string name="days_required">Pick at least one day</string>
+    <string name="icon">Icon</string>
+    <string name="color">Color</string>
+    <string name="delete_habit">Delete this habit</string>
+    <string name="notif_do_title">Time to do it</string>
+    <string name="notif_do_desc">Get notified at these times. Add as many as you need.</string>
+    <string name="notif_add_time">+ Add time</string>
+    <string name="notif_nudge_title">Forgot? reminder</string>
+    <string name="notif_nudge_on">At %1$s, only if not done yet</string>
+    <string name="notif_off">Off</string>
+    <string name="time_button">Time: %1$s</string>
+    <string name="notif_blocked">Notifications are turned off, so reminders won\'t arrive.</string>
+    <string name="notif_allow">Allow notifications</string>
+    <string name="delete_title">Delete “%1$s”?</string>
+    <string name="delete_text">All of its records will be deleted too. To take a break instead, long-press it on the Today screen and choose “Pause”.</string>
+    <string name="prev_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="calendar_hint">Tap a day to check or uncheck it (forgotten days too). Long-press to add a note.</string>
+    <string name="stat_current">Current streak</string>
+    <string name="stat_best">Best streak</string>
+    <string name="stat_rate30">30-day rate</string>
+    <string name="stat_total">Total</string>
+    <string name="timer_open">Focus timer</string>
+    <string name="info_started">Started</string>
+    <string name="info_status">Status</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_active">Active</string>
+    <string name="pause_button">Pause (streak is kept)</string>
+    <string name="notes_title">Reflection notes</string>
+    <string name="notes_empty">After completing a habit, tap “Add note” to write a line.</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_calendar">Calendar</string>
+    <string name="tab_records">Records</string>
+    <string name="tab_settings">Settings</string>
+    <string name="calendar_empty">Add a habit first.</string>
+    <string name="calendar_all">All</string>
+    <string name="calendar_all_hint">Tap a day to check off each habit.</string>
+    <string name="calendar_single_hint">Tap a day to check or uncheck it.</string>
+    <string name="calendar_month_done">Done this month</string>
+    <string name="calendar_month_rate">Rate this month</string>
+    <string name="calendar_rest">rest day</string>
+    <string name="records_wait_title">Charts appear as your records build up</string>
+    <string name="records_wait_text">After about 3 days you\'ll see your weekly rate, a heatmap and streaks for each habit.</string>
+    <string name="records_week_rate">This week</string>
+    <string name="records_total">Total check-ins</string>
+    <plurals name="records_up">
+        <item quantity="one">Up %1$d point from last week. Nice!</item>
+        <item quantity="other">Up %1$d points from last week. Nice!</item>
+    </plurals>
+    <plurals name="records_down">
+        <item quantity="one">Down %1$d point from last week. One small step at a time.</item>
+        <item quantity="other">Down %1$d points from last week. One small step at a time.</item>
+    </plurals>
+    <string name="records_15weeks">Last 15 weeks</string>
+    <string name="records_per_habit">By habit</string>
+    <string name="best_short">best %1$s</string>
+    <string name="rate30_short">30d %1$s</string>
+    <string name="coach_title">Coach</string>
+    <string name="stats_title">Detailed stats</string>
+    <string name="badges_title">Badges %1$d/%2$d</string>
+    <string name="badge_first">First check-in</string>
+    <string name="badge_streak">%1$d streak</string>
+    <string name="badge_total">%1$d check-ins</string>
+    <string name="badge_perfect_week">Perfect week</string>
+    <string name="badge_notes">%1$d notes</string>
+    <string name="badge_early">%1$d before 7am</string>
+    <string name="badge_multi">%1$d habits at once</string>
+    <string name="stats_weekday">By weekday</string>
+    <string name="stats_weekday_note" formatted="false">Achievement rate over the last 12 weeks (%)</string>
+    <string name="stats_time">Time of day</string>
+    <string name="stats_time_note">When you check in (3-hour blocks, number of check-ins)</string>
+    <string name="stats_months" formatted="false">Monthly rate (%)</string>
+    <string name="stats_habits">Last 90 days by habit</string>
+    <string name="stats_since">since %1$s</string>
+    <string name="stats_usual_time">usually %1$s</string>
+    <string name="rate90_short">90d %1$s</string>
+    <string name="coach_hello">Hi! Let\'s keep going, one small step at a time.</string>
+    <string name="coach_tips">Advice from your records</string>
+    <string name="coach_tips_more_soon">More advice appears as your records grow.</string>
+    <string name="coach_ai_title">AI coach (on-device)</string>
+    <string name="coach_ai_desc">Gemini Nano on your phone writes personal coaching from your records and goal. Nothing is sent anywhere.</string>
+    <string name="coach_goal_label">Your goal</string>
+    <string name="coach_goal_hint">e.g. Get healthier and read 20 books this year</string>
+    <string name="coach_ai_checking">Checking whether this phone supports on-device AI…</string>
+    <string name="coach_ai_unavailable">This phone doesn\'t support on-device AI (Gemini Nano), so the coach uses the advice above, calculated on your phone.</string>
+    <string name="coach_ai_download_text">The on-device AI model needs to be downloaded once (Wi-Fi recommended).</string>
+    <string name="coach_ai_download">Download AI model</string>
+    <string name="coach_ai_downloading">Downloading… %1$d MB</string>
+    <string name="coach_ai_today">Get today\'s coaching</string>
+    <string name="coach_ai_question">Ask the coach</string>
+    <string name="coach_ai_question_hint">e.g. How can I stop skipping on weekends?</string>
+    <string name="coach_ai_ask">Ask</string>
+    <string name="coach_ai_thinking">Thinking…</string>
+    <string name="coach_ai_disclaimer">AI-generated advice. It may not always be accurate.</string>
+    <string name="coach_ai_failed">The AI couldn\'t answer this time. Please try again later.</string>
+    <string name="ins_nothing">Add one habit to get started. Small ones work best.</string>
+    <plurals name="ins_today_left">
+        <item quantity="one">%1$d habit left today (of %2$d). Start with the easiest one!</item>
+        <item quantity="other">%1$d habits left today (of %2$d). Start with the easiest one!</item>
+    </plurals>
+    <string name="ins_all_done">Everything is done today. Great work, rest well!</string>
+    <string name="ins_near_record">“%1$s”: %2$s more to set a new record!</string>
+    <string name="ins_new_record">“%1$s” is on a record streak of %2$d. Keep it going!</string>
+    <string name="ins_slipping">“%1$s” dropped from %2$d%% to %3$d%% over the last two weeks. Try making it smaller for now.</string>
+    <string name="ins_too_hard">“%1$s” is at %2$d%%. A lower goal or fewer days can help it stick.</string>
+    <string name="ins_strong">“%1$s” is at %2$d%%. It\'s becoming a real habit!</string>
+    <string name="ins_weak_day">%1$s is your toughest day (%2$d%%). A lighter goal or a notification that day may help.</string>
+    <string name="ins_suggest_time">You usually do “%1$s” around %2$s. A notification at that time could help.</string>
+    <plurals name="ins_long_pause">
+        <item quantity="one">“%1$s” has been paused for %2$d day. Resume with a small step when you\'re ready.</item>
+        <item quantity="other">“%1$s” has been paused for %2$d days. Resume with a small step when you\'re ready.</item>
+    </plurals>
+    <string name="ins_getting_started">First week: just aim to check in today. Showing up is what counts.</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="settings_common">Frequently used</string>
+    <string name="settings_more">More (Premium, language, theme, day start…)</string>
+    <string name="notifications">Notifications</string>
+    <string name="notif_status_on">Allowed. Each habit can have “time to do it” and “forgot?” notifications.</string>
+    <string name="notif_status_off">Not allowed, so no notifications will arrive.</string>
+    <string name="notif_open_settings">Open notification settings</string>
+    <string name="notif_sound_settings">Sound and vibration for each type</string>
+    <string name="backup">Backup</string>
+    <string name="backup_text">Save your habits and records to a file. On a new phone, choose “Import” (it replaces the current data).</string>
+    <string name="backup_export">Export</string>
+    <string name="backup_import">Import</string>
+    <string name="cheer_title">Cheering</string>
+    <string name="cheer_praise">Praise me when I complete a habit</string>
+    <string name="cheer_confetti">Confetti</string>
+    <string name="cheer_style">Praise style</string>
+    <string name="cheer_avatar">Cheer buddy</string>
+    <string name="style_gentle">Gentle</string>
+    <string name="style_energetic">Energetic</string>
+    <string name="style_butler">Butler</string>
+    <string name="style_coach">Coach</string>
+    <string name="style_poet">Poet</string>
+    <string name="avatar_none">None</string>
+    <string name="avatar_hina">Hina</string>
+    <string name="avatar_sora">Sora</string>
+    <string name="avatar_gou">Gou</string>
+    <string name="avatar_reika">Reika</string>
+    <string name="avatar_pippo">Pippo</string>
+    <string name="avatar_koro">Koro</string>
+    <string name="avatar_mochi">Mochi</string>
+    <string name="avatar_moyappi">Moyappi</string>
+    <string name="avatar_bonyo">Bonyo</string>
+    <string name="avatar_tag_hina">Gentle</string>
+    <string name="avatar_tag_sora">Chill buddy</string>
+    <string name="avatar_tag_gou">Tough coach</string>
+    <string name="avatar_tag_reika">Cool mentor</string>
+    <string name="avatar_tag_pippo">Calm robot</string>
+    <string name="avatar_tag_koro">Sweet pup</string>
+    <string name="avatar_tag_mochi">Cozy cat</string>
+    <string name="avatar_tag_moyappi">Quirky sage</string>
+    <string name="avatar_tag_bonyo">Goofy chill</string>
+    <string name="premium">Premium</string>
+    <string name="premium_active_short">Active. Thank you!</string>
+    <string name="premium_pitch_short">Unlimited habits, AI coach, all buddies and more</string>
+    <string name="theme">Theme</string>
+    <string name="dark_system">System</string>
+    <string name="dark_light">Light</string>
+    <string name="dark_dark">Dark</string>
+    <string name="shield_title">Streak shield</string>
+    <string name="shield_text">One missed planned day per week won\'t break your streak.</string>
+    <string name="day_start_title">Day starts at</string>
+    <string name="day_start_text">For night owls: late-night check-ins count for the previous day.</string>
+    <string name="day_start_midnight">Midnight (default)</string>
+    <string name="day_start_hour">%1$d:00</string>
+    <string name="day_start_option">%1$d:00 (earlier counts as the day before)</string>
+    <string name="csv_title">CSV export</string>
+    <string name="csv_text">All records as a spreadsheet file.</string>
+    <string name="csv_export">Export CSV</string>
+    <string name="widget_settings_title">Home screen widget</string>
+    <string name="widget_settings_text">Long-press an empty spot on your home screen → Widgets → Kotsu Habits. Tap a habit on the widget to complete it.</string>
+    <string name="about">About</string>
+    <string name="about_version">%1$s version %2$s (%3$d)</string>
+    <string name="about_privacy">Your data stays on your phone (only purchases are checked with Google Play).</string>
+    <string name="recovered_note">Saved data couldn\'t be read, so the app started empty (the old file was kept as state.broken.json). Import a backup if you have one.</string>
+    <string name="toast_exported">Exported</string>
+    <string name="toast_export_failed">Couldn\'t export</string>
+    <string name="toast_read_failed">Couldn\'t read the file</string>
+    <string name="toast_not_ours">This isn\'t a Kotsu Habits backup</string>
+    <string name="toast_broken">The file is damaged and can\'t be imported</string>
+    <string name="toast_imported">Imported</string>
+    <string name="toast_import_failed">Couldn\'t import</string>
+    <string name="import_title">Replace current data?</string>
+    <string name="import_text">Importing replaces all current habits and records with the backup.</string>
+    <string name="import_replace">Replace</string>
+    <string name="premium_active">Premium is active 🎉</string>
+    <string name="premium_thanks">Thank you for your support.</string>
+    <string name="premium_free_title">Free: up to %1$d habits</string>
+    <string name="premium_free_text">All the basics are free. Premium adds:</string>
+    <string name="pf_unlimited">Unlimited habits</string>
+    <string name="pf_coach">AI coach (on-device)</string>
+    <string name="pf_avatars">All 9 cheer buddies to raise</string>
+    <string name="pf_praise">All praise styles</string>
+    <string name="pf_themes">Color themes</string>
+    <string name="pf_stats">Detailed stats</string>
+    <string name="pf_shield">Streak shield</string>
+    <string name="pf_csv">CSV export</string>
+    <string name="pf_support">Supports development</string>
+    <string name="premium_not_ready">Purchases aren\'t available yet. Prices will appear here once the app is on Google Play.</string>
+    <string name="premium_cancel_anytime">Cancel anytime</string>
+    <string name="premium_restore">Restore purchase</string>
+    <string name="premium_restore_note">After changing phones or reinstalling, tap “Restore purchase”. It checks purchases on the same Google account.</string>
+    <string name="premium_manage">Manage subscription (Google Play)</string>
+    <string name="dev_title">Developer / testing</string>
+    <string name="dev_text">Only in debug builds: try Premium without buying (not in the released app).</string>
+    <string name="plan_lifetime">Lifetime</string>
+    <string name="plan_yearly">Yearly</string>
+    <string name="plan_monthly">Monthly</string>
+    <string name="plan_other">Subscription</string>
+    <string name="reorder_hint">Long-press and drag up or down to change the order.</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="timer_today">Today: %1$d / %2$d %3$s</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_save">Save time</string>
+    <string name="timer_finished">Time\'s up! Save it to record.</string>
+    <string name="timer_note">Minutes are rounded and added to today\'s record. The screen stays on while the timer runs.</string>
+    <string-array name="habit_examples">
+        <item>Read 10 min</item>
+        <item>Exercise</item>
+        <item>Drink 2L of water</item>
+        <item>Meditate 5 min</item>
+        <item>Sleep by 11pm</item>
+        <item>No phone before bed</item>
+        <item>Write a journal</item>
+        <item>Stretch</item>
+    </string-array>
+    <string-array name="praise_gentle_done">
+        <item>Nicely done. Step by step.</item>
+        <item>You did it today too. That\'s wonderful.</item>
+        <item>Small steps add up. Well done.</item>
+        <item>Thank you for taking care of yourself.</item>
+        <item>Another one checked. You\'re doing great.</item>
+        <item>Gently does it. Good job today.</item>
+    </string-array>
+    <string-array name="praise_gentle_all">
+        <item>Everything\'s done today. Rest well!</item>
+        <item>A full day! Be proud of yourself.</item>
+        <item>All done. What a lovely day of effort.</item>
+    </string-array>
+    <string-array name="praise_gentle_streak">
+        <item>%1$d in a row. Steady and strong.</item>
+        <item>A %1$d streak! Your effort is showing.</item>
+        <item>%1$d straight. I\'m proud of you.</item>
+    </string-array>
+    <string-array name="praise_gentle_idle">
+        <item>Let\'s take it easy and do a little today.</item>
+        <item>One small step is enough.</item>
+        <item>I\'m cheering for you today too.</item>
+    </string-array>
+    <string-array name="praise_energetic_done">
+        <item>YES! Nailed it! 🔥</item>
+        <item>Boom! Another one done!</item>
+        <item>Awesome! Keep that energy!</item>
+        <item>You\'re on fire today!</item>
+        <item>Great job! High five! ✋</item>
+        <item>Crushed it!</item>
+    </string-array>
+    <string-array name="praise_energetic_all">
+        <item>ALL DONE! You\'re unstoppable! 🎉</item>
+        <item>Perfect day! Legendary!</item>
+        <item>Every single one! Champion!</item>
+    </string-array>
+    <string-array name="praise_energetic_streak">
+        <item>%1$d IN A ROW! Incredible! 🔥</item>
+        <item>%1$d-streak! Nothing can stop you!</item>
+        <item>WOW, %1$d straight! Keep rolling!</item>
+    </string-array>
+    <string-array name="praise_energetic_idle">
+        <item>Let\'s go! Today\'s a great day!</item>
+        <item>Ready? Let\'s crush it!</item>
+        <item>Power up! You\'ve got this!</item>
+    </string-array>
+    <string-array name="praise_butler_done">
+        <item>Splendidly done, if I may say so.</item>
+        <item>A fine accomplishment. Well done indeed.</item>
+        <item>Your diligence is admirable.</item>
+        <item>Most impressive. Shall I prepare tea?</item>
+        <item>Another task completed with grace.</item>
+        <item>Exemplary work, as always.</item>
+    </string-array>
+    <string-array name="praise_butler_all">
+        <item>Every task complete. A truly distinguished day.</item>
+        <item>All finished. Allow me to applaud.</item>
+        <item>Impeccable. Please do rest now.</item>
+    </string-array>
+    <string-array name="praise_butler_streak">
+        <item>%1$d in succession. Remarkable discipline.</item>
+        <item>A streak of %1$d. I am most impressed.</item>
+        <item>%1$d consecutive. Truly exemplary.</item>
+    </string-array>
+    <string-array name="praise_butler_idle">
+        <item>Good day. Shall we begin at your leisure?</item>
+        <item>Your schedule awaits, whenever you\'re ready.</item>
+        <item>I shall be here to assist.</item>
+    </string-array>
+    <string-array name="praise_coach_done">
+        <item>Good. That\'s how it\'s done.</item>
+        <item>Rep counted. Next!</item>
+        <item>Solid work. Stay focused.</item>
+        <item>That\'s discipline. Keep it up.</item>
+        <item>Done. Don\'t stop now.</item>
+        <item>Good form today.</item>
+    </string-array>
+    <string-array name="praise_coach_all">
+        <item>Full set complete. Recover and come back stronger.</item>
+        <item>All done. That\'s a champion\'s day.</item>
+        <item>Every rep in. Proud of you.</item>
+    </string-array>
+    <string-array name="praise_coach_streak">
+        <item>%1$d in a row. Consistency wins.</item>
+        <item>%1$d straight. Don\'t break the chain.</item>
+        <item>%1$d streak. Now we\'re talking.</item>
+    </string-array>
+    <string-array name="praise_coach_idle">
+        <item>Warm up. Today we show up.</item>
+        <item>No excuses. One step at a time.</item>
+        <item>Let\'s get to work.</item>
+    </string-array>
+    <string-array name="praise_poet_done">
+        <item>A small seed, watered again today.</item>
+        <item>Drop by drop, the river grows.</item>
+        <item>Like morning light, you returned.</item>
+        <item>One more leaf on your quiet tree.</item>
+        <item>Today\'s step, softly placed.</item>
+        <item>A gentle stroke on a long canvas.</item>
+    </string-array>
+    <string-array name="praise_poet_all">
+        <item>The day is full, like a harvest moon.</item>
+        <item>Every flower bloomed today.</item>
+        <item>A complete poem, written in deeds.</item>
+    </string-array>
+    <string-array name="praise_poet_streak">
+        <item>%1$d steps, a path through the forest.</item>
+        <item>%1$d stones laid across the stream.</item>
+        <item>%1$d sunrises, each one yours.</item>
+    </string-array>
+    <string-array name="praise_poet_idle">
+        <item>A new page waits for your story.</item>
+        <item>The day begins like a blank sky.</item>
+        <item>Even mountains rise grain by grain.</item>
+    </string-array>
+    <!-- Character-specific voices (9 distinct personalities) -->
+    <string-array name="praise_hina_done">
+        <item>Nicely done! Another gentle step forward today.</item>
+        <item>You did great! Keep going at your own pace.</item>
+        <item>Those little steps really add up. So proud of you!</item>
+        <item>Thank you for taking good care of yourself today.</item>
+        <item>One more checked off! Well done~</item>
+        <item>Steady and kind to yourself—that\'s the best way.</item>
+    </string-array>
+    <string-array name="praise_hina_all">
+        <item>All done for today! Time to relax and unwind~</item>
+        <item>A full-marks day! Treat yourself to something nice.</item>
+        <item>Everything\'s finished! You worked really hard today.</item>
+    </string-array>
+    <string-array name="praise_hina_streak">
+        <item>%1$d in a row! You\'ve been keeping it up so well.</item>
+        <item>A %1$d streak! Your steady effort is really shining.</item>
+        <item>%1$d straight! I\'m genuinely proud of you.</item>
+    </string-array>
+    <string-array name="praise_hina_idle">
+        <item>No rush today—let\'s start with something small.</item>
+        <item>Even one tiny step is more than enough~</item>
+        <item>I\'m right here cheering for you today too.</item>
+    </string-array>
+    <string-array name="praise_sora_done">
+        <item>Hey, nice one! Looking good!</item>
+        <item>Sweet! Another one in the bag today.</item>
+        <item>Knew you had it—that\'s a great pace.</item>
+        <item>Awesome, those steady reps are paying off!</item>
+        <item>Boom, one more cleared! Nice work!</item>
+        <item>Keeping it chill and consistent is the real superpower.</item>
+    </string-array>
+    <string-array name="praise_sora_all">
+        <item>Everything done! Let\'s kick back for the rest of the day.</item>
+        <item>Clean sweep! You earned some serious bragging rights.</item>
+        <item>All cleared! Seriously, nicely done!</item>
+    </string-array>
+    <string-array name="praise_sora_streak">
+        <item>Whoa, %1$d in a row! That\'s pretty awesome, right?</item>
+        <item>%1$d streak! You\'ve totally got this down now.</item>
+        <item>%1$d straight—you\'re riding a great wave!</item>
+    </string-array>
+    <string-array name="praise_sora_idle">
+        <item>Alright, let\'s take today at our own pace!</item>
+        <item>Ready? Let\'s knock out just one easy win.</item>
+        <item>Keep it light—I\'ve got your back.</item>
+    </string-array>
+    <string-array name="praise_gou_done">
+        <item>Good. That\'s the standard. Next!</item>
+        <item>One rep down. Stay sharp!</item>
+        <item>Solid form. Don\'t lose focus now.</item>
+        <item>That\'s discipline. Show up tomorrow too.</item>
+        <item>Done. Don\'t get complacent yet.</item>
+        <item>No shortcuts taken. Respect.</item>
+    </string-array>
+    <string-array name="praise_gou_all">
+        <item>Full set complete! Recover well and come back stronger.</item>
+        <item>Every single one finished. That\'s a passing grade!</item>
+        <item>Zero reps missed. Hold your head high today.</item>
+    </string-array>
+    <string-array name="praise_gou_streak">
+        <item>%1$d in a row! Consistency is your strongest weapon.</item>
+        <item>%1$d straight! Do not break this chain.</item>
+        <item>%1$d streak. Now you\'re the real deal!</item>
+    </string-array>
+    <string-array name="praise_gou_idle">
+        <item>No excuses. Knock out the first one now!</item>
+        <item>Lock in. Today we put in the work!</item>
+        <item>Move before you overthink. The first step is everything.</item>
+    </string-array>
+    <string-array name="praise_reika_done">
+        <item>Passing marks. Do not let your guard down.</item>
+        <item>Not bad at all. Keep that same precision next time.</item>
+        <item>Only to be expected. …Still, well done.</item>
+        <item>Right on schedule. Stay composed.</item>
+        <item>One task complete. Maintain this standard.</item>
+        <item>Commendable execution. Carry on.</item>
+    </string-array>
+    <string-array name="praise_reika_all">
+        <item>All of today\'s tasks complete. Impressive self-management.</item>
+        <item>Flawless. Now see to it that you get proper rest.</item>
+        <item>You saw it through. …I\'m slightly impressed.</item>
+    </string-array>
+    <string-array name="praise_reika_streak">
+        <item>%1$d in a row? Remarkable self-control.</item>
+        <item>%1$d consecutive. Do not let this level slip.</item>
+        <item>%1$d straight. …You have earned my genuine praise.</item>
+    </string-array>
+    <string-array name="praise_reika_idle">
+        <item>Time is finite. Shall we begin promptly?</item>
+        <item>A plan only matters once you execute it.</item>
+        <item>Are you ready? Deliver results today as well.</item>
+    </string-array>
+    <string-array name="praise_pippo_done">
+        <item>Record verified. Progress trajectory is optimal.</item>
+        <item>Task completion detected. Consistency rating: high.</item>
+        <item>Log saved. Performance metrics look great.</item>
+        <item>Data updated. Your steady-habit efficiency is rising.</item>
+        <item>By my calculations, you are doing excellently today.</item>
+        <item>One item cleared. Maintaining stable operation.</item>
+    </string-array>
+    <string-array name="praise_pippo_all">
+        <item>All items completed. Rest mode is now recommended.</item>
+        <item>100% completion logged. Classification: splendid day.</item>
+        <item>All scheduled tasks processed. Good work today.</item>
+    </string-array>
+    <string-array name="praise_pippo_streak">
+        <item>%1$d consecutive logged. Statistically a very stable habit.</item>
+        <item>%1$d-streak confirmed. Highly reliable continuity data.</item>
+        <item>Reached %1$d in a row. Your system is running smoothly.</item>
+    </string-array>
+    <string-array name="praise_pippo_idle">
+        <item>Standing by. Initiate whenever convenient for you.</item>
+        <item>Schedule loaded. Starting with one small item works well.</item>
+        <item>Sustainable pace recommended. Ready to log anytime.</item>
+    </string-array>
+    <string-array name="praise_koro_done">
+        <item>You did it! Amazing, good job—woof!</item>
+        <item>Yay! You worked so hard today!</item>
+        <item>Step by step! My tail is wagging so fast!</item>
+        <item>Woohoo! I\'m so happy for us!</item>
+        <item>You really did it—so, so proud of you!</item>
+        <item>Arf! One more tiny step forward!</item>
+    </string-array>
+    <string-array name="praise_koro_all">
+        <item>All done already?! Amazing! Big pats for you~</item>
+        <item>Full score today! Let\'s roll around and rest!</item>
+        <item>Every single one! Gold star today—woof!</item>
+    </string-array>
+    <string-array name="praise_koro_streak">
+        <item>%1$d in a row! I\'m bouncing with joy!</item>
+        <item>%1$d straight! You\'re way too awesome—woof!</item>
+        <item>%1$d streak! I love keeping this up together!</item>
+    </string-array>
+    <string-array name="praise_koro_idle">
+        <item>Let\'s try just a tiny bit together today!</item>
+        <item>Waiting right here—woof! Start with the easiest one!</item>
+        <item>You can do it! Go, go, go!</item>
+    </string-array>
+    <string-array name="praise_mochi_done">
+        <item>Ooh, you did it, nya. Impressed~</item>
+        <item>Nice and steady, nya. Purr purr~</item>
+        <item>I saw you working hard, nya.</item>
+        <item>Heh, looking good, nya. Snack time soon?</item>
+        <item>Another one done, nya~ Naturally.</item>
+        <item>Don\'t overdo it, nya—still proud of you.</item>
+    </string-array>
+    <string-array name="praise_mochi_all">
+        <item>All finished, nya? Let\'s take a cozy nap together~</item>
+        <item>Purr-fect today, nya! I\'ll even let you pet me.</item>
+        <item>Everything cleared, nya~ Feeling very pleased!</item>
+    </string-array>
+    <string-array name="praise_mochi_streak">
+        <item>%1$d in a row, nya?! Well, well~</item>
+        <item>%1$d straight, nya. Practically a habit master.</item>
+        <item>%1$d streak, nya~ I\'ve been watching all along.</item>
+    </string-array>
+    <string-array name="praise_mochi_idle">
+        <item>Whenever you feel like it, nya. No rush.</item>
+        <item>Maybe try just one today, nya?</item>
+        <item>Curled up right here waiting for you, nya~</item>
+    </string-array>
+    <string-array name="praise_moyappi_done">
+        <item>Mmmh… you actually pulled it off…</item>
+        <item>Hoho, it is quietly taking root…</item>
+        <item>Splendid work today too, heheh…</item>
+        <item>Your steady effort makes my sprout tingle…</item>
+        <item>Hmph, a most promising aura surrounds you.</item>
+        <item>Slow and steady is the truth… well done.</item>
+    </string-array>
+    <string-array name="praise_moyappi_all">
+        <item>All complete… you are no ordinary mortal…</item>
+        <item>Perfection… even the leaf on my head trembles…</item>
+        <item>Everything finished… may your dreams be strange and sweet…</item>
+    </string-array>
+    <string-array name="praise_moyappi_streak">
+        <item>%1$d in a row… I smell a legend forming…</item>
+        <item>%1$d straight… truly forest-sage tier…</item>
+        <item>Whoa, %1$d consecutive… I bow before you…</item>
+    </string-array>
+    <string-array name="praise_moyappi_idle">
+        <item>Mmm… shall we begin ever so gradually today…</item>
+        <item>Rush not; even moss does not grow in a day…</item>
+        <item>I am watching quietly from right here… heheh…</item>
+    </string-array>
+    <string-array name="praise_bonyo_done">
+        <item>Bonyo~ hey, you did it~</item>
+        <item>So good I might melt~ squish…</item>
+        <item>Ooooh~ actually getting it done is awesome~</item>
+        <item>Wibble-wobble~ looking super chill today~</item>
+        <item>One more cleared~ good job, good job~</item>
+        <item>Look at you gooo~ floaty vibes~</item>
+    </string-array>
+    <string-array name="praise_bonyo_all">
+        <item>All done~? Nice work, time to flop over~</item>
+        <item>A perfect score?! Mind blown, bonyo~!</item>
+        <item>Nothing left to do today~ squishy rest time~</item>
+    </string-array>
+    <string-array name="praise_bonyo_streak">
+        <item>%1$d in a row~?! Too cool, my brain is wobbling~</item>
+        <item>%1$d straight~ total master vibes, bonyo~</item>
+        <item>%1$d streak~ keeping it going so long is wild~</item>
+    </string-array>
+    <string-array name="praise_bonyo_idle">
+        <item>Bonyo~ no rush, the Earth keeps spinning anyway~</item>
+        <item>Let\'s lazily poke at just one thing today~</item>
+        <item>Squishing in standby~ tap whenever you feel like it~</item>
+    </string-array>
+    <string name="hour_short">%1$dh</string>
+    <string name="gift_received">🎁 Gift for your buddy: %1$s</string>
+    <string name="buddy_title">Buddy room</string>
+    <string name="buddy_tap">Raise me</string>
+    <string name="buddy_none">Choose a cheer buddy below to start raising one.</string>
+    <string name="buddy_smart">Smarts</string>
+    <string name="buddy_heart">Heart</string>
+    <string name="buddy_level">Lv %1$d</string>
+    <string name="buddy_next">%1$d more to the next level</string>
+    <string name="buddy_max">Max level!</string>
+    <string name="buddy_level_up">✨ Level up! %1$s grew a little.</string>
+    <string name="mood_happy">In a great mood</string>
+    <string name="mood_lonely">A little lonely. Missed you yesterday.</string>
+    <string name="mood_sad">Feeling down: growth slips while habits are skipped. One check-in today cheers them up.</string>
+    <string name="gifts_title">Gifts (%1$d)</string>
+    <string name="gifts_empty">Reach your goals to get gifts: finishing the day gives a gift, half the day a snack, and streak milestones or a perfect week give rare ones.</string>
+    <string name="gift_give_hint">Tap a gift to give it.</string>
+    <string name="gift_rice_ball">Rice ball</string>
+    <string name="gift_cookie">Cookie</string>
+    <string name="gift_picture_book">Picture book</string>
+    <string name="gift_flower">Tulip</string>
+    <string name="gift_puzzle">Puzzle</string>
+    <string name="gift_music_box">Music box</string>
+    <string name="gift_cake">Cake</string>
+    <string name="gift_telescope">Telescope</string>
+    <string name="gift_star_jar">Jar of stars</string>
+    <string name="keepsake_got">🎀 %1$s gave you something back: %2$s</string>
+    <string name="album_title">Keepsake album %1$d/%2$d</string>
+    <string name="album_hint">Buddies sometimes give something back. The more heart they have, the more often. Collect them all!</string>
+    <string name="collection_title">Gift collection %1$d/%2$d</string>
+    <string name="ks_clover">Four-leaf clover</string>
+    <string name="ks_acorn">Acorn</string>
+    <string name="ks_shell">Seashell</string>
+    <string name="ks_gem">Shiny stone</string>
+    <string name="ks_letter">Letter</string>
+    <string name="ks_drawing">Portrait of you</string>
+    <string name="ks_flower_crown">Flower crown</string>
+    <string name="ks_balloon">Balloon</string>
+    <string name="ks_feather">Feather</string>
+    <string name="ks_maple">Red leaf</string>
+    <string name="ks_ribbon">Ribbon</string>
+    <string name="ks_bell">Little bell</string>
+    <string name="ks_snowflake">Snowflake</string>
+    <string name="ks_rainbow">Rainbow</string>
+    <string name="ks_moon">Crescent moon</string>
+    <string name="ks_treasure_map">Treasure map</string>
+    <string name="buddy_friends">Your buddies</string>
+    <string name="buddy_rules_title">How growing works</string>
+    <string name="buddy_rules">• Finish every planned habit for the day: 1 gift. Half the day: a snack.\n• Streak milestones (7, 21, 30, 50, 66, 100…) give a rare gift, a perfect Monday–Sunday week gives 🌟.\n• Giving gifts grows smarts (🧠) and heart (💗). As the heart grows, the bond deepens (🤍→💖) and keepsakes come more often.\n• Nothing done on a planned day: your buddies get lonely. From the second day in a row, every buddy loses a little growth each day, and a sad buddy grows at half speed. One check-in brings their smile back.</string>
+    <string name="stage_0">Just met</string>
+    <string name="stage_1">Friends</string>
+    <string name="stage_2">Close friends</string>
+    <string name="stage_3">Partners</string>
+    <string name="stage_4">Soulmates</string>
+    <string name="stats_more_title">Time of day, monthly and per-habit analysis</string>
+    <string name="stats_locked">See when you usually check in, how each month went and every habit\'s 90-day rate with Premium.</string>
+    <string name="notif_timing_note">To save battery, Android may deliver notifications a few minutes early or late.</string>
+    <string-array name="thanks_hina">
+        <item>Oh, for me? Thank you so much, it makes me really happy!</item>
+        <item>I\'ll treasure this. You always take such good care of me.</item>
+        <item>Thank you! Your kindness gives me energy too.</item>
+    </string-array>
+    <string-array name="lonely_hina">
+        <item>I missed you a little… shall we do just one small thing today?</item>
+        <item>It\'s okay to rest, but I hope I see you again soon.</item>
+    </string-array>
+    <string-array name="thanks_sora">
+        <item>No way, for me? Thanks, buddy!</item>
+        <item>Sweet! You really get me, huh.</item>
+        <item>Ha, you\'re the best. I owe you one.</item>
+    </string-array>
+    <string-array name="lonely_sora">
+        <item>Hey, where\'d you go? It\'s kinda boring without you.</item>
+        <item>No pressure, but… one quick one today? I\'ll keep you company.</item>
+    </string-array>
+    <string-array name="thanks_gou">
+        <item>Hmph. Fuel for training. I\'ll accept it.</item>
+        <item>Good. You earned this, and so did I.</item>
+        <item>Thanks. Now don\'t slack off on me!</item>
+    </string-array>
+    <string-array name="lonely_gou">
+        <item>Where were you?! The training doesn\'t do itself!</item>
+        <item>One missed day is a break. Two is a habit. Get back here!</item>
+    </string-array>
+    <string-array name="thanks_reika">
+        <item>Thank you. A thoughtful choice, I must say.</item>
+        <item>…I\'m pleased. I\'ll put it to good use.</item>
+        <item>Your consistency earned this. Well done, both of us.</item>
+    </string-array>
+    <string-array name="lonely_reika">
+        <item>You\'ve been absent. I was… not worried. Not at all.</item>
+        <item>Skipping lowers the curve. Let\'s correct course today.</item>
+    </string-array>
+    <string-array name="thanks_pippo">
+        <item>Gift received. Happiness level: rising. Thank you.</item>
+        <item>Analysis: this was very kind. Saving it to my memory.</item>
+        <item>Thank you. My heart core is glowing brighter.</item>
+    </string-array>
+    <string-array name="lonely_pippo">
+        <item>Connection lost… Searching for you… Please check in.</item>
+        <item>Activity data missing. Pippo is in power-saving sad mode.</item>
+    </string-array>
+    <string-array name="thanks_koro">
+        <item>For me?! Thank you thank you! *tail wagging*</item>
+        <item>Yay! I\'ll keep it forever and ever, woof!</item>
+        <item>You\'re the best human ever! I love you!</item>
+    </string-array>
+    <string-array name="lonely_koro">
+        <item>*whimper* …Where did you go? I waited by the door.</item>
+        <item>Let\'s play again tomorrow, okay? I\'ll be right here, woof…</item>
+    </string-array>
+    <string-array name="thanks_mochi">
+        <item>Hm, not bad, nya. I\'ll accept it… purr.</item>
+        <item>Fine, I\'ll admit it. I\'m happy, nya~</item>
+        <item>You know my taste, nya. Come pet me later.</item>
+    </string-array>
+    <string-array name="lonely_mochi">
+        <item>Hmph. I wasn\'t waiting for you or anything, nya.</item>
+        <item>…It\'s quiet without you, nya. Just a little.</item>
+    </string-array>
+    <string-array name="thanks_moyappi">
+        <item>Ohoho… a gift. My sprout is trembling with joy…</item>
+        <item>I shall absorb this… slowly… thank you…</item>
+        <item>Mysterious. My roots feel warm now…</item>
+    </string-array>
+    <string-array name="lonely_moyappi">
+        <item>The forest is quiet… too quiet… where are you…</item>
+        <item>My sprout is drooping… water me with one check-in…</item>
+    </string-array>
+    <string-array name="thanks_bonyo">
+        <item>Bonyo~ for me? I\'m melting with happiness~</item>
+        <item>Squish squish… thank you~ so cozy~</item>
+        <item>Yay~ I\'ll keep it in my squishy tummy~</item>
+    </string-array>
+    <string-array name="lonely_bonyo">
+        <item>Bonyo… I\'m all flat and sad without you…</item>
+        <item>Wobble… maybe just one teeny thing today~?</item>
+    </string-array>
+</resources>

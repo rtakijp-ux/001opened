@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">コツコツ習慣</string>
+    <string name="widget_name">今日の習慣</string>
+    <string name="widget_description">今日の残りの習慣。タップで達成にできます</string>
+    <string name="widget_title">今日の習慣</string>
+    <string name="widget_empty">タップして最初の習慣を追加</string>
+    <string name="widget_all_done">すべて達成！🎉</string>
+    <string name="widget_rest_day">今日はお休みの日です</string>
+    <string name="channel_do">実行時間のお知らせ</string>
+    <string name="channel_do_desc">習慣ごとに決めた時刻にお知らせします</string>
+    <string name="channel_nudge">やり忘れリマインド</string>
+    <string name="channel_nudge_desc">その日にまだ達成していないときだけお知らせします</string>
+    <string name="notif_do_text">やる時間です。小さな一歩で連続がつながります</string>
+    <string name="notif_nudge_text">今日はまだ記録がありません。今からでも間に合います</string>
+    <string name="action_done">達成した</string>
+    <string name="action_plus_one">1回やった</string>
+    <string name="action_fill">目標まで達成</string>
+    <string name="action_snooze">%1$d分後</string>
+    <string name="billing_connect_failed_detail">Google Play に接続できませんでした。ネットワークと Play ストアのログインを確認してください</string>
+    <string name="billing_connect_failed">Google Play に接続できませんでした</string>
+    <string name="billing_launch_failed">購入画面を開けませんでした（%1$d）</string>
+    <string name="billing_check_failed">購入情報を確認できませんでした。時間をおいてもう一度お試しください</string>
+    <string name="billing_purchase_failed">購入できませんでした（%1$d）</string>
+    <string name="billing_restored">プレミアムを復元しました。ありがとうございます！</string>
+    <string name="billing_thanks">ありがとうございます！プレミアムが有効になりました</string>
+    <string name="billing_pending">お支払いの完了を待っています。完了するとプレミアムになります</string>
+    <string name="billing_not_found">このGoogleアカウントでの購入は見つかりませんでした</string>
+    <string name="ring_done">達成</string>
+    <string name="days_every">毎日</string>
+    <string name="days_weekdays">平日</string>
+    <string name="days_weekend">週末</string>
+    <string name="goal_check">やった／やらない</string>
+    <plurals name="goal_count_label">
+        <item quantity="other">1日%1$d回</item>
+    </plurals>
+    <string name="goal_amount_label">1日%1$d%2$s</string>
+    <plurals name="goal_weekly_label">
+        <item quantity="other">週%1$d回</item>
+    </plurals>
+    <string name="streak_days">%1$d日連続</string>
+    <string name="streak_weeks">%1$d週連続</string>
+    <plurals name="n_days">
+        <item quantity="other">%1$d日</item>
+    </plurals>
+    <plurals name="n_weeks">
+        <item quantity="other">%1$d週</item>
+    </plurals>
+    <plurals name="n_times">
+        <item quantity="other">%1$d回</item>
+    </plurals>
+    <string name="premium_tag">プレミアム</string>
+    <string name="heatmap_less">少</string>
+    <string name="heatmap_more">多</string>
+    <string name="ok">OK</string>
+    <string name="cancel">キャンセル</string>
+    <string name="save">保存</string>
+    <string name="close">閉じる</string>
+    <string name="back">戻る</string>
+    <string name="delete">削除する</string>
+    <string name="remove">削除</string>
+    <string name="none">なし</string>
+    <string name="resume">再開</string>
+    <string name="offer_title">%1$sに知らせますか？</string>
+    <string name="offer_text">「%1$s」をまだやっていない日だけ、通知でお知らせします。</string>
+    <string name="offer_change_time">時刻を変える（いまは %1$s）</string>
+    <string name="offer_never">今後は聞かない</string>
+    <string name="offer_yes">知らせる</string>
+    <string name="offer_no">いいえ</string>
+    <string name="record_value_amount">記録（目標 %1$d%2$s）</string>
+    <string name="record_value_count">記録（目標 %1$d回）</string>
+    <string name="record_note">ひとことメモ（なくてもOK）</string>
+    <string name="snack_memo">メモを残す</string>
+    <string name="snack_recorded">記録しました</string>
+    <string name="day_start_note">%1$d時まで前の日として記録します</string>
+    <string name="today_title">今日の習慣</string>
+    <string name="today_none">今日は予定がありません</string>
+    <string name="today_all_done">今日の習慣はすべて達成！🎉</string>
+    <string name="today_left">あと %1$d 個</string>
+    <string name="today_beginner">まずは今日のチェックだけでOK。続けると連続記録やグラフが育ちます</string>
+    <string name="today_rest_section">今日はお休み（やってもOK）</string>
+    <string name="today_paused_section">一時停止中（連続は途切れません）</string>
+    <string name="add_habit">習慣を追加</string>
+    <string name="edit_habit">習慣を編集</string>
+    <string name="free_limit_note">無料版は%1$d個までです。⭐ プレミアムで無制限になります</string>
+    <string name="long_press_hint">長押しで並べ替え・一時停止・メモができます</string>
+    <string name="limit_title">無料版は%1$d個まで</string>
+    <string name="limit_text">⭐ プレミアムにすると、習慣を無制限に追加できます。</string>
+    <string name="limit_see_premium">プレミアムを見る</string>
+    <string name="empty_title">最初の習慣を決めましょう</string>
+    <string name="empty_text">タップするだけで追加できます。あとから名前や曜日を変えられます。</string>
+    <string name="empty_custom">自分で作る</string>
+    <string name="progress_count">%1$d/%2$d回</string>
+    <string name="progress_amount">%1$d/%2$d%3$s</string>
+    <string name="progress_week">今週 %1$d/%2$d回</string>
+    <string name="cd_done">達成済み（タップで取り消し）</string>
+    <string name="menu_note">ひとことメモ</string>
+    <string name="menu_reorder">並べ替え</string>
+    <string name="menu_pause">一時停止（旅行中など）</string>
+    <string name="menu_edit">編集</string>
+    <string name="unit_default">分</string>
+    <string name="name_hint">名前（例: 読書 10分）</string>
+    <string name="easy_note">毎日の習慣として保存します。アイコンと色は名前から選びます。</string>
+    <string name="advanced_close">詳しい設定を閉じる</string>
+    <string name="advanced_open">もっと設定する（曜日・目標・アイコン・通知）</string>
+    <string name="goal_title">目標</string>
+    <string name="goal_count">1日に◯回</string>
+    <string name="goal_amount">数値（分・ページ）</string>
+    <string name="goal_weekly">週に◯回</string>
+    <string name="per_week">週に</string>
+    <string name="per_day">1日に</string>
+    <string name="unit">単位</string>
+    <string name="times_suffix">回</string>
+    <string name="weekly_note">好きな曜日に週%1$d回。連続記録は週単位で数えます</string>
+    <string name="days_title_weekly">通知を出す曜日</string>
+    <string name="days_title">やる曜日</string>
+    <string name="days_required">曜日を1つ以上選んでください</string>
+    <string name="icon">アイコン</string>
+    <string name="color">色</string>
+    <string name="delete_habit">この習慣を削除</string>
+    <string name="notif_do_title">実行時間の通知</string>
+    <string name="notif_do_desc">決めた時刻にお知らせします（いくつでも追加できます）</string>
+    <string name="notif_add_time">＋ 時刻を追加</string>
+    <string name="notif_nudge_title">やり忘れリマインド</string>
+    <string name="notif_nudge_on">%1$s・まだ達成していない日だけ</string>
+    <string name="notif_off">通知しない</string>
+    <string name="time_button">時刻: %1$s</string>
+    <string name="notif_blocked">通知が許可されていないため、お知らせは届きません</string>
+    <string name="notif_allow">通知を許可する</string>
+    <string name="delete_title">「%1$s」を削除しますか？</string>
+    <string name="delete_text">これまでの記録もすべて消えます。旅行などで休むだけなら、今日画面の長押しから「一時停止」が使えます。</string>
+    <string name="prev_month">前の月</string>
+    <string name="next_month">次の月</string>
+    <string name="calendar_hint">日付をタップで付け外し（付け忘れた日もOK）。長押しでメモ</string>
+    <string name="stat_current">いまの連続</string>
+    <string name="stat_best">最長の連続</string>
+    <string name="stat_rate30">30日の達成率</string>
+    <string name="stat_total">合計回数</string>
+    <string name="timer_open">集中タイマー</string>
+    <string name="info_started">始めた日</string>
+    <string name="info_status">状態</string>
+    <string name="status_paused">一時停止中</string>
+    <string name="status_active">続けています</string>
+    <string name="pause_button">一時停止する（連続は途切れません）</string>
+    <string name="notes_title">ふりかえりメモ</string>
+    <string name="notes_empty">達成したあとに「メモを残す」から、ひとこと書けます</string>
+    <string name="tab_today">今日</string>
+    <string name="tab_calendar">カレンダー</string>
+    <string name="tab_records">記録</string>
+    <string name="tab_settings">設定</string>
+    <string name="calendar_empty">まず習慣を追加してください。</string>
+    <string name="calendar_all">すべて</string>
+    <string name="calendar_all_hint">日付をタップすると、その日の習慣をまとめてチェックできます</string>
+    <string name="calendar_single_hint">日付をタップで付け外しできます</string>
+    <string name="calendar_month_done">今月の達成</string>
+    <string name="calendar_month_rate">今月の達成率</string>
+    <string name="calendar_rest">お休み</string>
+    <string name="records_wait_title">記録がたまると、ここにグラフが出ます</string>
+    <string name="records_wait_text">3日ほど続けると、今週の達成率やヒートマップ、習慣ごとの連続記録が見られるようになります。</string>
+    <string name="records_week_rate">今週の達成率</string>
+    <string name="records_total">チェック合計</string>
+    <plurals name="records_up">
+        <item quantity="other">先週より %1$dポイント上がっています。いい調子です</item>
+    </plurals>
+    <plurals name="records_down">
+        <item quantity="other">先週より %1$dポイント下がっています。できる日から少しずつ</item>
+    </plurals>
+    <string name="records_15weeks">直近15週</string>
+    <string name="records_per_habit">習慣ごと</string>
+    <string name="best_short">最高 %1$s</string>
+    <string name="rate30_short">30日 %1$s</string>
+    <string name="coach_title">コーチ</string>
+    <string name="stats_title">詳しい統計</string>
+    <string name="badges_title">バッジ %1$d/%2$d</string>
+    <string name="badge_first">はじめの一歩</string>
+    <string name="badge_streak">%1$d連続</string>
+    <string name="badge_total">合計%1$d回</string>
+    <string name="badge_perfect_week">パーフェクト週</string>
+    <string name="badge_notes">メモ%1$d件</string>
+    <string name="badge_early">朝7時前%1$d回</string>
+    <string name="badge_multi">習慣%1$d個</string>
+    <string name="stats_weekday">曜日別</string>
+    <string name="stats_weekday_note" formatted="false">直近12週の達成率（%）</string>
+    <string name="stats_time">時間帯</string>
+    <string name="stats_time_note">チェックした時間帯（3時間ごとの回数）</string>
+    <string name="stats_months" formatted="false">月ごとの達成率（%）</string>
+    <string name="stats_habits">習慣ごと（直近90日）</string>
+    <string name="stats_since">%1$sから</string>
+    <string name="stats_usual_time">いつもは%1$sごろ</string>
+    <string name="rate90_short">90日 %1$s</string>
+    <string name="coach_hello">こんにちは！今日も小さな一歩からいきましょう。</string>
+    <string name="coach_tips">記録からのアドバイス</string>
+    <string name="coach_tips_more_soon">記録がたまると、アドバイスが増えていきます。</string>
+    <string name="coach_ai_title">AIコーチ（端末内）</string>
+    <string name="coach_ai_desc">スマホの中の Gemini Nano が、記録と目標をもとにあなた向けのコーチングを書きます。データは外に送りません。</string>
+    <string name="coach_goal_label">あなたの目標</string>
+    <string name="coach_goal_hint">例: 健康になって、今年は本を20冊読む</string>
+    <string name="coach_ai_checking">このスマホがオンデバイスAIに対応しているか確認しています…</string>
+    <string name="coach_ai_unavailable">このスマホはオンデバイスAI（Gemini Nano）に対応していないため、上の端末内の分析でアドバイスします。</string>
+    <string name="coach_ai_download_text">最初に一度だけ、端末内AIのモデルをダウンロードします（Wi-Fiがおすすめ）。</string>
+    <string name="coach_ai_download">AIモデルをダウンロード</string>
+    <string name="coach_ai_downloading">ダウンロード中… %1$d MB</string>
+    <string name="coach_ai_today">今日のコーチングを受ける</string>
+    <string name="coach_ai_question">コーチに相談</string>
+    <string name="coach_ai_question_hint">例: 週末にさぼりがちなのをどうしたらいい？</string>
+    <string name="coach_ai_ask">相談する</string>
+    <string name="coach_ai_thinking">考えています…</string>
+    <string name="coach_ai_disclaimer">AIが作ったアドバイスです。正確でない場合があります。</string>
+    <string name="coach_ai_failed">今回はAIが答えられませんでした。時間をおいてお試しください。</string>
+    <string name="ins_nothing">まずは習慣を1つ追加しましょう。小さいものほど続きます。</string>
+    <plurals name="ins_today_left">
+        <item quantity="other">今日の習慣はあと%1$d個（全%2$d個）。いちばん簡単なものから始めましょう！</item>
+    </plurals>
+    <string name="ins_all_done">今日はすべて達成です。よくがんばりました。ゆっくり休んでくださいね。</string>
+    <string name="ins_near_record">「%1$s」はあと%2$sで最長記録を更新です！</string>
+    <string name="ins_new_record">「%1$s」は%2$d連続で記録更新中。この調子！</string>
+    <string name="ins_slipping">「%1$s」はこの2週間で%2$d%%から%3$d%%に下がっています。いったん目標を小さくしてみましょう。</string>
+    <string name="ins_too_hard">「%1$s」の達成率は%2$d%%。目標を下げるか、曜日を減らすと続けやすくなります。</string>
+    <string name="ins_strong">「%1$s」は達成率%2$d%%。しっかり習慣になってきています！</string>
+    <string name="ins_weak_day">%1$sがいちばん苦手な曜日です（%2$d%%）。その日だけ目標を軽くしたり、通知を足すのがおすすめ。</string>
+    <string name="ins_suggest_time">「%1$s」はいつも%2$sごろにやっています。その時刻に通知を入れると忘れにくくなります。</string>
+    <plurals name="ins_long_pause">
+        <item quantity="other">「%1$s」は%2$d日間一時停止中です。準備ができたら、小さな一歩から再開しましょう。</item>
+    </plurals>
+    <string name="ins_getting_started">最初の1週間は、今日チェックすることだけを目標に。続けること自体が大事です。</string>
+    <string name="language">言語</string>
+    <string name="language_system">端末の設定に合わせる</string>
+    <string name="settings_common">よく使う</string>
+    <string name="settings_more">その他（プレミアム・言語・テーマ・1日の区切りなど）</string>
+    <string name="notifications">通知</string>
+    <string name="notif_status_on">許可されています。習慣ごとに「実行時間」と「やり忘れ」の通知を設定できます</string>
+    <string name="notif_status_off">許可されていません。通知は届きません</string>
+    <string name="notif_open_settings">通知の設定を開く</string>
+    <string name="notif_sound_settings">種類ごとの音・バイブの設定</string>
+    <string name="backup">バックアップ</string>
+    <string name="backup_text">習慣と記録をファイルに書き出せます。機種変更のときは、新しいスマホで「読み込む」を選んでください（今のデータと置き換わります）。</string>
+    <string name="backup_export">書き出す</string>
+    <string name="backup_import">読み込む</string>
+    <string name="cheer_title">応援</string>
+    <string name="cheer_praise">達成したら褒めてもらう</string>
+    <string name="cheer_confetti">紙吹雪の演出</string>
+    <string name="cheer_style">褒め方</string>
+    <string name="cheer_avatar">応援キャラ</string>
+    <string name="style_gentle">やさしく</string>
+    <string name="style_energetic">元気いっぱい</string>
+    <string name="style_butler">執事</string>
+    <string name="style_coach">鬼コーチ</string>
+    <string name="style_poet">詩人</string>
+    <string name="avatar_none">なし</string>
+    <string name="avatar_hina">ひな</string>
+    <string name="avatar_sora">そら</string>
+    <string name="avatar_gou">ゴウ</string>
+    <string name="avatar_reika">レイカ</string>
+    <string name="avatar_pippo">ピッポ</string>
+    <string name="avatar_koro">ころ</string>
+    <string name="avatar_mochi">もち</string>
+    <string name="avatar_moyappi">もやっぴ</string>
+    <string name="avatar_bonyo">ぼにょ</string>
+    <string name="avatar_tag_hina">やさしく</string>
+    <string name="avatar_tag_sora">気さく</string>
+    <string name="avatar_tag_gou">鬼コーチ</string>
+    <string name="avatar_tag_reika">クール教官</string>
+    <string name="avatar_tag_pippo">淡々ロボ</string>
+    <string name="avatar_tag_koro">健気な犬</string>
+    <string name="avatar_tag_mochi">マイペース猫</string>
+    <string name="avatar_tag_moyappi">ふしぎ系</string>
+    <string name="avatar_tag_bonyo">脱力系</string>
+    <string name="premium">プレミアム</string>
+    <string name="premium_active_short">有効です。ありがとうございます！</string>
+    <string name="premium_pitch_short">習慣が無制限、AIコーチ、全キャラなど</string>
+    <string name="theme">テーマ</string>
+    <string name="dark_system">端末に合わせる</string>
+    <string name="dark_light">ライト</string>
+    <string name="dark_dark">ダーク</string>
+    <string name="shield_title">連続のお守り</string>
+    <string name="shield_text">予定日を週に1日休んでも、連続が途切れません。</string>
+    <string name="day_start_title">1日の区切り</string>
+    <string name="day_start_text">夜ふかしの日に、深夜のチェックを前の日として記録できます。</string>
+    <string name="day_start_midnight">0時（ふつう）</string>
+    <string name="day_start_hour">%1$d時</string>
+    <string name="day_start_option">%1$d時（%1$d時までは前の日）</string>
+    <string name="csv_title">CSV書き出し</string>
+    <string name="csv_text">すべての記録を表計算用のファイルにします。</string>
+    <string name="csv_export">CSVを書き出す</string>
+    <string name="widget_settings_title">ホーム画面ウィジェット</string>
+    <string name="widget_settings_text">ホーム画面の何もないところを長押し →「ウィジェット」→「コツコツ習慣」を選んで置きます。今日の残りの習慣が並び、タップするだけで達成にできます。</string>
+    <string name="about">このアプリについて</string>
+    <string name="about_version">%1$s バージョン %2$s（%3$d）</string>
+    <string name="about_privacy">データはこの端末の中だけに保存します（購入の確認のみ Google Play を使います）。</string>
+    <string name="recovered_note">保存データが読めなかったため、空の状態で起動しました（元のファイルは state.broken.json として残しています）。バックアップがあれば読み込んでください。</string>
+    <string name="toast_exported">書き出しました</string>
+    <string name="toast_export_failed">書き出せませんでした</string>
+    <string name="toast_read_failed">ファイルを読めませんでした</string>
+    <string name="toast_not_ours">コツコツ習慣のバックアップではないため読み込めません</string>
+    <string name="toast_broken">ファイルが壊れているため読み込めません</string>
+    <string name="toast_imported">読み込みました</string>
+    <string name="toast_import_failed">読み込めませんでした</string>
+    <string name="import_title">今のデータと置き換えますか？</string>
+    <string name="import_text">読み込むと、いまの習慣と記録はすべてバックアップの内容に置き換わります。</string>
+    <string name="import_replace">置き換える</string>
+    <string name="premium_active">プレミアムは有効です 🎉</string>
+    <string name="premium_thanks">応援ありがとうございます。</string>
+    <string name="premium_free_title">無料版は習慣%1$d個まで</string>
+    <string name="premium_free_text">基本の機能はすべて無料です。プレミアムでは次のことができます。</string>
+    <string name="pf_unlimited">習慣を無制限に追加</string>
+    <string name="pf_coach">AIコーチ（端末内）</string>
+    <string name="pf_avatars">9人の応援キャラ全員を育てられる</string>
+    <string name="pf_praise">すべての褒め方</string>
+    <string name="pf_themes">カラーテーマ</string>
+    <string name="pf_stats">詳しい統計</string>
+    <string name="pf_shield">連続のお守り</string>
+    <string name="pf_csv">CSV書き出し</string>
+    <string name="pf_support">開発の応援</string>
+    <string name="premium_not_ready">いまは購入できません。Google Play で公開され、ストアに商品が登録されると、ここに価格が表示されます。</string>
+    <string name="premium_cancel_anytime">いつでも解約できます</string>
+    <string name="premium_restore">購入を復元</string>
+    <string name="premium_restore_note">機種変更や再インストールのあとは「購入を復元」を押してください。同じ Google アカウントの購入を確認します。</string>
+    <string name="premium_manage">定期購入の管理・解約（Google Play）</string>
+    <string name="dev_title">開発・テスト用</string>
+    <string name="dev_text">デバッグ版だけに出るスイッチです。購入せずにプレミアムの動きを試せます（公開版には出ません）。</string>
+    <string name="plan_lifetime">買い切り</string>
+    <string name="plan_yearly">年額</string>
+    <string name="plan_monthly">月額</string>
+    <string name="plan_other">定期購入</string>
+    <string name="reorder_hint">長押ししたまま上下に動かすと順番を変えられます</string>
+    <string name="move_up">上へ</string>
+    <string name="move_down">下へ</string>
+    <string name="timer_today">今日 %1$d / %2$d%3$s</string>
+    <string name="timer_pause">一時停止</string>
+    <string name="timer_start">スタート</string>
+    <string name="timer_save">記録する</string>
+    <string name="timer_finished">時間です！「記録する」で今日の記録に足します</string>
+    <string name="timer_note">分単位で今日の記録に足します。タイマー中は画面がつきっぱなしになります。</string>
+    <string-array name="habit_examples">
+        <item>読書 10分</item>
+        <item>運動する</item>
+        <item>水を2L飲む</item>
+        <item>瞑想 5分</item>
+        <item>23時までに寝る</item>
+        <item>寝る前スマホなし</item>
+        <item>日記を書く</item>
+        <item>ストレッチ</item>
+    </string-array>
+    <string-array name="praise_gentle_done">
+        <item>よくできました。今日も一歩前進です</item>
+        <item>今日もえらい！その調子です</item>
+        <item>コツコツ、ちゃんと積み上がっています</item>
+        <item>自分を大切にできましたね</item>
+        <item>またひとつ達成。すてきです</item>
+        <item>無理せず、でもしっかり。いいですね</item>
+    </string-array>
+    <string-array name="praise_gentle_all">
+        <item>今日の分はぜんぶ達成。ゆっくり休んでね</item>
+        <item>満点の一日！自分をほめてあげてください</item>
+        <item>すべて完了。がんばった一日でした</item>
+    </string-array>
+    <string-array name="praise_gentle_streak">
+        <item>%1$d連続。しっかり続いていますね</item>
+        <item>%1$d連続達成！努力が形になっています</item>
+        <item>%1$d連続。本当にえらいです</item>
+    </string-array>
+    <string-array name="praise_gentle_idle">
+        <item>今日も無理せず、少しだけやってみよう</item>
+        <item>小さな一歩で十分です</item>
+        <item>今日も応援しています</item>
+    </string-array>
+    <string-array name="praise_energetic_done">
+        <item>やったー！最高！🔥</item>
+        <item>ナイス！また一個クリア！</item>
+        <item>いいねいいね！その勢い！</item>
+        <item>今日のあなた、キレッキレ！</item>
+        <item>ハイタッチ！✋</item>
+        <item>完璧！さすが！</item>
+    </string-array>
+    <string-array name="praise_energetic_all">
+        <item>全部クリア！もう止められない！🎉</item>
+        <item>パーフェクトデー！伝説級！</item>
+        <item>コンプリート！チャンピオン！</item>
+    </string-array>
+    <string-array name="praise_energetic_streak">
+        <item>%1$d連続！すごすぎる！🔥</item>
+        <item>%1$d連続達成！誰にも止められない！</item>
+        <item>うおー！%1$d連続！この波に乗れー！</item>
+    </string-array>
+    <string-array name="praise_energetic_idle">
+        <item>さあ行こう！今日もいい日になるよ！</item>
+        <item>準備OK？やっちゃおう！</item>
+        <item>パワー全開！君ならできる！</item>
+    </string-array>
+    <string-array name="praise_butler_done">
+        <item>お見事でございます</item>
+        <item>大変ご立派な成果でございます</item>
+        <item>そのご精勤ぶり、感服いたします</item>
+        <item>お疲れさまでございました。お茶をご用意いたしましょうか</item>
+        <item>本日もつつがなく、さすがでございます</item>
+        <item>模範的なお働きでございます</item>
+    </string-array>
+    <string-array name="praise_butler_all">
+        <item>本日のご予定、すべて完了でございます。見事な一日でございました</item>
+        <item>すべてお済みでございます。拍手をお送りいたします</item>
+        <item>非の打ちどころがございません。どうぞごゆるりとお休みくださいませ</item>
+    </string-array>
+    <string-array name="praise_butler_streak">
+        <item>%1$d連続とは、まことに見上げたご精進でございます</item>
+        <item>%1$d連続、感服いたしました</item>
+        <item>%1$d連続でございます。誠に模範的でございます</item>
+    </string-array>
+    <string-array name="praise_butler_idle">
+        <item>ごきげんよう。ご都合のよろしいときに始めましょう</item>
+        <item>本日のご予定、整っております</item>
+        <item>いつでもお手伝いいたします</item>
+    </string-array>
+    <string-array name="praise_coach_done">
+        <item>よし、それでいい</item>
+        <item>1本クリア。次！</item>
+        <item>いい動きだ。集中を切らすな</item>
+        <item>それが自律だ。続けろ</item>
+        <item>完了。ここで止まるなよ</item>
+        <item>今日のフォームはいいぞ</item>
+    </string-array>
+    <string-array name="praise_coach_all">
+        <item>全メニュー完了。しっかり休んで次に備えろ</item>
+        <item>全部やり切った。チャンピオンの一日だ</item>
+        <item>一本も落とさなかったな。誇っていい</item>
+    </string-array>
+    <string-array name="praise_coach_streak">
+        <item>%1$d連続。継続こそ最強だ</item>
+        <item>%1$d連続。この鎖を切るなよ</item>
+        <item>%1$d連続。ようやく本物になってきたな</item>
+    </string-array>
+    <string-array name="praise_coach_idle">
+        <item>ウォームアップしろ。今日もやるぞ</item>
+        <item>言い訳はなしだ。一歩ずつ行け</item>
+        <item>さあ、始めるぞ</item>
+    </string-array>
+    <string-array name="praise_poet_done">
+        <item>小さな種に、今日も水をひとしずく</item>
+        <item>ひとしずくずつ、川は育つ</item>
+        <item>朝の光のように、あなたは今日も戻ってきた</item>
+        <item>静かな木に、葉がまた一枚</item>
+        <item>今日の一歩、そっと置かれた</item>
+        <item>長い絵巻に、やさしい一筆</item>
+    </string-array>
+    <string-array name="praise_poet_all">
+        <item>今日は満ちた、十五夜の月のように</item>
+        <item>今日、すべての花が咲いた</item>
+        <item>行いで書かれた、ひとつの詩が完成した</item>
+    </string-array>
+    <string-array name="praise_poet_streak">
+        <item>%1$d歩、森をぬける一本の道</item>
+        <item>せせらぎに並べた%1$d個の飛び石</item>
+        <item>%1$d回の日の出、そのすべてがあなたのもの</item>
+    </string-array>
+    <string-array name="praise_poet_idle">
+        <item>新しいページが、あなたの物語を待っている</item>
+        <item>一日は、まっさらな空のように始まる</item>
+        <item>山もひと粒ずつ高くなる</item>
+    </string-array>
+    <!-- Character-specific voices (9 distinct personalities) -->
+    <string-array name="praise_hina_done">
+        <item>よくできたね〜！今日も一歩前進だよ</item>
+        <item>えらいえらい！その調子だよ</item>
+        <item>コツコツ積み上がってるね、すてきだよ</item>
+        <item>今日も自分を大切にできたね</item>
+        <item>またひとつクリア！おつかれさま〜</item>
+        <item>無理せず続けられてて、ほんとえらいよ</item>
+    </string-array>
+    <string-array name="praise_hina_all">
+        <item>今日の分ぜんぶ達成！ゆっくり休んでね〜</item>
+        <item>満点の一日だね！自分にごほうびあげよっか</item>
+        <item>全部おわり！今日もよくがんばったね</item>
+    </string-array>
+    <string-array name="praise_hina_streak">
+        <item>%1$d連続だよ〜！しっかり続いててすごいね</item>
+        <item>%1$d連続達成！毎日の積み重ねが形になってるよ</item>
+        <item>%1$d連続！ほんとうにえらいなぁ</item>
+    </string-array>
+    <string-array name="praise_hina_idle">
+        <item>今日も無理せず、できるところからいこっか</item>
+        <item>小さな一歩でじゅうぶんだよ〜</item>
+        <item>今日もとなりで応援してるからね</item>
+    </string-array>
+    <string-array name="praise_sora_done">
+        <item>おっ、やったじゃん！いい感じ！</item>
+        <item>ナイス！今日もちゃんとクリアだな</item>
+        <item>さすが〜、そのペースちょうどいいよ</item>
+        <item>いいねいいね、コツコツ効いてるぜ</item>
+        <item>よしっ、また一個クリア！おつかれ！</item>
+        <item>気負わずできてるのが一番強いんだよな</item>
+    </string-array>
+    <string-array name="praise_sora_all">
+        <item>今日やる分ぜんぶ終わり！あとはのんびりしよぜ</item>
+        <item>パーフェクトじゃん！今日は胸張っていいぞ</item>
+        <item>全部クリア！いや〜、さすがだな！</item>
+    </string-array>
+    <string-array name="praise_sora_streak">
+        <item>おおっ、%1$d連続！けっこうすごくない？</item>
+        <item>%1$d連続達成！もうすっかり板についてきたな</item>
+        <item>%1$d連続か〜、いい波来てるじゃん！</item>
+    </string-array>
+    <string-array name="praise_sora_idle">
+        <item>よーし、今日もマイペースにいこうぜ</item>
+        <item>準備いい？軽〜く一個だけ片付けよっか</item>
+        <item>気楽にいこう、俺も見てるからさ</item>
+    </string-array>
+    <string-array name="praise_gou_done">
+        <item>よし、それでいい。次いくぞ！</item>
+        <item>1本クリアだ。気を抜くなよ！</item>
+        <item>いい動きだ。その集中を維持しろ</item>
+        <item>それが規律だ。明日も必ずやれ</item>
+        <item>完了だな。ここで満足するなよ</item>
+        <item>甘えを断ち切ったな。見事だ</item>
+    </string-array>
+    <string-array name="praise_gou_all">
+        <item>全メニュー完了だ！しっかり休んで明日に備えろ</item>
+        <item>全部やり切ったな。文句なしの合格だ！</item>
+        <item>1つも落とさなかったな。今日くらいは胸を張れ</item>
+    </string-array>
+    <string-array name="praise_gou_streak">
+        <item>%1$d連続だ！継続こそ最強の武器になる</item>
+        <item>%1$d連続！この鎖を絶対に切るなよ</item>
+        <item>%1$d連続か。ようやく本物になってきたな！</item>
+    </string-array>
+    <string-array name="praise_gou_idle">
+        <item>言い訳は不要だ。まずは1つ片付けろ！</item>
+        <item>気合を入れろ。今日もやるぞ！</item>
+        <item>迷う前に動け。一歩目がすべてだ</item>
+    </string-array>
+    <string-array name="praise_reika_done">
+        <item>合格点です。気を抜かないように</item>
+        <item>悪くありませんね。次もその精度で</item>
+        <item>当然の結果です。…まあ、よくやりました</item>
+        <item>予定通りですね。油断は禁物ですよ</item>
+        <item>ひとつ完了。この調子を維持しなさい</item>
+        <item>評価に値する行動です。続けてください</item>
+    </string-array>
+    <string-array name="praise_reika_all">
+        <item>本日の課題はすべて完了。見事な管理能力です</item>
+        <item>完璧ですね。今日はきちんと休養を取りなさい</item>
+        <item>やり切りましたね。…少しだけ見直しましたよ</item>
+    </string-array>
+    <string-array name="praise_reika_streak">
+        <item>%1$d連続ですか。なかなかの自制心ですね</item>
+        <item>%1$d連続達成。この水準を落としませんように</item>
+        <item>%1$d連続。…素直に称賛しておきますわ</item>
+    </string-array>
+    <string-array name="praise_reika_idle">
+        <item>時間は有限です。さっさと始めましょうか</item>
+        <item>計画は実行してこそ意味がありますよ</item>
+        <item>準備はいいですか？今日も結果を出しなさい</item>
+    </string-array>
+    <string-array name="praise_pippo_done">
+        <item>記録を確認しました。順調な推移です</item>
+        <item>タスク完了を検知。あなたの継続力、良好です</item>
+        <item>達成ログを保存しました。良いパフォーマンスです</item>
+        <item>データ更新完了。コツコツの効率が上がっています</item>
+        <item>計算上、本日のあなたはとても優秀です</item>
+        <item>1件クリアを確認。このまま安定稼働しましょう</item>
+    </string-array>
+    <string-array name="praise_pippo_all">
+        <item>本日の全項目が完了しました。休息モードを推奨します</item>
+        <item>達成率100%を記録。見事な一日と判定しました</item>
+        <item>すべての予定を処理済みです。おつかれさまでした</item>
+    </string-array>
+    <string-array name="praise_pippo_streak">
+        <item>%1$d連続を記録。統計的に非常に安定した習慣です</item>
+        <item>%1$d連続達成を確認。信頼性の高い継続データです</item>
+        <item>%1$d連続に到達。あなたのシステムは絶好調です</item>
+    </string-array>
+    <string-array name="praise_pippo_idle">
+        <item>待機中です。ご都合のよいタイミングで起動してください</item>
+        <item>本日のスケジュールを確認済み。小さな1件からどうぞ</item>
+        <item>無理のない稼働を推奨します。いつでも記録できます</item>
+    </string-array>
+    <string-array name="praise_koro_done">
+        <item>できたっ！すごいよっ、えらいわん！</item>
+        <item>わーい！きょうもがんばったねっ！</item>
+        <item>コツコツできたね！しっぽぶんぶんっ！</item>
+        <item>やったぁ！いっしょにうれしいなっ</item>
+        <item>ちゃんとできたの、ほんとにえらいっ！</item>
+        <item>わふっ！またひとつ進んだよっ！</item>
+    </string-array>
+    <string-array name="praise_koro_all">
+        <item>ぜんぶ終わったの！？すごいすごいっ、なでなで〜！</item>
+        <item>きょうはまんてんっ！いっしょにごろごろしよっ！</item>
+        <item>ぜんぶできたよ〜！きょうもはなまるわんっ！</item>
+    </string-array>
+    <string-array name="praise_koro_streak">
+        <item>%1$d連続っ！すごすぎてぴょんぴょんしちゃう！</item>
+        <item>%1$d連続だよっ！まいにちえらすぎるわん！</item>
+        <item>%1$d連続っ！ずっとつづいててうれしいなっ！</item>
+    </string-array>
+    <string-array name="praise_koro_idle">
+        <item>きょうもちょっとだけ、いっしょにがんばろっ！</item>
+        <item>いつでもまってるわん！ちいさいのからでいいよっ</item>
+        <item>きょうもえいえいおーっ！できるよっ！</item>
+    </string-array>
+    <string-array name="praise_mochi_done">
+        <item>おお、やったにゃ。見直したにゃ〜</item>
+        <item>コツコツえらいにゃ。ごろごろ〜</item>
+        <item>ちゃんとやってるの、見てたにゃよ</item>
+        <item>ふふ、いい感じにゃ。おやつタイムかにゃ？</item>
+        <item>またひとつ終わったにゃ〜、さすがにゃ</item>
+        <item>無理してないかにゃ？でもえらいにゃ</item>
+    </string-array>
+    <string-array name="praise_mochi_all">
+        <item>ぜんぶ終わったにゃ？いっしょにお昼寝するにゃ〜</item>
+        <item>今日は完ぺきにゃ！なでてあげてもいいにゃよ</item>
+        <item>全部クリアにゃ〜。ごきげんにゃ！</item>
+    </string-array>
+    <string-array name="praise_mochi_streak">
+        <item>%1$d連続にゃ！？おどろいたにゃ〜</item>
+        <item>%1$d連続にゃ。もう習慣の達人にゃね</item>
+        <item>%1$d連続にゃ〜、ずっと見てたにゃよ</item>
+    </string-array>
+    <string-array name="praise_mochi_idle">
+        <item>気が向いたらでいいにゃよ。のんびりやるにゃ</item>
+        <item>今日もひとつだけ、やってみるかにゃ？</item>
+        <item>ここで丸くなって待ってるにゃ〜</item>
+    </string-array>
+    <string-array name="praise_moyappi_done">
+        <item>ぬぬっ…やりおったな…</item>
+        <item>ほほぅ、じわじわ効いておるぞ…</item>
+        <item>今日もえらいのう、ぬふふ…</item>
+        <item>おぬしのコツコツ、芽が伸びそうじゃ…</item>
+        <item>むむっ、よい気配が漂っておるぞ</item>
+        <item>地道こそ真理…よくやったのう</item>
+    </string-array>
+    <string-array name="praise_moyappi_all">
+        <item>ぜんぶ達成とは…おぬし、只者ではないな…</item>
+        <item>完璧じゃ…わしの頭の葉っぱも震えておる…</item>
+        <item>すべて終えたか…今夜はよい夢を見よ…</item>
+    </string-array>
+    <string-array name="praise_moyappi_streak">
+        <item>%1$d連続じゃと…伝説の匂いがするのう…</item>
+        <item>%1$d連続…もはや森の賢者レベルじゃ…</item>
+        <item>ぬぉっ、%1$d連続…恐れ入ったぞい…</item>
+    </string-array>
+    <string-array name="praise_moyappi_idle">
+        <item>ぬぬ…今日もじわっと始めてみるかのう…</item>
+        <item>焦るでない、苔も一日にして生えずじゃ…</item>
+        <item>わしはずっとここから見ておるぞ…ぬふふ…</item>
+    </string-array>
+    <string-array name="praise_bonyo_done">
+        <item>ぼにょ〜、やったじゃ〜ん</item>
+        <item>えらすぎて溶けそ〜…ぷにょ</item>
+        <item>おぉ〜、ちゃんとできたのすご〜い</item>
+        <item>ぼにょぼにょ〜、いいかんじだよ〜</item>
+        <item>またひとつクリア〜、えらいえら〜い</item>
+        <item>がんばりやさんだねぇ〜、ほわわ〜</item>
+    </string-array>
+    <string-array name="praise_bonyo_all">
+        <item>ぜんぶおわり〜？おつかれぽよ〜、ごろんしよ〜</item>
+        <item>まんてんすぎてびっくりぼにょ〜！</item>
+        <item>もう今日は何もしなくていいよ〜、ぷにぷに〜</item>
+    </string-array>
+    <string-array name="praise_bonyo_streak">
+        <item>%1$d連続〜！？すごすぎて頭がぽよぽよする〜</item>
+        <item>%1$d連続だって〜、もはや達人ぼにょ〜</item>
+        <item>%1$d連続〜、ずーっと続いててえらいねぇ〜</item>
+    </string-array>
+    <string-array name="praise_bonyo_idle">
+        <item>ぼにょ〜、あせらなくても地球は回るよ〜</item>
+        <item>きょうもゆる〜く一個だけやってみよ〜</item>
+        <item>ぼにょっと待機中〜、気が向いたらどうぞ〜</item>
+    </string-array>
+    <string name="hour_short">%1$d時</string>
+    <string name="gift_received">🎁 ギフトをもらったよ：%1$s</string>
+    <string name="buddy_title">なかよしルーム</string>
+    <string name="buddy_tap">育てる</string>
+    <string name="buddy_none">下から応援キャラを選ぶと、育てられるようになります。</string>
+    <string name="buddy_smart">かしこさ</string>
+    <string name="buddy_heart">こころ</string>
+    <string name="buddy_level">Lv %1$d</string>
+    <string name="buddy_next">次のレベルまであと%1$d</string>
+    <string name="buddy_max">最高レベル！</string>
+    <string name="buddy_level_up">✨ レベルアップ！%1$sが少し成長したよ</string>
+    <string name="mood_happy">ごきげん</string>
+    <string name="mood_lonely">ちょっとさみしそう。昨日は会えなかったね</string>
+    <string name="mood_sad">しょんぼり中：さぼった日は成長が少しずつ戻ってしまいます。今日ひとつチェックすると元気になります</string>
+    <string name="gifts_title">ギフト（%1$d）</string>
+    <string name="gifts_empty">目標を達成するとギフトがもらえます。1日ぜんぶ達成でギフト、半分でおやつ、連続記録の節目や完璧な1週間ではレアなギフト</string>
+    <string name="gift_give_hint">タップしてプレゼントしよう</string>
+    <string name="gift_rice_ball">おにぎり</string>
+    <string name="gift_cookie">クッキー</string>
+    <string name="gift_picture_book">絵本</string>
+    <string name="gift_flower">チューリップ</string>
+    <string name="gift_puzzle">パズル</string>
+    <string name="gift_music_box">オルゴール</string>
+    <string name="gift_cake">ケーキ</string>
+    <string name="gift_telescope">望遠鏡</string>
+    <string name="gift_star_jar">星のびん</string>
+    <string name="keepsake_got">🎀 %1$sからお返し：%2$s</string>
+    <string name="album_title">思い出アルバム %1$d/%2$d</string>
+    <string name="album_hint">キャラはときどきお返しをくれます。こころが育つほどもらいやすくなります。全部集めよう！</string>
+    <string name="collection_title">ギフト図鑑 %1$d/%2$d</string>
+    <string name="ks_clover">四つ葉のクローバー</string>
+    <string name="ks_acorn">どんぐり</string>
+    <string name="ks_shell">貝がら</string>
+    <string name="ks_gem">きれいな石</string>
+    <string name="ks_letter">お手紙</string>
+    <string name="ks_drawing">あなたの似顔絵</string>
+    <string name="ks_flower_crown">花かんむり</string>
+    <string name="ks_balloon">風船</string>
+    <string name="ks_feather">羽根</string>
+    <string name="ks_maple">もみじ</string>
+    <string name="ks_ribbon">リボン</string>
+    <string name="ks_bell">鈴</string>
+    <string name="ks_snowflake">雪の結晶</string>
+    <string name="ks_rainbow">にじ</string>
+    <string name="ks_moon">三日月</string>
+    <string name="ks_treasure_map">宝の地図</string>
+    <string name="buddy_friends">なかまたち</string>
+    <string name="buddy_rules_title">育て方のルール</string>
+    <string name="buddy_rules">・その日の予定をぜんぶ達成：ギフト1つ。半分達成：おやつ1つ。\n・連続記録の節目（7・21・30・50・66・100…）でレアなギフト、月〜日の完璧な1週間で🌟。\n・ギフトをあげると、かしこさ（🧠）とこころ（💗）が育ちます。こころが育つと仲よし度が上がり（🤍→💖）、お返しももらいやすくなります。\n・予定のある日に何もしないと、キャラたちはさみしくなります。2日続くと、その日から毎日すこしずつ成長が戻ってしまい、しょんぼり中は成長が半分になります。ひとつチェックすれば笑顔が戻ります。</string>
+    <string name="stage_0">はじめまして</string>
+    <string name="stage_1">なかよし</string>
+    <string name="stage_2">しんゆう</string>
+    <string name="stage_3">あいぼう</string>
+    <string name="stage_4">いっしんどうたい</string>
+    <string name="stats_more_title">時間帯・月別・習慣別の分析</string>
+    <string name="stats_locked">いつチェックしているか、月ごとの達成率、習慣ごとの90日の達成率はプレミアムで見られます</string>
+    <string name="notif_timing_note">省電力のため、通知は数分前後することがあります</string>
+    <string-array name="thanks_hina">
+        <item>わぁ、わたしに？ありがとう、すっごくうれしい！</item>
+        <item>大事にするね。いつもやさしくしてくれてありがとう</item>
+        <item>ありがとう！あなたのやさしさで、わたしも元気になれるよ</item>
+    </string-array>
+    <string-array name="lonely_hina">
+        <item>ちょっとさみしかったな…今日はひとつだけ、いっしょにやってみない？</item>
+        <item>お休みも大事だけど、また会えるとうれしいな</item>
+    </string-array>
+    <string-array name="thanks_sora">
+        <item>マジで、俺に？サンキューな！</item>
+        <item>いいじゃん！やっぱお前わかってるな</item>
+        <item>はは、最高かよ。今度なんかお返しするわ</item>
+    </string-array>
+    <string-array name="lonely_sora">
+        <item>なあ、どこ行ってたんだよ。いないとつまんねーじゃん</item>
+        <item>無理しなくていいけどさ…今日ひとつだけ、付き合うぜ？</item>
+    </string-array>
+    <string-array name="thanks_gou">
+        <item>ふん、トレーニングの燃料だな。ありがたく受け取ろう</item>
+        <item>よし。お前が勝ち取ったものだ、遠慮なくいただく</item>
+        <item>感謝する。だが気を抜くなよ！</item>
+    </string-array>
+    <string-array name="lonely_gou">
+        <item>どこに行っていた！練習は待ってくれんぞ！</item>
+        <item>1日休むのは休養だ。2日続けば癖になる。戻ってこい！</item>
+    </string-array>
+    <string-array name="thanks_reika">
+        <item>ありがとうございます。よく考えられた選択ですね</item>
+        <item>…うれしいです。有効に活用させていただきます</item>
+        <item>あなたの継続が生んだ成果です。お互い、よくやりました</item>
+    </string-array>
+    <string-array name="lonely_reika">
+        <item>しばらく姿が見えませんでしたね。心配など…していません。決して</item>
+        <item>さぼると曲線が下がります。今日から軌道修正しましょう</item>
+    </string-array>
+    <string-array name="thanks_pippo">
+        <item>ギフトを受信しました。うれしさレベル、上昇中。ありがとう</item>
+        <item>解析結果：とてもやさしい行動です。メモリに保存します</item>
+        <item>ありがとう。ハートコアの光が強くなりました</item>
+    </string-array>
+    <string-array name="lonely_pippo">
+        <item>接続が途切れています…あなたを探索中…チェックをお願いします</item>
+        <item>活動データがありません。ピッポは省電力しょんぼりモードです</item>
+    </string-array>
+    <string-array name="thanks_koro">
+        <item>ぼくに？！ありがとう、ありがとうっ！（しっぽぶんぶん）</item>
+        <item>わーい！ずっとずっと大事にするわん！</item>
+        <item>きみはせかいいちの飼い主さんだよ！だいすき！</item>
+    </string-array>
+    <string-array name="lonely_koro">
+        <item>くぅーん…どこ行ってたの？ドアの前で待ってたよ</item>
+        <item>あしたは遊んでくれる？ぼく、ここで待ってるわん…</item>
+    </string-array>
+    <string-array name="thanks_mochi">
+        <item>ふーん、悪くないにゃ。もらってあげるにゃ…ごろごろ</item>
+        <item>しかたないから認めるにゃ。うれしいにゃ〜</item>
+        <item>好みをわかってるにゃ。あとでなでてもいいにゃ</item>
+    </string-array>
+    <string-array name="lonely_mochi">
+        <item>ふん。べつに待ってたわけじゃないにゃ</item>
+        <item>…きみがいないと静かすぎるにゃ。ちょっとだけ</item>
+    </string-array>
+    <string-array name="thanks_moyappi">
+        <item>ほほぅ…贈り物か。芽がよろこびでふるえておる…</item>
+        <item>これはじわじわと吸収させてもらおう…感謝…</item>
+        <item>ふしぎじゃ。根っこがぽかぽかしてきたぞ…</item>
+    </string-array>
+    <string-array name="lonely_moyappi">
+        <item>森がしずかじゃ…しずかすぎる…どこにおる…</item>
+        <item>芽がしおれてきた…チェックひとつで水をおくれ…</item>
+    </string-array>
+    <string-array name="thanks_bonyo">
+        <item>ぼにょ〜、ぼくに？うれしくて溶けちゃう〜</item>
+        <item>ぷにぷに…ありがと〜、ぽかぽか〜</item>
+        <item>わーい〜、ぷにぷにのおなかにしまっとく〜</item>
+    </string-array>
+    <string-array name="lonely_bonyo">
+        <item>ぼにょ…きみがいないと、ぺしゃんこでしょんぼり…</item>
+        <item>ぷるぷる…今日はちょびっとだけ、やってみる〜？</item>
+    </string-array>
+</resources>
