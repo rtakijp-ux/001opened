@@ -32,7 +32,7 @@
     <string name="days_weekend">Le week-end</string>
     <string name="goal_check">Fait / pas fait</string>
     <plurals name="goal_count_label">
-        <item quantity="one">Une fois par jour</item>
+        <item quantity="one">%1$d fois par jour</item>
         <item quantity="many">%1$d fois par jour</item>
         <item quantity="other">%1$d fois par jour</item>
     </plurals>
