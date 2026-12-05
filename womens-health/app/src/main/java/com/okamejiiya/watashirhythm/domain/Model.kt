@@ -73,6 +73,12 @@ data class Profile(
     val appLock: Boolean = false,
     val healthConnect: Boolean = false,
     val lastHealthSync: Long? = null,
+    /** Who cheers the user on: a coach or an otome-game style partner. */
+    val companionMode: CompanionMode = CompanionMode.COACH,
+    val characterId: String? = null,
+    val relationship: Relationship = Relationship.LOVER,
+    /** What the characters call the user. */
+    val nickname: String = "",
     /** Which tab opens first. */
     val startTab: StartTab = StartTab.HOME,
     /** Home cards in display order; cards not in the list are hidden. */

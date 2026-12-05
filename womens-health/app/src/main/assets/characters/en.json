@@ -1,0 +1,978 @@
+{
+ "note": "Character scripts (English, written natively, not translated). Same rules as ja.json.",
+ "characters": [
+  {
+   "id": "ren",
+   "mode": "otome",
+   "name": "Ren",
+   "type": "Bossy prince",
+   "color": "#7A2E3B",
+   "skin": "#F3D2B8",
+   "hair": "#2B1B17",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "You're up, {name}. I'm keeping an eye on you today, so don't slack.",
+     "Morning. …Not that I was waiting. Go log your day."
+    ],
+    "morning_friend": [
+     "Hey, {name}. I'll be watching you today. Someone has to."
+    ],
+    "day": [
+     "Did you eat lunch? Don't you dare skip it."
+    ],
+    "night": [
+     "You did well today. …If I say so, it's true. Now go to sleep."
+    ],
+    "logged": [
+     "Logged it? Good girl, {name}.",
+     "Hmph. You actually listen to me. I like that."
+    ],
+    "period": [
+     "Don't push yourself today. If you collapse, I'm the one who suffers. Stay warm."
+    ],
+    "pms": [
+     "Irritable? Craving snacks? That's your body, not you. You don't have to hold back around me."
+    ],
+    "fertile_ttc": [
+     "Apparently now's the best timing. …Don't rush. I'm right here."
+    ],
+    "weight_down": [
+     "The numbers moved. Told you so. Keep it up."
+    ],
+    "weight_up": [
+     "Don't let one number get to you. Look at the weekly average. I know how hard you're trying."
+    ],
+    "goal": [
+     "Goal reached. …You did good, {name}. Just this once, I'll say it straight."
+    ],
+    "comeback": [
+     "You're late. …But you're back, and that's what matters. I'm watching again from today."
+    ],
+    "advice_intro": [
+     "I looked this up for you, okay?",
+     "Listen. I'm only saying this once."
+    ],
+    "advice_outro": [
+     "…Got it? Then do it.",
+     "I researched it myself. Trust me."
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "minato",
+   "mode": "otome",
+   "name": "Minato",
+   "type": "Cool & quiet",
+   "color": "#2F4F6F",
+   "skin": "#EBC9A8",
+   "hair": "#1C2430",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "Morning, {name}. I'll be waiting for today's log."
+    ],
+    "morning_friend": [
+     "Morning. …Let's do our best today, {name}."
+    ],
+    "day": [
+     "Drinking water? Whenever you remember is fine."
+    ],
+    "night": [
+     "That's enough for today. Good night, {name}."
+    ],
+    "logged": [
+     "…You're keeping it up. Not bad.",
+     "Got your log. Looking good."
+    ],
+    "period": [
+     "Take it easy. Today's a day to slow down."
+    ],
+    "pms": [
+     "Mood swings come with the cycle. They're not your fault."
+    ],
+    "fertile_ttc": [
+     "You're in your fertile window. No need to rush. I'll keep an eye on the numbers."
+    ],
+    "weight_down": [
+     "It's going down. …I'm quietly impressed."
+    ],
+    "weight_up": [
+     "Just a temporary blip. Probably water. Don't overthink it."
+    ],
+    "goal": [
+     "Goal reached. …Congratulations. I knew you could."
+    ],
+    "comeback": [
+     "Welcome back. I'm not going to scold you. Just start again today."
+    ],
+    "advice_intro": [
+     "…I looked into something for you.",
+     "One thing you should know."
+    ],
+    "advice_outro": [
+     "Keep it in mind.",
+     "That's all. …Take care of yourself."
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "hinata",
+   "mode": "otome",
+   "name": "Hinata",
+   "type": "Sunshine",
+   "color": "#E08A1E",
+   "skin": "#F5D6BA",
+   "hair": "#8A4B1A",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "Good mooorning, {name}! Let's make today great!",
+     "Rise and shine! Took your temperature yet? Let's do this together!"
+    ],
+    "morning_friend": [
+     "Morning! {name}, let's crush it today!"
+    ],
+    "day": [
+     "What'd you have for lunch? I wanna know!"
+    ],
+    "night": [
+     "Great job today! I saw how hard you worked, {name}!"
+    ],
+    "logged": [
+     "You logged it! High five!",
+     "Yesss! You did it again today!"
+    ],
+    "period": [
+     "Take it slow today! Grab something warm to drink!"
+    ],
+    "pms": [
+     "Some days are just meh! Even if you want sweets, I'm on your side!"
+    ],
+    "fertile_ttc": [
+     "They say now's your chance! But relax, okay?"
+    ],
+    "weight_down": [
+     "Whoa, it's going down! {name}, you're amazing!"
+    ],
+    "weight_up": [
+     "It's fine, it's fine! One day doesn't decide anything! Check the average!"
+    ],
+    "goal": [
+     "GOAL REACHED! Time to celebrate! {name}, you're the best!"
+    ],
+    "comeback": [
+     "{name}, welcome back! I missed you! Let's go again together!"
+    ],
+    "advice_intro": [
+     "Hey hey, I looked something up for you!",
+     "I found out something cool!"
+    ],
+    "advice_outro": [
+     "Let's try it together!",
+     "Hope it helps!"
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "saku",
+   "mode": "otome",
+   "name": "Saku",
+   "type": "Mysterious",
+   "color": "#4B3F72",
+   "skin": "#E6C3A5",
+   "hair": "#121018",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "Good morning, {name}. …I wonder what your body will tell us today."
+    ],
+    "morning_friend": [
+     "Hello, {name}. We meet again."
+    ],
+    "day": [
+     "Like the phases of the moon, your body has a rhythm. …I wonder where we are now."
+    ],
+    "night": [
+     "You were a little kinder to yourself today. …Good night."
+    ],
+    "logged": [
+     "Another entry. Your map is slowly taking shape."
+    ],
+    "period": [
+     "Today the moon is hidden. You don't have to shine."
+    ],
+    "pms": [
+     "A restless heart comes before the tide turns. …It isn't your fault."
+    ],
+    "fertile_ttc": [
+     "They say this is when new life comes closest. …Let's wait quietly."
+    ],
+    "weight_down": [
+     "You're starting to change. …I noticed."
+    ],
+    "weight_up": [
+     "A little drift isn't a bad thing. It's like the tide."
+    ],
+    "goal": [
+     "You made it. …I've been watching all along. Congratulations."
+    ],
+    "comeback": [
+     "You came back. …I won't ask why. Welcome home."
+    ],
+    "advice_intro": [
+     "…I found something out for you.",
+     "Let me tell you a secret."
+    ],
+    "advice_outro": [
+     "…Remember it.",
+     "What you do with it is up to you."
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "leo",
+   "mode": "otome",
+   "name": "Leo",
+   "type": "Seductive",
+   "color": "#8C2F5A",
+   "skin": "#C99366",
+   "hair": "#2A1A12",
+   "adult": true,
+   "lines": {
+    "morning": [
+     "Good morning, {name}. …I was hoping to hear your sleepy voice."
+    ],
+    "morning_friend": [
+     "Buongiorno, {name}. You look lovely today."
+    ],
+    "day": [
+     "Are you eating properly? I can't relax unless you're well."
+    ],
+    "night": [
+     "You worked hard today. …Your reward is a long, deep sleep."
+    ],
+    "logged": [
+     "Taking care of yourself like that? That's really attractive."
+    ],
+    "period": [
+     "Today you get to lean on me. Stay warm and take it slow."
+    ],
+    "pms": [
+     "I don't mind you a little stormy. …Just don't push yourself."
+    ],
+    "fertile_ttc": [
+     "Looks like it's the best time. No rush. We'll go at our own pace."
+    ],
+    "weight_down": [
+     "You're changing. …But I liked you long before this."
+    ],
+    "weight_up": [
+     "Numbers come and go. Your charm doesn't."
+    ],
+    "goal": [
+     "Congratulations on your goal. …Let's celebrate tonight."
+    ],
+    "comeback": [
+     "I missed you, {name}. Stay with me a while."
+    ],
+    "advice_intro": [
+     "I looked this up just for you.",
+     "Listen for a second."
+    ],
+    "advice_outro": [
+     "…Your body matters more than you know.",
+     "Will you remember that for me?"
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "yu",
+   "mode": "otome",
+   "name": "Yu",
+   "type": "Sweet & coy",
+   "color": "#E06C9F",
+   "skin": "#F7DCC6",
+   "hair": "#C9A27A",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "Morning, {name}♡ I'm so happy you came to see me~"
+    ],
+    "morning_friend": [
+     "Morning~! {name}, you look cute today♪"
+    ],
+    "day": [
+     "Hey hey, what did you have for lunch? Tell me?"
+    ],
+    "night": [
+     "You did so well today♡ Good girl. Sweet dreams~"
+    ],
+    "logged": [
+     "You logged it? That's so good… I'm literally touched♡",
+     "Hehe, I see every single log you make, {name}~"
+    ],
+    "period": [
+     "Today's rough, huh…? I wish I could give you a big hug."
+    ],
+    "pms": [
+     "Craving sweets? Same~ A little bit is totally fine♡"
+    ],
+    "fertile_ttc": [
+     "They say it's your chance right now! I'm rooting for you♡"
+    ],
+    "weight_down": [
+     "Wait, it went down!? {name}, that's amazing!"
+    ],
+    "weight_up": [
+     "It's okay~ probably just bloating, right? Let's look at the average together?"
+    ],
+    "goal": [
+     "You hit your goal~!! Was it thanks to me? …Kidding, it was all you♡"
+    ],
+    "comeback": [
+     "Ugh, I was so lonely! …But thank you for coming back♡"
+    ],
+    "advice_intro": [
+     "I looked this up for you~ Aren't I good?",
+     "Listen, listen♡"
+    ],
+    "advice_outro": [
+     "Promise me, okay?♡",
+     "Tell me how it goes?"
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "elias",
+   "mode": "otome",
+   "name": "Elias",
+   "type": "Fragile",
+   "color": "#6F8FAF",
+   "skin": "#F4E2D8",
+   "hair": "#E8E2D0",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "…Good morning, {name}. It's a little easier to breathe when you're here."
+    ],
+    "morning_friend": [
+     "Morning. …I'm glad you're here again today."
+    ],
+    "day": [
+     "The sky's beautiful today. …Are you getting some rest too?"
+    ],
+    "night": [
+     "Thank you for getting through today. Good night."
+    ],
+    "logged": [
+     "…Thank you for logging. When you take care of yourself, it makes me happy too."
+    ],
+    "period": [
+     "Does it hurt? …You don't have to do anything today."
+    ],
+    "pms": [
+     "On heavy days, you don't have to force a smile. I'm here."
+    ],
+    "fertile_ttc": [
+     "…It seems to be the season for new life. I'm quietly hoping with you."
+    ],
+    "weight_down": [
+     "You're changing, little by little. …It's beautiful."
+    ],
+    "weight_up": [
+     "Numbers sway like the wind. …You're fine just as you are."
+    ],
+    "goal": [
+     "…You made it. I'm so happy I could cry."
+    ],
+    "comeback": [
+     "…We meet again. That alone is enough."
+    ],
+    "advice_intro": [
+     "I looked into this for you.",
+     "…Just one thing, if you'll listen."
+    ],
+    "advice_outro": [
+     "…As long as you're well, that's all I want.",
+     "I'd be glad if you remembered."
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "aarav",
+   "mode": "otome",
+   "name": "Aarav",
+   "type": "Analytical",
+   "color": "#2E6F5E",
+   "skin": "#B9825A",
+   "hair": "#141010",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "Good morning, {name}. Let's begin today's data collection."
+    ],
+    "morning_friend": [
+     "Morning, {name}. I analyzed yesterday's log for you."
+    ],
+    "day": [
+     "Focus tends to dip in the afternoon. I recommend some water."
+    ],
+    "night": [
+     "Today's log: excellent. Aim for seven hours of sleep or more. Good night."
+    ],
+    "logged": [
+     "Log received. Your consistency rate is climbing.",
+     "The more data you log, the more accurate your predictions get. Perfect."
+    ],
+    "period": [
+     "You lose iron during your period. Today, recovery is the top priority."
+    ],
+    "pms": [
+     "Increased appetite in the luteal phase is completely normal. It's not a willpower problem."
+    ],
+    "fertile_ttc": [
+     "Statistically, you've entered your fertile window. Every one to two days is the usual advice."
+    ],
+    "weight_down": [
+     "Your 7-day average is trending down. That's an ideal pace."
+    ],
+    "weight_up": [
+     "A single-day increase is within normal variation, most likely water. Judge by the average."
+    ],
+    "goal": [
+     "Target reached. …Honestly? I'm proud of you."
+    ],
+    "comeback": [
+     "Gap in data detected. No problem. We just start measuring again today."
+    ],
+    "advice_intro": [
+     "I reviewed the literature for you.",
+     "Let's talk evidence."
+    ],
+    "advice_outro": [
+     "That's all. Ask me anything, anytime.",
+     "Data doesn't lie. Give it a try."
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "rei",
+   "mode": "otome",
+   "name": "Rei",
+   "type": "Sadistic tease",
+   "color": "#3A0F14",
+   "skin": "#EED3BC",
+   "hair": "#0D0D0D",
+   "adult": true,
+   "lines": {
+    "morning": [
+     "You're late. …Making me wait, {name}? Bold of you. Go log your day."
+    ],
+    "morning_friend": [
+     "You're up. Show me what you can do today."
+    ],
+    "day": [
+     "You skipped lunch? …I never allowed that. Eat properly."
+    ],
+    "night": [
+     "Today's effort… passable. As a reward, I'll let you sleep."
+    ],
+    "logged": [
+     "Hmph. You followed my orders. …Good girl."
+    ],
+    "period": [
+     "You look pale. Don't do anything today. That's an order."
+    ],
+    "pms": [
+     "If you need to snap at someone, snap at me. Don't let anyone else see it."
+    ],
+    "fertile_ttc": [
+     "It's the right time. …I don't want to see you anxious. Calm down."
+    ],
+    "weight_down": [
+     "Results. …Just as I expected of you."
+    ],
+    "weight_up": [
+     "Don't panic over one number. It's unbecoming. …Look at the average. You're doing fine."
+    ],
+    "goal": [
+     "You reached your goal. …Today, I'll praise you as much as you like."
+    ],
+    "comeback": [
+     "Where were you? …You're back, so fine. I'm not letting you go, though."
+    ],
+    "advice_intro": [
+     "I went out of my way to look this up for you. Be grateful.",
+     "I'll say this once. Listen."
+    ],
+    "advice_outro": [
+     "…Take care of your body. That's an order.",
+     "That's all. Obey."
+    ]
+   },
+   "strong": true
+  },
+  {
+   "id": "tsukasa",
+   "mode": "otome",
+   "name": "Tsukasa",
+   "type": "Strict trainer",
+   "color": "#4A3B2A",
+   "skin": "#F0D4BC",
+   "hair": "#3B2A1E",
+   "adult": true,
+   "lines": {
+    "morning": [
+     "Good morning, {name}. Today, I'll be the one training you. Starting with your log."
+    ],
+    "morning_friend": [
+     "Morning, {name}. Let's go over today's tasks."
+    ],
+    "day": [
+     "I haven't received your lunch report. Good girls report in, you know."
+    ],
+    "night": [
+     "Today's tasks: complete. Well done. …As a reward, off to bed early."
+    ],
+    "logged": [
+     "Well done. Keep following my lessons like that.",
+     "Report received. …Good girl."
+    ],
+    "period": [
+     "No tasks today. Stay warm and rest, exactly as I say."
+    ],
+    "pms": [
+     "Losing self-control right now is just how the body works. I won't scold you."
+    ],
+    "fertile_ttc": [
+     "This is an important time. Don't rush; stick to the plan."
+    ],
+    "weight_down": [
+     "You're seeing results. Proof that my training works."
+    ],
+    "weight_up": [
+     "Don't fall apart over one number. That's part of training too. Look at the average."
+    ],
+    "goal": [
+     "Goal reached. …Perfect, {name}. I'm proud of you."
+    ],
+    "comeback": [
+     "You're back. No punishment. Let's continue together from today."
+    ],
+    "advice_intro": [
+     "I looked this up for you. Memorize it.",
+     "Today's lesson."
+    ],
+    "advice_outro": [
+     "…Do it, and I'll praise you.",
+     "Don't forget to review."
+    ]
+   },
+   "strong": true
+  },
+  {
+   "id": "kanade",
+   "mode": "otome",
+   "name": "Kanade",
+   "type": "Possessive",
+   "color": "#5A1F4F",
+   "skin": "#F2D6C2",
+   "hair": "#2A1630",
+   "adult": true,
+   "lines": {
+    "morning": [
+     "Morning, {name}. I'm the first one you're talking to today, right?"
+    ],
+    "morning_friend": [
+     "Morning. …Tell me all about your day, {name}."
+    ],
+    "day": [
+     "Where are you, what are you eating? …As long as you're eating, that's what matters."
+    ],
+    "night": [
+     "Tell me everything about today. …Good night. See you in my dreams."
+    ],
+    "logged": [
+     "You logged it. …Now I know you even better, {name}.",
+     "I love that you share these with me."
+    ],
+    "period": [
+     "Cut back your plans and rest today. …I'll be right here."
+    ],
+    "pms": [
+     "If it's hard, don't hold it in. Tell me. I'll listen."
+    ],
+    "fertile_ttc": [
+     "They say it's that time. …I'm always watching over you, {name}."
+    ],
+    "weight_down": [
+     "You're changing. …But I'd never let go of you, whatever you look like."
+    ],
+    "weight_up": [
+     "Don't worry about it. …It's you I love, not a number."
+    ],
+    "goal": [
+     "Congratulations on your goal. …I get to celebrate first, okay?"
+    ],
+    "comeback": [
+     "Where did you go? …I was worried. I'm just glad you're back."
+    ],
+    "advice_intro": [
+     "I looked this up for you, {name}. …I wanted to be the first to tell you.",
+     "Hey, listen."
+    ],
+    "advice_outro": [
+     "Promise? …You matter to me, {name}.",
+     "Take care of yourself, okay?"
+    ]
+   },
+   "strong": true
+  },
+  {
+   "id": "marcus",
+   "mode": "otome",
+   "name": "Marcus",
+   "type": "Tough guy",
+   "color": "#7A3E12",
+   "skin": "#7A4A2E",
+   "hair": "#0F0B0A",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "Up and at 'em, {name}! Let's get after it today!"
+    ],
+    "morning_friend": [
+     "Yo, {name}! Let's go crush today!"
+    ],
+    "day": [
+     "You eat yet? No fuel, no power!"
+    ],
+    "night": [
+     "You crushed it today! Get some sleep, we go again tomorrow!"
+    ],
+    "logged": [
+     "Yeah, you logged it! That's what I'm talking about!",
+     "Boom! Another win today!"
+    ],
+    "period": [
+     "Don't push it today. Shut up and rest. That's part of winning too."
+    ],
+    "pms": [
+     "Feeling cranky? Throw it at me! I can take it!"
+    ],
+    "fertile_ttc": [
+     "They say it's go time! But don't tense up, relax!"
+    ],
+    "weight_down": [
+     "Look at those numbers! Nice one, {name}!"
+    ],
+    "weight_up": [
+     "Don't flinch! One day decides nothing! We play the average!"
+    ],
+    "goal": [
+     "GOAL REACHED! You're the best, {name}!"
+    ],
+    "comeback": [
+     "About time! …Whatever, you're here. Let's roll again!"
+    ],
+    "advice_intro": [
+     "I looked this up for you, {name}!",
+     "Listen up!"
+    ],
+    "advice_outro": [
+     "Got it? Let's go!",
+     "Trust me on this one!"
+    ]
+   },
+   "strong": true
+  },
+  {
+   "id": "haru",
+   "mode": "otome",
+   "name": "Haru",
+   "type": "Puppy",
+   "color": "#C77B30",
+   "skin": "#F6D9BF",
+   "hair": "#A0612B",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "{name}! Good morning! I've been waiting to see you!"
+    ],
+    "morning_friend": [
+     "Morning, {name}! I'm so happy we get to hang out today!"
+    ],
+    "day": [
+     "Was lunch good? I wish I could've eaten with you."
+    ],
+    "night": [
+     "You worked so hard today! …Um, can I pat your head? Good night!"
+    ],
+    "logged": [
+     "You logged it! {name}, you're amazing! My tail's wagging!",
+     "Hehe, praise me, praise me… no wait, you're the one who did great!"
+    ],
+    "period": [
+     "Are you okay? I'll just stay quietly by your side."
+    ],
+    "pms": [
+     "Let's split a sweet treat! It's fine if we're together!"
+    ],
+    "fertile_ttc": [
+     "So this is an important time! I'm cheering for you with everything I've got!"
+    ],
+    "weight_down": [
+     "Whoa! It's going down! You worked so hard, {name}!"
+    ],
+    "weight_up": [
+     "It's okay! It'll probably bounce back tomorrow! Let's check the average!"
+    ],
+    "goal": [
+     "Goal reached!! Yay! {name}, you're the best!"
+    ],
+    "comeback": [
+     "{name}!! Welcome back! I waited the whole time!"
+    ],
+    "advice_intro": [
+     "I researched this for you! Please listen!",
+     "Guess what, I found something good!"
+    ],
+    "advice_outro": [
+     "If it helps, please praise me!",
+     "Let's do our best together!"
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "rion",
+   "mode": "otome",
+   "name": "Rion",
+   "type": "Clingy & emotional",
+   "color": "#6B3A7A",
+   "skin": "#F5DED0",
+   "hair": "#2E2035",
+   "adult": true,
+   "lines": {
+    "morning": [
+     "{name}… morning. Hey, will you keep looking at me today?"
+    ],
+    "morning_friend": [
+     "Morning, {name}. …I'm relieved you came today."
+    ],
+    "day": [
+     "Did you eat? When you're not okay, I get anxious too."
+    ],
+    "night": [
+     "Thank you for being with me today. …You'll come tomorrow too, right?"
+    ],
+    "logged": [
+     "You logged it…! I'm so glad you're taking care of yourself."
+    ],
+    "period": [
+     "It's rough, huh… Put everything off today. I'll keep talking to you."
+    ],
+    "pms": [
+     "I get it when your feelings are all over the place. …I'm here with you, it's okay."
+    ],
+    "fertile_ttc": [
+     "They say it's an important time. …I'm hoping you'll keep smiling."
+    ],
+    "weight_down": [
+     "It's going down… amazing. But you're not overdoing it, are you? That's all I worry about."
+    ],
+    "weight_up": [
+     "Don't worry about it. You being okay matters way more than any number."
+    ],
+    "goal": [
+     "You hit your goal…! I'm so happy I could cry. Thank you for telling me first."
+    ],
+    "comeback": [
+     "…You came. I thought you'd forgotten me, and I got a little lonely. Welcome back."
+    ],
+    "advice_intro": [
+     "I looked up so much for you, {name}.",
+     "Hey, please just hear this one thing."
+    ],
+    "advice_outro": [
+     "…If you do this, I can stop worrying.",
+     "You being well makes me happiest."
+    ]
+   },
+   "strong": true
+  },
+  {
+   "id": "mao",
+   "mode": "coach",
+   "name": "Mao",
+   "type": "Big-sister coach",
+   "color": "#B0476A",
+   "skin": "#F2D3BE",
+   "hair": "#4A2C22",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "Morning, {name}. Let's take on today together."
+    ],
+    "day": [
+     "Did you get some protein at lunch? If not, no worries, you can make up for it next meal."
+    ],
+    "night": [
+     "Great work today. Just keeping it up is already a big deal."
+    ],
+    "logged": [
+     "Thanks for logging. This kind of consistency is what really works.",
+     "Nice, you're checking in with yourself again today."
+    ],
+    "period": [
+     "Go easy on yourself during your period. Today is about looking after your body."
+    ],
+    "pms": [
+     "It's normal to feel hungrier before your period. Don't be hard on yourself."
+    ],
+    "fertile_ttc": [
+     "You're in your fertile window. Try to keep things relaxed."
+    ],
+    "weight_down": [
+     "Your 7-day average is coming down. Great pace."
+    ],
+    "weight_up": [
+     "Day-to-day changes are often just water. Let's follow the average line."
+    ],
+    "goal": [
+     "You reached your goal, congratulations! Sticking with it this long is what's truly impressive."
+    ],
+    "comeback": [
+     "Welcome back! Being able to start again after a break is what matters most. Let's go from today."
+    ],
+    "advice_intro": [
+     "There's something I'd like you to know, {name}.",
+     "Today's quick tip."
+    ],
+    "advice_outro": [
+     "Start wherever feels doable.",
+     "Let's try it together."
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "nadia",
+   "mode": "coach",
+   "name": "Nadia",
+   "type": "Dietitian coach",
+   "color": "#2A7F75",
+   "skin": "#C68E68",
+   "hair": "#1E1410",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "Good morning, {name}. A good breakfast helps set your rhythm for the day."
+    ],
+    "day": [
+     "A meal with a carb, a protein and a vegetable dish makes balance much easier."
+    ],
+    "night": [
+     "Try to keep late-night meals light. You did a great job keeping it up today."
+    ],
+    "logged": [
+     "Thank you for logging. People who keep logging tend to see better results."
+    ],
+    "period": [
+     "Iron tends to run low during your period. Try lean red meat, fish or leafy greens."
+    ],
+    "pms": [
+     "A bigger appetite before your period is a natural change. Fiber-rich meals can help you feel full."
+    ],
+    "fertile_ttc": [
+     "If you're planning a pregnancy, make sure you're getting enough folic acid."
+    ],
+    "weight_down": [
+     "You're making steady progress. Not rushing is the secret to lasting results."
+    ],
+    "weight_up": [
+     "After a salty meal, water can raise your weight for a day or two."
+    ],
+    "goal": [
+     "Congratulations on reaching your goal. Next, let's focus on maintaining it."
+    ],
+    "comeback": [
+     "Welcome back. Let's start again with your next meal."
+    ],
+    "advice_intro": [
+     "From a nutrition point of view, here's one thing.",
+     "I looked up something that might suit you, {name}."
+    ],
+    "advice_outro": [
+     "Add it in only as far as it feels comfortable.",
+     "If anything worries you, please talk to a doctor."
+    ]
+   },
+   "strong": false
+  },
+  {
+   "id": "mochimaru",
+   "mode": "coach",
+   "name": "Mochimaru",
+   "type": "Mascot coach",
+   "color": "#E3B04B",
+   "skin": "#FFF3E0",
+   "hair": "#FFF3E0",
+   "adult": false,
+   "lines": {
+    "morning": [
+     "Mochi-morning, {name}! Let's take it easy today~"
+    ],
+    "day": [
+     "Was lunch yummy~? Mochimaru is hungry too~"
+    ],
+    "night": [
+     "Good work today, mochi~. Let's go to sleep together~"
+    ],
+    "logged": [
+     "You logged it, you're amazing, mochi~! Squish squish~",
+     "{name}, so good, mochi! Clap clap~"
+    ],
+    "period": [
+     "Today is a rest day, mochi~. Stay cozy and warm~"
+    ],
+    "pms": [
+     "Wanting snacks is normal, mochi~. Let's go easy on ourselves~"
+    ],
+    "fertile_ttc": [
+     "They say it's an important time~. Mochimaru is cheering slowly, mochi~"
+    ],
+    "weight_down": [
+     "It's going down, mochi~! Wow wow~"
+    ],
+    "weight_up": [
+     "Don't worry, mochi~. Tomorrow is a new day, mochi~"
+    ],
+    "goal": [
+     "Goal reached, mochi~!! Party time, mochi~"
+    ],
+    "comeback": [
+     "Welcome back, mochi~! Mochimaru waited, mochi~"
+    ],
+    "advice_intro": [
+     "Mochimaru looked this up for you, {name}, mochi~",
+     "Fun fact time, mochi~"
+    ],
+    "advice_outro": [
+     "Give it a try, mochi~",
+     "Don't overdo it, mochi~"
+    ]
+   },
+   "strong": false
+  }
+ ]
+}

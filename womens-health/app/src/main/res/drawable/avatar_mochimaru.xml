@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder avatar for "mochimaru". Replace with avatar_mochimaru.png/.webp (same name, delete this file) to use real art. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#F8EBD2" android:pathData="M50,0 A50,50 0 1,1 49.99,0 Z"/>
+    <path android:fillColor="#E3B04B" android:pathData="M18,78 C14,50 30,30 50,30 C70,30 86,50 82,78 C70,88 30,88 18,78 Z"/>
+    <path android:fillColor="#FFF8EC" android:pathData="M24,74 C22,54 34,38 50,38 C66,38 78,54 76,74 C66,82 34,82 24,74 Z"/>
+    <path android:fillColor="#3B2A1E" android:pathData="M40,58 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M60,58 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+    <path android:fillColor="#F4A6A6" android:pathData="M32,66 m-4,0 a4,3 0 1,0 8,0 a4,3 0 1,0 -8,0 M68,66 m-4,0 a4,3 0 1,0 8,0 a4,3 0 1,0 -8,0"/>
+    <path android:strokeColor="#3B2A1E" android:strokeWidth="1.6" android:strokeLineCap="round" android:pathData="M46,64 Q50,68 54,64"/>
+    <path android:fillColor="#6DAA5C" android:pathData="M50,30 C46,22 40,22 38,24 C42,26 46,28 50,30 Z M50,30 C54,22 60,22 62,24 C58,26 54,28 50,30 Z"/>
+</vector>

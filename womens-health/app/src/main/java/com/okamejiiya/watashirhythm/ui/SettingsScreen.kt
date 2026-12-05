@@ -75,6 +75,7 @@ fun SettingsScreen(actions: Actions, state: AppState, onBack: () -> Unit, onSync
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ModeSection(actions, state)
+            CompanionSection(actions, state)
             CycleSection(actions, state)
             HomeLayoutSection(actions, state)
             GoalSection(actions, state)
@@ -182,7 +183,7 @@ private fun homeCardLabel(c: HomeCard): Int = when (c) {
     HomeCard.CYCLE -> R.string.card_cycle
     HomeCard.TODAY -> R.string.today_check
     HomeCard.WEIGHT -> R.string.weight_title
-    HomeCard.TIP -> R.string.tip_title
+    HomeCard.TIP -> R.string.card_companion
 }
 
 /** Shown items first in their order (with up/down), then hidden ones; the checkbox shows or hides an item. */

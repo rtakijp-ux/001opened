@@ -1,7 +1,9 @@
 package com.okamejiiya.watashirhythm.data
 
 import com.okamejiiya.watashirhythm.domain.AppState
+import com.okamejiiya.watashirhythm.domain.CompanionMode
 import com.okamejiiya.watashirhythm.domain.DayLog
+import com.okamejiiya.watashirhythm.domain.Relationship
 import com.okamejiiya.watashirhythm.domain.Flow
 import com.okamejiiya.watashirhythm.domain.HomeCard
 import com.okamejiiya.watashirhythm.domain.QuickInput
@@ -45,6 +47,10 @@ object StateCodec {
             putOpt("fixedCycle", p.fixedCycle)
             putOpt("declinedSuggestion", p.declinedSuggestion)
             put("startTab", p.startTab.name)
+            put("companionMode", p.companionMode.name)
+            putOpt("characterId", p.characterId)
+            put("relationship", p.relationship.name)
+            put("nickname", p.nickname)
             put("homeCards", JSONArray(p.homeCards.map { it.name }))
             put("quickButtons", JSONArray(p.quickButtons.map { it.name }))
         })
@@ -96,6 +102,10 @@ object StateCodec {
             fixedCycle = pj.optIntOrNull("fixedCycle"),
             declinedSuggestion = pj.optIntOrNull("declinedSuggestion"),
             startTab = enumOr(pj.optString("startTab"), StartTab.HOME),
+            companionMode = enumOr(pj.optString("companionMode"), CompanionMode.COACH),
+            characterId = if (pj.has("characterId") && !pj.isNull("characterId")) pj.getString("characterId") else null,
+            relationship = enumOr(pj.optString("relationship"), Relationship.LOVER),
+            nickname = pj.optString("nickname", ""),
             homeCards = pj.optJSONArray("homeCards")?.let { a -> enumList<HomeCard>(a) } ?: HomeCard.DEFAULT,
             quickButtons = pj.optJSONArray("quickButtons")?.let { a -> enumList<QuickInput>(a) } ?: QuickInput.DEFAULT,
         )

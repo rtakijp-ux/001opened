@@ -85,7 +85,7 @@ fun HomeScreen(
                 }
                 HomeCard.TODAY -> TodayCard(state, steps, onEdit = { onEdit(today) })
                 HomeCard.WEIGHT -> WeightCard(state, onOpenSettings)
-                HomeCard.TIP -> ModeTipCard(profile.mode)
+                HomeCard.TIP -> CompanionCard(state, p, onOpenSettings)
             }
         }
         Hint(stringResource(R.string.disclaimer_short))
@@ -231,19 +231,5 @@ private fun WeightCard(state: AppState, onOpenSettings: () -> Unit) {
         } else {
             TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.set_goal)) }
         }
-    }
-}
-
-@Composable
-private fun ModeTipCard(mode: Mode) {
-    val res = when (mode) {
-        Mode.TTC -> R.string.tip_ttc
-        Mode.AVOID -> R.string.tip_avoid
-        Mode.PREGNANT -> R.string.tip_pregnant
-        Mode.POSTPARTUM -> R.string.tip_postpartum
-        Mode.NORMAL -> R.string.tip_normal
-    }
-    SectionCard(stringResource(R.string.tip_title), container = MaterialTheme.colorScheme.secondaryContainer) {
-        Text(stringResource(res))
     }
 }
