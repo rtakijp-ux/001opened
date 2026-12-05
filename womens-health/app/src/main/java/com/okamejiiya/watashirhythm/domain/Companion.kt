@@ -11,6 +11,19 @@ enum class Situation(val key: String) {
     WEIGHT_DOWN("weight_down"), WEIGHT_UP("weight_up"), LOGGED("logged"), MORNING("morning"), DAY("day"), NIGHT("night"),
 }
 
+/** Facial expression shown on the avatar. [key] is used in JSON tags like "[shy]" and in art file names. */
+enum class Emotion(val key: String) {
+    NEUTRAL("neutral"), SMILE("smile"), HAPPY("happy"), SHY("shy"), WORRIED("worried"),
+    TEARY("teary"), SLEEPY("sleepy"), SMUG("smug");
+
+    companion object {
+        fun of(key: String?): Emotion? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/** A line to show and the face to show it with. */
+data class Said(val text: String, val emotion: Emotion)
+
 data class CharacterDef(
     val id: String,
     val mode: CompanionMode,
@@ -24,6 +37,8 @@ data class CharacterDef(
     /** Harsh/possessive types; paused during a low-BMI goal and in TTC, pregnancy and postpartum. */
     val strong: Boolean,
     val lines: Map<String, List<String>>,
+    /** Per-character override of the face for a situation key, e.g. a tsundere looks SHY on "goal". */
+    val emotions: Map<String, Emotion> = emptyMap(),
 )
 
 object Companion {
@@ -49,6 +64,9 @@ object Companion {
                 adult = o.optBoolean("adult", false),
                 strong = o.optBoolean("strong", false),
                 lines = lines,
+                emotions = o.optJSONObject("emotions")?.let { eo ->
+                    eo.keys().asSequence().mapNotNull { k -> Emotion.of(eo.optString(k))?.let { k to it } }.toMap()
+                } ?: emptyMap(),
             )
         }
     }
@@ -113,6 +131,33 @@ object Companion {
         if (pool.isEmpty()) return ""
         return fill(pool[Math.floorMod(seed, pool.size)], nickname, fallbackName)
     }
+
+    /** Default face for each moment. */
+    fun emotionFor(s: Situation): Emotion = when (s) {
+        Situation.GOAL, Situation.WEIGHT_DOWN -> Emotion.HAPPY
+        Situation.COMEBACK -> Emotion.TEARY
+        Situation.PERIOD, Situation.PMS -> Emotion.WORRIED
+        Situation.WEIGHT_UP, Situation.MORNING, Situation.LOGGED, Situation.FERTILE_TTC -> Emotion.SMILE
+        Situation.NIGHT -> Emotion.SLEEPY
+        Situation.DAY -> Emotion.NEUTRAL
+    }
+
+    private val TAG = Regex("""^\[([a-z]+)]\s*""")
+
+    /**
+     * Like [line], but also decides the face: a leading "[shy]"-style tag on the line wins,
+     * then the character's own "emotions" map, then [emotionFor].
+     */
+    fun say(def: CharacterDef, s: Situation, rel: Relationship, seed: Int, nickname: String, fallbackName: String = "あなた"): Said {
+        val raw = line(def, s.key, rel, seed, nickname, fallbackName)
+        val m = TAG.find(raw)
+        val tagged = m?.let { Emotion.of(it.groupValues[1]) }
+        val text = if (m != null) raw.substring(m.range.last + 1) else raw
+        return Said(text, tagged ?: def.emotions[s.key] ?: emotionFor(s))
+    }
+
+    /** Removes a leading emotion tag from a line (for advice intro/outro). */
+    fun stripTag(text: String): String = TAG.find(text)?.let { text.substring(it.range.last + 1) } ?: text
 
     fun fill(text: String, nickname: String, fallbackName: String = "あなた"): String =
         text.replace("{name}", nickname.trim().ifBlank { fallbackName })

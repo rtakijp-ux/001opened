@@ -264,8 +264,12 @@
     <string name="relationship">関係</string>
     <string name="rel_lover">彼氏</string>
     <string name="rel_friend">友達</string>
-    <string name="nickname">呼んでほしい名前</string>
+    <string name="nickname">呼んでほしい名前（呼び名）</string>
     <string name="nickname_default">あなた</string>
+    <string name="nickname_set">%1$sに呼んでほしい名前を決める</string>
+    <string name="nickname_example">例: みき、みきちゃん</string>
+    <string name="nickname_hint">キャラがこの名前で呼びかけます。あとから設定でいつでも変えられます。</string>
+    <string name="onb_nickname">呼んでほしい名前（任意）</string>
     <string name="another_line">ほかの話</string>
     <string name="avatar_desc">%1$sのアバター</string>
     <string name="tip_period_iron">生理中は鉄が失われます。赤身の肉や魚、卵、大豆、青菜に多く、果物や野菜のビタミンCと一緒にとると吸収されやすくなります。</string>

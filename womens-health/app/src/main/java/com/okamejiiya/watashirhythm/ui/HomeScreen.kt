@@ -85,7 +85,7 @@ fun HomeScreen(
                 }
                 HomeCard.TODAY -> TodayCard(state, steps, onEdit = { onEdit(today) })
                 HomeCard.WEIGHT -> WeightCard(state, onOpenSettings)
-                HomeCard.TIP -> CompanionCard(state, p, onOpenSettings)
+                HomeCard.TIP -> CompanionCard(actions, state, p, onOpenSettings)
             }
         }
         Hint(stringResource(R.string.disclaimer_short))

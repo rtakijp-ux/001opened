@@ -80,4 +80,30 @@ class CompanionTest {
         assertEquals("Hi you", Companion.fill("Hi {name}", "  ", "you"))
         assertEquals("Hi Mia", Companion.fill("Hi {name}", " Mia ", "you"))
     }
+
+    @Test fun emotionTagOverrideAndDefault() {
+        val base = ja.first { it.id == "ren" }
+        val tagged = base.copy(lines = base.lines + ("day" to listOf("[shy]べ、別に。")))
+        val s1 = Companion.say(tagged, Situation.DAY, Relationship.LOVER, 0, "")
+        assertEquals("べ、別に。", s1.text)
+        assertEquals(Emotion.SHY, s1.emotion)
+        // ren's JSON makes "goal" a shy face
+        assertEquals(Emotion.SHY, Companion.say(base, Situation.GOAL, Relationship.LOVER, 0, "").emotion)
+        // no override → default for the moment
+        assertEquals(Emotion.WORRIED, Companion.say(base, Situation.PERIOD, Relationship.LOVER, 0, "").emotion)
+        assertEquals("お前のために", Companion.stripTag("[smug]お前のために"))
+    }
+
+    @Test fun emotionKeysInScriptsAreValid() {
+        for (name in listOf("ja.json", "en.json")) {
+            val arr = org.json.JSONObject(asset(name)).getJSONArray("characters")
+            for (i in 0 until arr.length()) {
+                val eo = arr.getJSONObject(i).optJSONObject("emotions") ?: continue
+                for (k in eo.keys()) {
+                    assertTrue("$name $k", Situation.entries.any { it.key == k })
+                    assertTrue("$name ${eo.getString(k)}", Emotion.of(eo.getString(k)) != null)
+                }
+            }
+        }
+    }
 }

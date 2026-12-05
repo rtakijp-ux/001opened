@@ -266,6 +266,10 @@
     <string name="rel_friend">Friend</string>
     <string name="nickname">What should they call you?</string>
     <string name="nickname_default">you</string>
+    <string name="nickname_set">Choose what %1$s calls you</string>
+    <string name="nickname_example">e.g. Mia, Mimi</string>
+    <string name="nickname_hint">The characters will call you this. You can change it any time in Settings.</string>
+    <string name="onb_nickname">What should we call you? (optional)</string>
     <string name="another_line">Say something else</string>
     <string name="avatar_desc">%1$s\'s picture</string>
     <string name="tip_period_iron">During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C (fruit, vegetables) helps your body absorb it.</string>

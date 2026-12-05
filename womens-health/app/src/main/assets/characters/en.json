@@ -58,7 +58,12 @@
      "I researched it myself. Trust me."
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "goal": "shy",
+    "weight_down": "smug",
+    "comeback": "shy"
+   }
   },
   {
    "id": "minato",
@@ -116,7 +121,11 @@
      "That's all. …Take care of yourself."
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "goal": "shy",
+    "day": "neutral"
+   }
   },
   {
    "id": "hinata",
@@ -175,7 +184,11 @@
      "Hope it helps!"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "smile",
+    "logged": "happy"
+   }
   },
   {
    "id": "saku",
@@ -232,7 +245,11 @@
      "What you do with it is up to you."
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "smug",
+    "night": "smug"
+   }
   },
   {
    "id": "leo",
@@ -289,7 +306,12 @@
      "Will you remember that for me?"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "morning": "smug",
+    "night": "smug",
+    "logged": "smug"
+   }
   },
   {
    "id": "yu",
@@ -347,7 +369,12 @@
      "Tell me how it goes?"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "logged": "happy",
+    "day": "smile",
+    "goal": "happy"
+   }
   },
   {
    "id": "elias",
@@ -404,7 +431,11 @@
      "I'd be glad if you remembered."
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "comeback": "teary",
+    "morning": "smile"
+   }
   },
   {
    "id": "aarav",
@@ -462,7 +493,11 @@
      "Data doesn't lie. Give it a try."
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "neutral",
+    "logged": "smile"
+   }
   },
   {
    "id": "rei",
@@ -519,7 +554,13 @@
      "That's all. Obey."
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "goal": "smug",
+    "logged": "smug",
+    "weight_down": "smug",
+    "day": "smug"
+   }
   },
   {
    "id": "tsukasa",
@@ -577,7 +618,11 @@
      "Don't forget to review."
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "logged": "smug",
+    "goal": "smug"
+   }
   },
   {
    "id": "kanade",
@@ -635,7 +680,11 @@
      "Take care of yourself, okay?"
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "comeback": "teary",
+    "day": "smile"
+   }
   },
   {
    "id": "marcus",
@@ -693,7 +742,11 @@
      "Trust me on this one!"
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "goal": "happy",
+    "comeback": "smug"
+   }
   },
   {
    "id": "haru",
@@ -751,7 +804,12 @@
      "Let's do our best together!"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "morning": "happy",
+    "logged": "happy",
+    "day": "happy"
+   }
   },
   {
    "id": "rion",
@@ -808,7 +866,11 @@
      "You being well makes me happiest."
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "comeback": "teary",
+    "goal": "teary"
+   }
   },
   {
    "id": "mao",
@@ -917,7 +979,10 @@
      "If anything worries you, please talk to a doctor."
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "smile"
+   }
   },
   {
    "id": "mochimaru",
@@ -972,7 +1037,11 @@
      "Don't overdo it, mochi~"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "happy",
+    "morning": "happy"
+   }
   }
  ]
 }

@@ -1,6 +1,12 @@
 package com.okamejiiya.watashirhythm.ui
 
+import android.annotation.SuppressLint
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.AlertDialog
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,10 +49,13 @@ import com.okamejiiya.watashirhythm.domain.CharacterDef
 import com.okamejiiya.watashirhythm.domain.Companion
 import com.okamejiiya.watashirhythm.domain.CompanionMode
 import com.okamejiiya.watashirhythm.domain.CyclePredictor
+import com.okamejiiya.watashirhythm.domain.Emotion
 import com.okamejiiya.watashirhythm.domain.Relationship
 import com.okamejiiya.watashirhythm.domain.minAgeOn
+import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.LocalTime
+import kotlin.random.Random
 
 /** Character scripts live in assets/characters/<lang>.json so they can be edited without touching code. */
 @Composable
@@ -83,13 +92,40 @@ fun avatarRes(id: String): Int = when (id) {
     else -> R.drawable.avatar_mao
 }
 
+/**
+ * Avatar with a facial expression. If real art exists as avatar_<id>_<emotion> (falling back to
+ * avatar_<id>_neutral) it is shown as is; otherwise the faceless placeholder body gets a drawn face.
+ * [alive] adds blinking and a soft cross-fade when the expression changes.
+ */
+@SuppressLint("DiscouragedApi")
 @Composable
-fun Avatar(def: CharacterDef, size: Dp, modifier: Modifier = Modifier) {
-    Image(
-        painterResource(avatarRes(def.id)),
-        contentDescription = stringResource(R.string.avatar_desc, def.name),
-        modifier = modifier.size(size).clip(CircleShape),
-    )
+fun Avatar(def: CharacterDef, size: Dp, modifier: Modifier = Modifier, emotion: Emotion = Emotion.NEUTRAL, alive: Boolean = false) {
+    val ctx = LocalContext.current
+    val desc = stringResource(R.string.avatar_desc, def.name)
+    val art = remember(def.id, emotion) {
+        listOf(emotion.key, Emotion.NEUTRAL.key).firstNotNullOfOrNull { e ->
+            ctx.resources.getIdentifier("avatar_${def.id}_$e", "drawable", ctx.packageName).takeIf { it != 0 }
+        }
+    }
+    var blink by remember { mutableStateOf(false) }
+    if (alive) {
+        LaunchedEffect(def.id) {
+            while (true) {
+                delay(Random.nextLong(2500, 5500))
+                blink = true; delay(140); blink = false
+            }
+        }
+    }
+    Crossfade(targetState = art to emotion, label = "face", modifier = modifier.size(size).clip(CircleShape)) { (res, e) ->
+        Box(Modifier.size(size)) {
+            if (res != null) {
+                Image(painterResource(res), contentDescription = desc, modifier = Modifier.matchParentSize())
+            } else {
+                Image(painterResource(avatarRes(def.id)), contentDescription = desc, modifier = Modifier.matchParentSize())
+                Canvas(Modifier.matchParentSize()) { drawFace(e, blink, mascot = def.id == "mochimaru") }
+            }
+        }
+    }
 }
 
 private fun tipRes(t: Companion.Tip): Int = when (t) {
@@ -110,7 +146,7 @@ private fun lowGoal(state: AppState) = BodyMath.isLowGoal(state.profile.goalWeig
 
 /** Home card: the chosen character reacts to today, then passes on one researched tip in their own voice. */
 @Composable
-fun CompanionCard(state: AppState, p: CyclePredictor.Prediction, onOpenSettings: () -> Unit) {
+fun CompanionCard(actions: Actions, state: AppState, p: CyclePredictor.Prediction, onOpenSettings: () -> Unit) {
     val all = rememberCharacters()
     val profile = state.profile
     val (def, blocked) = Companion.active(all, profile, ageNow(state), lowGoal(state))
@@ -120,15 +156,17 @@ fun CompanionCard(state: AppState, p: CyclePredictor.Prediction, onOpenSettings:
     val situation = Companion.situation(state, p, LocalTime.now().hour)
     val you = stringResource(R.string.nickname_default)
     val rel = if (def.mode == CompanionMode.OTOME) profile.relationship else Relationship.FRIEND
-    val say = Companion.line(def, situation.key, rel, seed, profile.nickname, you)
-    val intro = Companion.line(def, "advice_intro", rel, seed / 3, profile.nickname, you)
-    val outro = Companion.line(def, "advice_outro", rel, seed / 5, profile.nickname, you)
+    val said = Companion.say(def, situation, rel, seed, profile.nickname, you)
+    val say = said.text
+    val intro = Companion.stripTag(Companion.line(def, "advice_intro", rel, seed / 3, profile.nickname, you))
+    val outro = Companion.stripTag(Companion.line(def, "advice_outro", rel, seed / 5, profile.nickname, you))
+    var askName by rememberSaveable { mutableStateOf(false) }
     val tip = stringResource(tipRes(Companion.tip(situation, profile.mode)))
     val accent = Color(def.color)
 
     SectionCard(container = MaterialTheme.colorScheme.secondaryContainer) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Avatar(def, 64.dp)
+            Avatar(def, 84.dp, emotion = said.emotion, alive = true)
             Column(Modifier.weight(1f)) {
                 Text(def.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = accent)
                 Text(def.type, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -150,12 +188,43 @@ fun CompanionCard(state: AppState, p: CyclePredictor.Prediction, onOpenSettings:
                 ),
             )
         }
+        if (profile.nickname.isBlank()) {
+            TextButton(onClick = { askName = true }) { Text(stringResource(R.string.nickname_set, def.name)) }
+        }
         Row {
             TextButton(onClick = { seed++ }) { Text(stringResource(R.string.another_line)) }
             TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.companion_change)) }
         }
     }
+    if (askName) NicknameDialog(actions, profile.nickname, onDone = { askName = false })
 }
+
+/** Small dialog to set what the characters call you (also editable in Settings). */
+@Composable
+fun NicknameDialog(actions: Actions, current: String, onDone: () -> Unit) {
+    var text by rememberSaveable { mutableStateOf(current) }
+    AlertDialog(
+        onDismissRequest = onDone,
+        title = { Text(stringResource(R.string.nickname)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = text, onValueChange = { text = it.take(NICK_MAX) }, singleLine = true,
+                    placeholder = { Text(stringResource(R.string.nickname_example)) }, modifier = Modifier.fillMaxWidth(),
+                )
+                Hint(stringResource(R.string.nickname_hint))
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { actions.update { it.copy(profile = it.profile.copy(nickname = text.trim())) }; onDone() }) {
+                Text(stringResource(R.string.save))
+            }
+        },
+        dismissButton = { TextButton(onClick = onDone) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+const val NICK_MAX = 12
 
 @Composable
 private fun Bubble(text: String) {
@@ -175,6 +244,18 @@ fun CompanionSection(actions: Actions, state: AppState) {
 
     SectionCard(stringResource(R.string.companion_title)) {
         Hint(stringResource(R.string.companion_desc))
+        OutlinedTextField(
+            value = nick,
+            onValueChange = { v ->
+                nick = v.take(NICK_MAX)
+                actions.update { it.copy(profile = it.profile.copy(nickname = nick.trim())) }
+            },
+            label = { Text(stringResource(R.string.nickname)) },
+            placeholder = { Text(stringResource(R.string.nickname_example)) },
+            supportingText = { Text(stringResource(R.string.nickname_hint)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
         listOf(CompanionMode.COACH to R.string.companion_coach, CompanionMode.OTOME to R.string.companion_otome).forEach { (m, res) ->
             Row(
                 Modifier.fillMaxWidth().clickable { selectMode(actions, m) },
@@ -199,7 +280,7 @@ fun CompanionSection(actions: Actions, state: AppState) {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 RadioButton(selected = selected, enabled = selectable, onClick = { actions.update { it.copy(profile = it.profile.copy(characterId = c.id)) } })
-                Avatar(c, 44.dp)
+                Avatar(c, 52.dp, emotion = if (selected) Emotion.SMILE else Emotion.NEUTRAL)
                 Column(Modifier.weight(1f)) {
                     Text(c.name, fontWeight = FontWeight.SemiBold)
                     Text(c.type, style = MaterialTheme.typography.bodySmall)
@@ -220,17 +301,6 @@ fun CompanionSection(actions: Actions, state: AppState) {
                 allowNone = false,
             )
         }
-        OutlinedTextField(
-            value = nick,
-            onValueChange = { v ->
-                nick = v.take(12)
-                actions.update { it.copy(profile = it.profile.copy(nickname = nick.trim())) }
-            },
-            label = { Text(stringResource(R.string.nickname)) },
-            placeholder = { Text(stringResource(R.string.nickname_default)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
         Hint(stringResource(R.string.companion_guard))
     }
 }

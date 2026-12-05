@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder avatar for "saku". Replace with avatar_saku.png/.webp (same name, delete this file) to use real art. -->
+<!-- Placeholder body for "saku" (no face: the app draws the expression on top). For real art, add avatar_saku_neutral.png (+ optional _smile/_happy/_shy/_worried/_teary/_sleepy/_smug). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="96dp" android:height="96dp" android:viewportWidth="100" android:viewportHeight="100">
     <path android:fillColor="#D2CFDB" android:pathData="M50,0 A50,50 0 1,1 49.99,0 Z"/>
@@ -8,6 +8,4 @@
     <path android:fillColor="#E6C3A5" android:pathData="M43,60 L57,60 L57,74 C54,77 46,77 43,74 Z"/>
     <path android:fillColor="#E6C3A5" android:pathData="M50,22 C62,22 70,32 70,44 C70,58 61,66 50,66 C39,66 30,58 30,44 C30,32 38,22 50,22 Z"/>
     <path android:fillColor="#121018" android:pathData="M30,44 C30,26 42,18 50,18 C58,18 70,26 70,44 C66,36 60,32 50,32 C40,32 34,36 30,44 Z"/>
-    <path android:fillColor="#2A1E1A" android:pathData="M42,46 m-2.4,0 a2.4,2.8 0 1,0 4.8,0 a2.4,2.8 0 1,0 -4.8,0 M58,46 m-2.4,0 a2.4,2.8 0 1,0 4.8,0 a2.4,2.8 0 1,0 -4.8,0"/>
-    <path android:strokeColor="#9C5A4A" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M45,56 Q50,59 55,56"/>
 </vector>

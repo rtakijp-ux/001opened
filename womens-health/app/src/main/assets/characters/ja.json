@@ -58,7 +58,12 @@
      "俺が調べたんだ。信じとけ。"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "goal": "shy",
+    "weight_down": "smug",
+    "comeback": "shy"
+   }
   },
   {
    "id": "minato",
@@ -116,7 +121,11 @@
      "それだけ。…体、大事にして。"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "goal": "shy",
+    "day": "neutral"
+   }
   },
   {
    "id": "hinata",
@@ -175,7 +184,11 @@
      "役に立ったら嬉しいな！"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "smile",
+    "logged": "happy"
+   }
   },
   {
    "id": "saku",
@@ -232,7 +245,11 @@
      "使うかどうかは、君次第。"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "smug",
+    "night": "smug"
+   }
   },
   {
    "id": "leo",
@@ -289,7 +306,12 @@
      "覚えておいてくれる？"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "morning": "smug",
+    "night": "smug",
+    "logged": "smug"
+   }
   },
   {
    "id": "yu",
@@ -347,7 +369,12 @@
      "やってみたら教えてね？"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "logged": "happy",
+    "day": "smile",
+    "goal": "happy"
+   }
   },
   {
    "id": "elias",
@@ -404,7 +431,11 @@
      "覚えていてくれたら、うれしい。"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "comeback": "teary",
+    "morning": "smile"
+   }
   },
   {
    "id": "aarav",
@@ -462,7 +493,11 @@
      "データは嘘をつかない。試してみて。"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "neutral",
+    "logged": "smile"
+   }
   },
   {
    "id": "rei",
@@ -519,7 +554,13 @@
      "以上だ。従え。"
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "goal": "smug",
+    "logged": "smug",
+    "weight_down": "smug",
+    "day": "smug"
+   }
   },
   {
    "id": "tsukasa",
@@ -577,7 +618,11 @@
      "復習も忘れずに。"
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "logged": "smug",
+    "goal": "smug"
+   }
   },
   {
    "id": "kanade",
@@ -635,7 +680,11 @@
      "ちゃんと守ってね。"
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "comeback": "teary",
+    "day": "smile"
+   }
   },
   {
    "id": "marcus",
@@ -693,7 +742,11 @@
      "俺が言うんだから間違いねえ！"
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "goal": "happy",
+    "comeback": "smug"
+   }
   },
   {
    "id": "haru",
@@ -751,7 +804,12 @@
      "いっしょにがんばりましょう！"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "morning": "happy",
+    "logged": "happy",
+    "day": "happy"
+   }
   },
   {
    "id": "rion",
@@ -808,7 +866,11 @@
      "{name}が元気でいてくれるのが、一番うれしい。"
     ]
    },
-   "strong": true
+   "strong": true,
+   "emotions": {
+    "comeback": "teary",
+    "goal": "teary"
+   }
   },
   {
    "id": "mao",
@@ -917,7 +979,10 @@
      "気になることがあれば医療機関でご相談を。"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "smile"
+   }
   },
   {
    "id": "mochimaru",
@@ -972,7 +1037,11 @@
      "むりしないでもち〜"
     ]
    },
-   "strong": false
+   "strong": false,
+   "emotions": {
+    "day": "happy",
+    "morning": "happy"
+   }
   }
  ]
 }

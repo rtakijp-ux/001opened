@@ -15,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -41,6 +42,7 @@ import java.time.LocalDate
 fun OnboardingScreen(actions: Actions) {
     var step by rememberSaveable { mutableIntStateOf(0) }
     var birthYear by rememberSaveable { mutableStateOf("") }
+    var nickname by rememberSaveable { mutableStateOf("") }
     var lastStart by rememberSaveable { mutableStateOf<Long?>(null) }
     var knowsCycle by rememberSaveable { mutableStateOf(false) }
     var cycle by rememberSaveable { mutableIntStateOf(28) }
@@ -66,7 +68,7 @@ fun OnboardingScreen(actions: Actions) {
             val tp = s.profile.typicalPeriod
             var next = s.copy(
                 profile = s.profile.copy(
-                    onboarded = true, birthYear = by, typicalCycle = if (knowsCycle) cycle else null, mainGoal = goal,
+                    onboarded = true, birthYear = by, nickname = nickname.trim(), typicalCycle = if (knowsCycle) cycle else null, mainGoal = goal,
                     mode = mode, modeSince = today, heightCm = h,
                     goalWeightKg = gw, lowGoalConsentAt = if (gw != null && BodyMath.isLowGoal(gw, h)) consentAt else null,
                 ),
@@ -91,6 +93,13 @@ fun OnboardingScreen(actions: Actions) {
                 }
                 NumberField(birthYear, { birthYear = it.filter(Char::isDigit).take(4) }, stringResource(R.string.birth_year), modifier = Modifier.fillMaxWidth())
                 if (tooYoung) Text(stringResource(R.string.onb_too_young), color = MaterialTheme.colorScheme.error)
+                OutlinedTextField(
+                    value = nickname, onValueChange = { nickname = it.take(NICK_MAX) }, singleLine = true,
+                    label = { Text(stringResource(R.string.onb_nickname)) },
+                    placeholder = { Text(stringResource(R.string.nickname_example)) },
+                    supportingText = { Text(stringResource(R.string.nickname_hint)) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
                 Button(onClick = { step = 1 }, enabled = by != null && !tooYoung, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.next)) }
             }
             1 -> {
