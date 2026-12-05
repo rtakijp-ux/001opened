@@ -5,6 +5,7 @@
 | フォルダ | アプリ | 配布（デバッグAPK） |
 |---|---|---|
 | `android-camera/` | BlackCam（黒画面ビデオカメラ） | Release `android-camera-latest` |
+| `womens-health/` | わたしリズム（生理・妊活・ダイエットの女性ヘルスアプリ） | Release `womens-health-latest` |
 
 ## 共通の作り方
 - Kotlin＋Android Gradle Plugin 8.13.0、Gradle 8.14.3、JDK 17、compileSdk/targetSdk 36。

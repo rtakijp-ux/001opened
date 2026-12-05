@@ -1,0 +1,131 @@
+package com.okamejiiya.watashirhythm.data
+
+import com.okamejiiya.watashirhythm.domain.AppState
+import com.okamejiiya.watashirhythm.domain.DayLog
+import com.okamejiiya.watashirhythm.domain.Flow
+import com.okamejiiya.watashirhythm.domain.LhResult
+import com.okamejiiya.watashirhythm.domain.MainGoal
+import com.okamejiiya.watashirhythm.domain.Mode
+import com.okamejiiya.watashirhythm.domain.Mucus
+import com.okamejiiya.watashirhythm.domain.Period
+import com.okamejiiya.watashirhythm.domain.Profile
+import com.okamejiiya.watashirhythm.domain.SexLog
+import com.okamejiiya.watashirhythm.domain.Symptom
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** JSON form of the whole app state. Unknown enum names fall back to defaults so old/new versions can read each other. */
+object StateCodec {
+    private const val APP = "watashirhythm"
+    private const val VERSION = 1
+
+    fun encode(s: AppState): String {
+        val root = JSONObject()
+        root.put("app", APP)
+        root.put("v", VERSION)
+        val p = s.profile
+        root.put("profile", JSONObject().apply {
+            put("onboarded", p.onboarded)
+            putOpt("birthYear", p.birthYear)
+            putOpt("heightCm", p.heightCm)
+            putOpt("typicalCycle", p.typicalCycle)
+            put("typicalPeriod", p.typicalPeriod)
+            put("mainGoal", p.mainGoal.name)
+            put("mode", p.mode.name)
+            putOpt("modeSince", p.modeSince)
+            putOpt("dueDateOverride", p.dueDateOverride)
+            putOpt("goalWeightKg", p.goalWeightKg)
+            putOpt("lowGoalConsentAt", p.lowGoalConsentAt)
+            put("appLock", p.appLock)
+            put("healthConnect", p.healthConnect)
+            putOpt("lastHealthSync", p.lastHealthSync)
+        })
+        root.put("periods", JSONArray().apply {
+            s.periods.forEach { put(JSONObject().put("s", it.start).putOpt("e", it.end)) }
+        })
+        root.put("logs", JSONArray().apply {
+            s.logs.values.sortedBy { it.day }.forEach { l ->
+                put(JSONObject().apply {
+                    put("d", l.day)
+                    if (l.flow != Flow.NONE) put("flow", l.flow.name)
+                    putOpt("bbt", l.bbtC)
+                    if (l.bbtDisturbed) put("bbtX", true)
+                    if (l.mucus != Mucus.NONE) put("mucus", l.mucus.name)
+                    if (l.lh != LhResult.NONE) put("lh", l.lh.name)
+                    if (l.sex != SexLog.NONE) put("sex", l.sex.name)
+                    if (l.symptoms.isNotEmpty()) put("sym", JSONArray(l.symptoms.map { it.name }.sorted()))
+                    putOpt("mood", l.mood)
+                    putOpt("w", l.weightKg)
+                    putOpt("fat", l.bodyFatPct)
+                    putOpt("pill", l.pillTaken)
+                    putOpt("preg", l.pregnancyTest)
+                    if (l.note.isNotBlank()) put("note", l.note)
+                })
+            }
+        })
+        return root.toString()
+    }
+
+    fun decode(text: String): AppState {
+        val root = JSONObject(text)
+        require(root.optString("app") == APP) { "not a WatashiRhythm file" }
+        val pj = root.optJSONObject("profile") ?: JSONObject()
+        val profile = Profile(
+            onboarded = pj.optBoolean("onboarded", false),
+            birthYear = pj.optIntOrNull("birthYear"),
+            heightCm = pj.optDoubleOrNull("heightCm"),
+            typicalCycle = pj.optIntOrNull("typicalCycle"),
+            typicalPeriod = pj.optInt("typicalPeriod", 5),
+            mainGoal = enumOr(pj.optString("mainGoal"), MainGoal.HEALTH),
+            mode = enumOr(pj.optString("mode"), Mode.NORMAL),
+            modeSince = pj.optLongOrNull("modeSince"),
+            dueDateOverride = pj.optLongOrNull("dueDateOverride"),
+            goalWeightKg = pj.optDoubleOrNull("goalWeightKg"),
+            lowGoalConsentAt = pj.optLongOrNull("lowGoalConsentAt"),
+            appLock = pj.optBoolean("appLock", false),
+            healthConnect = pj.optBoolean("healthConnect", false),
+            lastHealthSync = pj.optLongOrNull("lastHealthSync"),
+        )
+        val periods = buildList {
+            val arr = root.optJSONArray("periods") ?: JSONArray()
+            for (i in 0 until arr.length()) {
+                val o = arr.getJSONObject(i)
+                add(Period(o.getLong("s"), o.optLongOrNull("e")))
+            }
+        }
+        val logs = buildMap {
+            val arr = root.optJSONArray("logs") ?: JSONArray()
+            for (i in 0 until arr.length()) {
+                val o = arr.getJSONObject(i)
+                val sym = o.optJSONArray("sym")?.let { a ->
+                    (0 until a.length()).mapNotNull { runCatching { Symptom.valueOf(a.getString(it)) }.getOrNull() }.toSet()
+                } ?: emptySet()
+                val l = DayLog(
+                    day = o.getLong("d"),
+                    flow = enumOr(o.optString("flow"), Flow.NONE),
+                    bbtC = o.optDoubleOrNull("bbt"),
+                    bbtDisturbed = o.optBoolean("bbtX", false),
+                    mucus = enumOr(o.optString("mucus"), Mucus.NONE),
+                    lh = enumOr(o.optString("lh"), LhResult.NONE),
+                    sex = enumOr(o.optString("sex"), SexLog.NONE),
+                    symptoms = sym,
+                    mood = o.optIntOrNull("mood"),
+                    weightKg = o.optDoubleOrNull("w"),
+                    bodyFatPct = o.optDoubleOrNull("fat"),
+                    pillTaken = if (o.has("pill")) o.getBoolean("pill") else null,
+                    pregnancyTest = if (o.has("preg")) o.getBoolean("preg") else null,
+                    note = o.optString("note", ""),
+                )
+                put(l.day, l)
+            }
+        }
+        return AppState(profile, periods.sortedBy { it.start }, logs)
+    }
+
+    private inline fun <reified E : Enum<E>> enumOr(name: String?, fallback: E): E =
+        if (name.isNullOrEmpty()) fallback else runCatching { enumValueOf<E>(name) }.getOrDefault(fallback)
+
+    private fun JSONObject.optIntOrNull(k: String): Int? = if (has(k) && !isNull(k)) getInt(k) else null
+    private fun JSONObject.optLongOrNull(k: String): Long? = if (has(k) && !isNull(k)) getLong(k) else null
+    private fun JSONObject.optDoubleOrNull(k: String): Double? = if (has(k) && !isNull(k)) getDouble(k) else null
+}

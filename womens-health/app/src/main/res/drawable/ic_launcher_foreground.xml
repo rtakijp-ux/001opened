@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A crescent moon (cycle) holding a small heart. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,30 A24,24 0 1,0 78,66 A19,19 0 1,1 60,30 z" />
+    <path
+        android:fillColor="#FFD27A"
+        android:pathData="M64,50 C64,46 69,45 70.5,48.5 C72,45 77,46 77,50 C77,54 70.5,58 70.5,58 C70.5,58 64,54 64,50 z" />
+</vector>
