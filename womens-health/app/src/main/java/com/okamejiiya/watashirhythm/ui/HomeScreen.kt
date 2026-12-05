@@ -10,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,8 +28,8 @@ import com.okamejiiya.watashirhythm.domain.BodyMath
 import com.okamejiiya.watashirhythm.domain.CyclePredictor
 import com.okamejiiya.watashirhythm.domain.CyclePredictor.Notice
 import com.okamejiiya.watashirhythm.domain.CyclePredictor.Phase
+import com.okamejiiya.watashirhythm.domain.HomeCard
 import com.okamejiiya.watashirhythm.domain.Mode
-import com.okamejiiya.watashirhythm.domain.PeriodOps
 import com.okamejiiya.watashirhythm.domain.PregnancyMath
 import kotlin.math.abs
 
@@ -46,7 +45,6 @@ fun HomeScreen(
 ) {
     val today = todayEpochDay()
     val profile = state.profile
-    var askStartDate by rememberSaveable { mutableStateOf(false) }
     var reconfirm by rememberSaveable { mutableStateOf(false) }
 
     Column(
@@ -55,29 +53,21 @@ fun HomeScreen(
     ) {
         Text(Fmt.mdw(today), style = MaterialTheme.typography.titleLarge)
 
-        when (profile.mode) {
-            Mode.PREGNANT -> PregnancyCard(state, p)
-            Mode.POSTPARTUM -> SectionCard(stringResource(R.string.mode_postpartum)) { Text(stringResource(R.string.postpartum_body)) }
-            else -> CycleCard(state, p)
-        }
-
-        // Period buttons (spec 2.1: one tap)
-        if (profile.mode != Mode.PREGNANT) {
-            val ongoing = PeriodOps.ongoing(state.periods, profile.typicalPeriod, today)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (ongoing == null) {
-                    Button(onClick = { actions.periodStarted(today) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.period_started)) }
-                    OutlinedButton(onClick = { askStartDate = true }) { Text(stringResource(R.string.other_day)) }
-                } else {
-                    Button(onClick = { actions.periodEnded(today) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.period_ended)) }
-                    OutlinedButton(onClick = { actions.periodEnded(today - 1) }) { Text(stringResource(R.string.ended_yesterday)) }
+        // Fixed cycle: propose (never apply) a new length when the records disagree.
+        CyclePredictor.fixedCycleSuggestion(profile, p)?.let { proposal ->
+            SectionCard(container = MaterialTheme.colorScheme.tertiaryContainer) {
+                Text(stringResource(R.string.fixed_suggest, Fmt.one(p.observedMean ?: proposal.toDouble()), profile.fixedCycle ?: 0, proposal))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { actions.update { it.copy(profile = it.profile.copy(fixedCycle = proposal, declinedSuggestion = null)) } }) {
+                        Text(stringResource(R.string.fixed_accept, proposal))
+                    }
+                    TextButton(onClick = { actions.update { it.copy(profile = it.profile.copy(declinedSuggestion = proposal)) } }) {
+                        Text(stringResource(R.string.fixed_keep))
+                    }
                 }
             }
         }
 
-        TodayCard(state, steps, onEdit = { onEdit(today) })
-
-        WeightCard(state, onOpenSettings)
         if (BodyMath.isLowGoal(profile.goalWeightKg, profile.heightCm) && BodyMath.consentExpired(profile.lowGoalConsentAt, System.currentTimeMillis())) {
             SectionCard(container = MaterialTheme.colorScheme.errorContainer) {
                 Text(stringResource(R.string.consent_again))
@@ -85,13 +75,22 @@ fun HomeScreen(
             }
         }
 
-        ModeTipCard(profile.mode)
+        profile.homeCards.forEach { card ->
+            when (card) {
+                HomeCard.QUICK -> QuickInputCard(actions, state, onFull = { onEdit(today) })
+                HomeCard.CYCLE -> when (profile.mode) {
+                    Mode.PREGNANT -> PregnancyCard(state, p)
+                    Mode.POSTPARTUM -> SectionCard(stringResource(R.string.mode_postpartum)) { Text(stringResource(R.string.postpartum_body)) }
+                    else -> CycleCard(state, p)
+                }
+                HomeCard.TODAY -> TodayCard(state, steps, onEdit = { onEdit(today) })
+                HomeCard.WEIGHT -> WeightCard(state, onOpenSettings)
+                HomeCard.TIP -> ModeTipCard(profile.mode)
+            }
+        }
         Hint(stringResource(R.string.disclaimer_short))
     }
 
-    if (askStartDate) {
-        DatePickDialog(today, today, onPick = { actions.periodStarted(it); askStartDate = false }, onDismiss = { askStartDate = false })
-    }
     if (reconfirm) {
         LowGoalConsentDialog(
             onConfirm = { actions.update { it.copy(profile = it.profile.copy(lowGoalConsentAt = System.currentTimeMillis())) }; reconfirm = false },
@@ -135,6 +134,7 @@ private fun CycleCard(state: AppState, p: CyclePredictor.Prediction) {
             }
         }
         if (p.ovulationConfirmed && p.ovulation != null) Hint(stringResource(R.string.ovulation_confirmed, Fmt.md(p.ovulation)))
+        else if (p.fixed) Hint(stringResource(R.string.fixed_in_use, p.meanCycle.toInt()))
         else Hint(stringResource(if (p.cyclesUsed < 3) R.string.learning_early else R.string.learning_ok))
         CyclePredictor.lastError(state)?.takeIf { p.cycleDay != null && p.cycleDay <= 10 && it != 0 }?.let { err ->
             Hint(

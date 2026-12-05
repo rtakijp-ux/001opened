@@ -56,6 +56,10 @@ object CyclePredictor {
         val peakEnd: Long?,
         val phase: Phase?,
         val meanCycle: Double,
+        /** Average of the user's own recent cycles only (no prior), null until there is at least one. */
+        val observedMean: Double?,
+        /** True when the user fixed the cycle length; predictions then use it as is. */
+        val fixed: Boolean,
         val cycleSd: Double,
         val lutealMean: Double,
         val lutealLearned: Int,
@@ -117,7 +121,11 @@ object CyclePredictor {
             val w = 1.0 + i // oldest 1, newest n
             wSum += w; xSum += w * c.length
         }
-        val mean = xSum / wSum
+        val learnedMean = xSum / wSum
+        val observedMean = if (usable.isEmpty()) null else
+            usable.mapIndexed { i, c -> (1.0 + i) * c.length }.sum() / usable.indices.sumOf { 1.0 + it }
+        val fixed = p.fixedCycle
+        val mean = fixed?.toDouble() ?: learnedMean
         val sd = if (usable.size >= 3) {
             val m = usable.map { it.length }.average()
             sqrt(usable.sumOf { (it.length - m) * (it.length - m) } / (usable.size - 1))
@@ -133,7 +141,7 @@ object CyclePredictor {
         val notices = mutableSetOf<Notice>()
         if (current == null) {
             return Prediction(today, null, null, null, 5, null, false, null, null, null, null, null,
-                mean, sd, luteal, luteals.size, usable.size, history, notices, emptyList())
+                mean, observedMean, fixed != null, sd, luteal, luteals.size, usable.size, history, notices, emptyList())
         }
         val cycleStart = current.start
         val cycleDay = (today - cycleStart).toInt() + 1
@@ -150,7 +158,7 @@ object CyclePredictor {
         val nextPeriod: Long
         val range: Int
         val ovulation: Long
-        if (confirmedOv != null && confirmedOv >= cycleStart) {
+        if (fixed == null && confirmedOv != null && confirmedOv >= cycleStart) {
             nextPeriod = confirmedOv + luteal.roundToInt()
             range = if (luteals.size >= 2) 2 else 3
             ovulation = confirmedOv
@@ -160,7 +168,11 @@ object CyclePredictor {
             // Egg-white mucus means ovulation is near: if seen recently, move the estimate to the day after.
             val mucusDay = (maxOf(cycleStart, today - 2)..today).lastOrNull { state.logs[it]?.mucus == Mucus.EGG_WHITE }
             val estimate = nextPeriod - luteal.roundToInt()
-            ovulation = if (mucusDay != null && mucusDay + 1 < estimate) mucusDay + 1 else estimate
+            ovulation = when {
+                confirmedOv != null && confirmedOv >= cycleStart -> confirmedOv
+                mucusDay != null && mucusDay + 1 < estimate -> mucusDay + 1
+                else -> estimate
+            }
         }
         // Widen the fertile window by the uncertainty when ovulation is not confirmed.
         val widen = if (confirmedOv != null) 0 else range
@@ -192,7 +204,7 @@ object CyclePredictor {
 
         val future = (1..6).map { cycleStart + (mean * it).roundToInt() }.let { list ->
             // When ovulation is confirmed the first one moves; later ones keep the average spacing from it.
-            if (confirmedOv != null) list.mapIndexed { i, d -> if (i == 0) nextPeriod else nextPeriod + (d - list[0]) } else list
+            if (fixed == null && confirmedOv != null) list.mapIndexed { i, d -> if (i == 0) nextPeriod else nextPeriod + (d - list[0]) } else list
         }
 
         return Prediction(
@@ -209,6 +221,8 @@ object CyclePredictor {
             peakEnd = ovulation,
             phase = phase,
             meanCycle = mean,
+            observedMean = observedMean,
+            fixed = fixed != null,
             cycleSd = sd,
             lutealMean = luteal,
             lutealLearned = luteals.size,
@@ -217,6 +231,19 @@ object CyclePredictor {
             notices = notices,
             futurePeriods = future,
         )
+    }
+
+    /**
+     * With a fixed cycle, proposes a new length when at least three recent cycles average 2+ days away from it.
+     * Never changes anything by itself; a declined value is not proposed again.
+     */
+    fun fixedCycleSuggestion(profile: Profile, p: Prediction): Int? {
+        val fixed = profile.fixedCycle ?: return null
+        val observed = p.observedMean ?: return null
+        if (p.cyclesUsed < 3) return null
+        val proposal = observed.roundToInt()
+        if (abs(proposal - fixed) < 2 || proposal == profile.declinedSuggestion) return null
+        return proposal
     }
 
     /** How far off the last prediction was, for "your period came N days earlier than predicted" feedback. */

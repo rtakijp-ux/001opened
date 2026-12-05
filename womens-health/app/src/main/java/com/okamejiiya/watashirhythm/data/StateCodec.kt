@@ -3,6 +3,9 @@ package com.okamejiiya.watashirhythm.data
 import com.okamejiiya.watashirhythm.domain.AppState
 import com.okamejiiya.watashirhythm.domain.DayLog
 import com.okamejiiya.watashirhythm.domain.Flow
+import com.okamejiiya.watashirhythm.domain.HomeCard
+import com.okamejiiya.watashirhythm.domain.QuickInput
+import com.okamejiiya.watashirhythm.domain.StartTab
 import com.okamejiiya.watashirhythm.domain.LhResult
 import com.okamejiiya.watashirhythm.domain.MainGoal
 import com.okamejiiya.watashirhythm.domain.Mode
@@ -39,6 +42,11 @@ object StateCodec {
             put("appLock", p.appLock)
             put("healthConnect", p.healthConnect)
             putOpt("lastHealthSync", p.lastHealthSync)
+            putOpt("fixedCycle", p.fixedCycle)
+            putOpt("declinedSuggestion", p.declinedSuggestion)
+            put("startTab", p.startTab.name)
+            put("homeCards", JSONArray(p.homeCards.map { it.name }))
+            put("quickButtons", JSONArray(p.quickButtons.map { it.name }))
         })
         root.put("periods", JSONArray().apply {
             s.periods.forEach { put(JSONObject().put("s", it.start).putOpt("e", it.end)) }
@@ -85,6 +93,11 @@ object StateCodec {
             appLock = pj.optBoolean("appLock", false),
             healthConnect = pj.optBoolean("healthConnect", false),
             lastHealthSync = pj.optLongOrNull("lastHealthSync"),
+            fixedCycle = pj.optIntOrNull("fixedCycle"),
+            declinedSuggestion = pj.optIntOrNull("declinedSuggestion"),
+            startTab = enumOr(pj.optString("startTab"), StartTab.HOME),
+            homeCards = pj.optJSONArray("homeCards")?.let { a -> enumList<HomeCard>(a) } ?: HomeCard.DEFAULT,
+            quickButtons = pj.optJSONArray("quickButtons")?.let { a -> enumList<QuickInput>(a) } ?: QuickInput.DEFAULT,
         )
         val periods = buildList {
             val arr = root.optJSONArray("periods") ?: JSONArray()
@@ -124,6 +137,9 @@ object StateCodec {
 
     private inline fun <reified E : Enum<E>> enumOr(name: String?, fallback: E): E =
         if (name.isNullOrEmpty()) fallback else runCatching { enumValueOf<E>(name) }.getOrDefault(fallback)
+
+    private inline fun <reified E : Enum<E>> enumList(a: JSONArray): List<E> =
+        (0 until a.length()).mapNotNull { runCatching { enumValueOf<E>(a.getString(it)) }.getOrNull() }.distinct()
 
     private fun JSONObject.optIntOrNull(k: String): Int? = if (has(k) && !isNull(k)) getInt(k) else null
     private fun JSONObject.optLongOrNull(k: String): Long? = if (has(k) && !isNull(k)) getLong(k) else null

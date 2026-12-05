@@ -100,7 +100,7 @@ fun App(actions: Actions) {
         OnboardingScreen(actions)
         return
     }
-    var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
+    var tab by rememberSaveable { mutableStateOf(Tab.valueOf(state.profile.startTab.name)) }
     var settings by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
     var steps by rememberSaveable { mutableStateOf<Long?>(null) }

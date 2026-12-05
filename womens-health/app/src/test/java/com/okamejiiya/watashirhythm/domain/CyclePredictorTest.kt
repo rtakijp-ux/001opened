@@ -111,4 +111,26 @@ class CyclePredictorTest {
         val starts = (0..4).map { it * 30L } + 146 // expected 150, came at 146
         assertEquals(-4, CyclePredictor.lastError(state(starts)))
     }
+
+    @Test fun fixedCycleIsUsedAsIsAndChangeIsOnlyProposed() {
+        val starts = (0..4).map { it * 33L } // she actually runs 33-day cycles
+        val base = state(starts)
+        val fixedState = base.copy(profile = base.profile.copy(fixedCycle = 28))
+        val p = CyclePredictor.predict(fixedState, starts.last() + 3)
+        assertTrue(p.fixed)
+        assertEquals(starts.last() + 28, p.nextPeriod)
+        assertEquals(33, CyclePredictor.fixedCycleSuggestion(fixedState.profile, p))
+        // Declined proposals are not shown again
+        val declined = fixedState.profile.copy(declinedSuggestion = 33)
+        assertNull(CyclePredictor.fixedCycleSuggestion(declined, p))
+        // No proposal when close to the fixed value or without a fixed value
+        val close = fixedState.profile.copy(fixedCycle = 32)
+        assertNull(CyclePredictor.fixedCycleSuggestion(close, CyclePredictor.predict(fixedState.copy(profile = close), starts.last() + 3)))
+        assertNull(CyclePredictor.fixedCycleSuggestion(base.profile, CyclePredictor.predict(base, starts.last() + 3)))
+    }
+
+    @Test fun noProposalBeforeThreeCycles() {
+        val s = state(listOf(0L, 35, 70)).let { it.copy(profile = it.profile.copy(fixedCycle = 28)) }
+        assertNull(CyclePredictor.fixedCycleSuggestion(s.profile, CyclePredictor.predict(s, 72)))
+    }
 }

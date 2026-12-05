@@ -14,6 +14,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -45,7 +48,10 @@ import com.okamejiiya.watashirhythm.BuildConfig
 import com.okamejiiya.watashirhythm.R
 import com.okamejiiya.watashirhythm.domain.AppState
 import com.okamejiiya.watashirhythm.domain.BodyMath
+import com.okamejiiya.watashirhythm.domain.HomeCard
 import com.okamejiiya.watashirhythm.domain.Mode
+import com.okamejiiya.watashirhythm.domain.QuickInput
+import com.okamejiiya.watashirhythm.domain.StartTab
 import com.okamejiiya.watashirhythm.domain.minAgeOn
 import com.okamejiiya.watashirhythm.health.HealthSync
 import kotlinx.coroutines.launch
@@ -69,6 +75,8 @@ fun SettingsScreen(actions: Actions, state: AppState, onBack: () -> Unit, onSync
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ModeSection(actions, state)
+            CycleSection(actions, state)
+            HomeLayoutSection(actions, state)
             GoalSection(actions, state)
             HealthSection(actions, state, onSynced)
             LockSection(actions, p.appLock)
@@ -101,6 +109,97 @@ private fun ModeSection(actions: Actions, state: AppState) {
                 Column(Modifier.padding(top = 12.dp)) {
                     Text(stringResource(res.first), fontWeight = FontWeight.SemiBold)
                     Hint(stringResource(res.second))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CycleSection(actions: Actions, state: AppState) {
+    val p = state.profile
+    var days by rememberSaveable { mutableStateOf(p.fixedCycle ?: p.typicalCycle ?: 28) }
+    SectionCard(stringResource(R.string.cycle_setting_title)) {
+        Row(verticalAlignment = Alignment.Top) {
+            RadioButton(selected = p.fixedCycle == null, onClick = { actions.update { it.copy(profile = it.profile.copy(fixedCycle = null)) } })
+            Column(Modifier.padding(top = 12.dp)) {
+                Text(stringResource(R.string.cycle_auto), fontWeight = FontWeight.SemiBold)
+                Hint(stringResource(R.string.cycle_auto_desc))
+            }
+        }
+        Row(verticalAlignment = Alignment.Top) {
+            RadioButton(selected = p.fixedCycle != null, onClick = { actions.update { it.copy(profile = it.profile.copy(fixedCycle = days, declinedSuggestion = null)) } })
+            Column(Modifier.padding(top = 12.dp)) {
+                Text(stringResource(R.string.cycle_fixed), fontWeight = FontWeight.SemiBold)
+                Hint(stringResource(R.string.cycle_fixed_desc))
+            }
+        }
+        if (p.fixedCycle != null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedButton(onClick = {
+                    days = (days - 1).coerceAtLeast(15); actions.update { it.copy(profile = it.profile.copy(fixedCycle = days, declinedSuggestion = null)) }
+                }) { Text("−") }
+                Text(stringResource(R.string.days_n, days), style = MaterialTheme.typography.titleLarge)
+                OutlinedButton(onClick = {
+                    days = (days + 1).coerceAtMost(60); actions.update { it.copy(profile = it.profile.copy(fixedCycle = days, declinedSuggestion = null)) }
+                }) { Text("+") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomeLayoutSection(actions: Actions, state: AppState) {
+    val p = state.profile
+    SectionCard(stringResource(R.string.home_layout_title)) {
+        Text(stringResource(R.string.start_screen), style = MaterialTheme.typography.titleSmall)
+        listOf(StartTab.HOME to R.string.tab_home, StartTab.BODY to R.string.tab_body, StartTab.RECORDS to R.string.tab_records).forEach { (t, res) ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(selected = p.startTab == t, onClick = { actions.update { it.copy(profile = it.profile.copy(startTab = t)) } })
+                Text(stringResource(res))
+            }
+        }
+        Foldable(stringResource(R.string.home_customize), "home-customize") {
+            Text(stringResource(R.string.home_cards), style = MaterialTheme.typography.titleSmall)
+            OrderedToggleList(
+                all = HomeCard.entries, chosen = p.homeCards, label = { stringResource(homeCardLabel(it)) },
+                onChange = { list -> actions.update { it.copy(profile = it.profile.copy(homeCards = list)) } },
+            )
+            Text(stringResource(R.string.quick_buttons), style = MaterialTheme.typography.titleSmall)
+            OrderedToggleList(
+                all = QuickInput.entries, chosen = p.quickButtons, label = { stringResource(quickLabel(it)) },
+                onChange = { list -> actions.update { it.copy(profile = it.profile.copy(quickButtons = list)) } },
+            )
+            TextButton(onClick = {
+                actions.update { it.copy(profile = it.profile.copy(homeCards = HomeCard.DEFAULT, quickButtons = QuickInput.DEFAULT, startTab = StartTab.HOME)) }
+            }) { Text(stringResource(R.string.reset_default)) }
+        }
+    }
+}
+
+private fun homeCardLabel(c: HomeCard): Int = when (c) {
+    HomeCard.QUICK -> R.string.quick_title
+    HomeCard.CYCLE -> R.string.card_cycle
+    HomeCard.TODAY -> R.string.today_check
+    HomeCard.WEIGHT -> R.string.weight_title
+    HomeCard.TIP -> R.string.tip_title
+}
+
+/** Shown items first in their order (with up/down), then hidden ones; the checkbox shows or hides an item. */
+@Composable
+private fun <T> OrderedToggleList(all: List<T>, chosen: List<T>, label: @Composable (T) -> String, onChange: (List<T>) -> Unit) {
+    val rows = chosen + all.filter { it !in chosen }
+    rows.forEach { item ->
+        val idx = chosen.indexOf(item)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = idx >= 0, onCheckedChange = { on -> onChange(if (on) chosen + item else chosen - item) })
+            Text(label(item), Modifier.weight(1f))
+            if (idx >= 0) {
+                IconButton(enabled = idx > 0, onClick = { onChange(chosen.toMutableList().apply { add(idx - 1, removeAt(idx)) }) }) {
+                    Icon(Icons.Filled.KeyboardArrowUp, stringResource(R.string.move_up))
+                }
+                IconButton(enabled = idx < chosen.size - 1, onClick = { onChange(chosen.toMutableList().apply { add(idx + 1, removeAt(idx)) }) }) {
+                    Icon(Icons.Filled.KeyboardArrowDown, stringResource(R.string.move_down))
                 }
             }
         }

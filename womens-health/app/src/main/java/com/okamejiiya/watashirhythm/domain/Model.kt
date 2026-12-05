@@ -58,6 +58,10 @@ data class Profile(
     /** What the user says her usual cycle is; null = "I don't know" (28 is used). */
     val typicalCycle: Int? = null,
     val typicalPeriod: Int = 5,
+    /** When set, predictions always use this cycle length instead of the learned one. */
+    val fixedCycle: Int? = null,
+    /** A change proposal the user declined, so the same proposal is not shown again. */
+    val declinedSuggestion: Int? = null,
     val mainGoal: MainGoal = MainGoal.HEALTH,
     val mode: Mode = Mode.NORMAL,
     val modeSince: Long? = null,
@@ -69,7 +73,25 @@ data class Profile(
     val appLock: Boolean = false,
     val healthConnect: Boolean = false,
     val lastHealthSync: Long? = null,
+    /** Which tab opens first. */
+    val startTab: StartTab = StartTab.HOME,
+    /** Home cards in display order; cards not in the list are hidden. */
+    val homeCards: List<HomeCard> = HomeCard.DEFAULT,
+    /** Quick-input buttons on the home screen, in display order. */
+    val quickButtons: List<QuickInput> = QuickInput.DEFAULT,
 )
+
+enum class StartTab { HOME, BODY, RECORDS }
+
+enum class HomeCard {
+    QUICK, CYCLE, TODAY, WEIGHT, TIP;
+    companion object { val DEFAULT = listOf(QUICK, CYCLE, TODAY, WEIGHT, TIP) }
+}
+
+enum class QuickInput {
+    PERIOD, BBT, WEIGHT, MOOD, SYMPTOMS, PILL, MUCUS, LH, SEX, FULL;
+    companion object { val DEFAULT = listOf(PERIOD, BBT, WEIGHT, MOOD, SYMPTOMS, FULL) }
+}
 
 data class AppState(
     val profile: Profile = Profile(),
