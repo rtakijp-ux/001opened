@@ -62,8 +62,31 @@ data class Habit(
 
 enum class PraiseStyle(val premium: Boolean) { GENTLE(false), ENERGETIC(true), BUTLER(true), COACH(true), POET(true) }
 
-/** Original cheer characters drawn by the app (no external artwork). NONE hides the avatar. */
-enum class Avatar(val premium: Boolean) { NONE(false), HINA(false), SORA(true), MOCHI(true), PIPPO(true) }
+/**
+ * Original cheer characters drawn by the app (no external artwork). NONE hides the avatar.
+ * Each character has its own visual design and distinct speaking style:
+ * - HINA: casual anime-style female (gentle & warm)
+ * - SORA: casual anime-style male (chill & friendly buddy)
+ * - GOU: strict male coach (stoic, no-excuses sports coach)
+ * - REIKA: strict female mentor (cool, sharp, articulate instructor)
+ * - PIPPO: approachable companion robot (calm, analytical yet encouraging)
+ * - KORO: Chiikawa-style adorable puppy (earnest & pure)
+ * - MOCHI: Chiikawa-style adorable kitten (laid-back & affectionate)
+ * - MOYAPPI: weird-cute (kimo-kawa) sprout-bean yuru-chara (surreal & quirky)
+ * - BONYO: weird-cute (kimo-kawa) squishy blob yuru-chara (ultra-chill & goofy)
+ */
+enum class Avatar(val premium: Boolean) {
+    NONE(false),
+    HINA(false),
+    SORA(true),
+    GOU(true),
+    REIKA(true),
+    PIPPO(true),
+    KORO(true),
+    MOCHI(true),
+    MOYAPPI(true),
+    BONYO(true),
+}
 
 enum class ThemeColor(val premium: Boolean) { MATCHA(false), SAKURA(true), OCEAN(true), SUNSET(true), LAVENDER(true), MONO(true) }
 

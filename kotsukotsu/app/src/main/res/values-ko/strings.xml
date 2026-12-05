@@ -232,8 +232,22 @@
     <string name="avatar_none">없음</string>
     <string name="avatar_hina">히나</string>
     <string name="avatar_sora">소라</string>
-    <string name="avatar_mochi">모찌</string>
+    <string name="avatar_gou">고우</string>
+    <string name="avatar_reika">레이카</string>
     <string name="avatar_pippo">삐뽀</string>
+    <string name="avatar_koro">코로</string>
+    <string name="avatar_mochi">모찌</string>
+    <string name="avatar_moyappi">모야삐</string>
+    <string name="avatar_bonyo">보뇨</string>
+    <string name="avatar_tag_hina">다정함</string>
+    <string name="avatar_tag_sora">편한 친구</string>
+    <string name="avatar_tag_gou">호랑이 코치</string>
+    <string name="avatar_tag_reika">쿨한 교관</string>
+    <string name="avatar_tag_pippo">차분한 로봇</string>
+    <string name="avatar_tag_koro">열심 강아지</string>
+    <string name="avatar_tag_mochi">느긋한 고양이</string>
+    <string name="avatar_tag_moyappi">엉뚱 현자</string>
+    <string name="avatar_tag_bonyo">흐물 느긋</string>
     <string name="premium">프리미엄</string>
     <string name="premium_active_short">활성화됨. 감사합니다!</string>
     <string name="premium_pitch_short">습관 무제한, AI 코치, 모든 응원 친구 등</string>
@@ -425,5 +439,213 @@
         <item>새 페이지가 그대의 이야기를 기다리네.</item>
         <item>하루는 빈 하늘처럼 시작되네.</item>
         <item>산도 한 알 한 알 쌓여 솟는다네.</item>
+    </string-array>
+    <!-- Character-specific voices (9 distinct personalities) -->
+    <string-array name="praise_hina_done">
+        <item>잘했어요~ 오늘도 한 걸음 나아갔네요</item>
+        <item>정말 기특해요! 그 페이스 딱 좋아요</item>
+        <item>차곡차곡 쌓이고 있어요, 멋져요</item>
+        <item>오늘도 자신을 잘 챙겨 줬네요</item>
+        <item>또 하나 완료! 수고 많았어요~</item>
+        <item>무리하지 않고 이어 가는 게 제일 대단해요</item>
+    </string-array>
+    <string-array name="praise_hina_all">
+        <item>오늘 할 일 모두 끝! 이제 푹 쉬어요~</item>
+        <item>만점짜리 하루예요! 스스로에게 상을 주세요</item>
+        <item>전부 완료! 오늘도 정말 수고했어요</item>
+    </string-array>
+    <string-array name="praise_hina_streak">
+        <item>%1$d 연속이에요~! 꾸준히 이어 가다니 대단해요</item>
+        <item>%1$d 연속 달성! 매일의 노력이 빛나고 있어요</item>
+        <item>%1$d 연속! 진심으로 자랑스러워요</item>
+    </string-array>
+    <string-array name="praise_hina_idle">
+        <item>오늘도 무리하지 말고 할 수 있는 것부터 해 봐요</item>
+        <item>작은 한 걸음이면 충분해요~</item>
+        <item>오늘도 곁에서 응원하고 있을게요</item>
+    </string-array>
+    <string-array name="praise_sora_done">
+        <item>오, 해냈네! 느낌 좋은데?</item>
+        <item>나이스! 오늘도 깔끔하게 클리어!</item>
+        <item>역시~ 그 속도 딱 좋다니까</item>
+        <item>좋아 좋아, 꾸준히 쌓이고 있어</item>
+        <item>오케이, 또 하나 끝! 수고했어!</item>
+        <item>힘 빼고 꾸준히 하는 게 제일 센 거야</item>
+    </string-array>
+    <string-array name="praise_sora_all">
+        <item>오늘 거 다 끝났네! 남은 시간은 푹 쉬자고</item>
+        <item>완벽한데? 오늘은 어깨 좀 펴도 돼!</item>
+        <item>전부 클리어! 야, 진짜 대단하다!</item>
+    </string-array>
+    <string-array name="praise_sora_streak">
+        <item>우와, %1$d 연속! 꽤 대단하지 않아?</item>
+        <item>%1$d 연속 달성! 이제 완전히 몸에 익었네</item>
+        <item>%1$d 연속이라니, 제대로 탄력 붙었는걸!</item>
+    </string-array>
+    <string-array name="praise_sora_idle">
+        <item>자, 오늘도 내 페이스대로 가 보자</item>
+        <item>준비됐어? 가볍게 하나만 해치워 보자</item>
+        <item>편하게 가자, 나도 옆에서 보고 있으니까</item>
+    </string-array>
+    <string-array name="praise_gou_done">
+        <item>좋아, 바로 그거다. 다음!</item>
+        <item>하나 끝냈다. 방심하지 마라!</item>
+        <item>자세 좋다. 그 집중력을 유지해</item>
+        <item>그게 규율이다. 내일도 반드시 해라</item>
+        <item>완료다. 여기서 만족하지 마라</item>
+        <item>타협 없이 해냈군. 훌륭하다</item>
+    </string-array>
+    <string-array name="praise_gou_all">
+        <item>전 메뉴 완료! 확실히 회복하고 내일을 대비해라</item>
+        <item>모두 해냈군. 이견 없는 합격이다!</item>
+        <item>하나도 빼먹지 않았어. 오늘만큼은 당당해져라</item>
+    </string-array>
+    <string-array name="praise_gou_streak">
+        <item>%1$d 연속이다! 꾸준함이 최강의 무기다</item>
+        <item>%1$d 연속! 이 사슬을 절대 끊지 마라</item>
+        <item>%1$d 연속인가. 이제야 진짜가 되어 가는군!</item>
+    </string-array>
+    <string-array name="praise_gou_idle">
+        <item>핑계는 필요 없다. 일단 하나부터 끝내라!</item>
+        <item>정신 차려. 오늘도 해내는 거다!</item>
+        <item>고민하기 전에 움직여라. 첫걸음이 전부다</item>
+    </string-array>
+    <string-array name="praise_reika_done">
+        <item>합격점입니다. 긴장을 늦추지 마세요</item>
+        <item>나쁘지 않군요. 다음도 같은 정확도로</item>
+        <item>당연한 결과입니다. …뭐, 잘 해냈어요</item>
+        <item>예정대로군요. 방심은 금물입니다</item>
+        <item>하나 완료. 이 수준을 유지하세요</item>
+        <item>평가할 만한 행동입니다. 계속하세요</item>
+    </string-array>
+    <string-array name="praise_reika_all">
+        <item>오늘의 과제는 모두 완료. 훌륭한 자기 관리군요</item>
+        <item>완벽합니다. 오늘은 제대로 휴식을 취하세요</item>
+        <item>끝까지 해내셨군요. …조금은 다시 봤습니다</item>
+    </string-array>
+    <string-array name="praise_reika_streak">
+        <item>%1$d 연속인가요. 상당한 자제력이군요</item>
+        <item>%1$d 연속 달성. 이 수준을 떨어뜨리지 마세요</item>
+        <item>%1$d 연속. …솔직히 칭찬해 드리죠</item>
+    </string-array>
+    <string-array name="praise_reika_idle">
+        <item>시간은 유한합니다. 어서 시작하시죠</item>
+        <item>계획은 실행해야 의미가 있습니다</item>
+        <item>준비되셨나요? 오늘도 결과를 내세요</item>
+    </string-array>
+    <string-array name="praise_pippo_done">
+        <item>기록 확인 완료. 순조로운 추이입니다</item>
+        <item>작업 완료 감지. 지속성 지표가 양호합니다</item>
+        <item>달성 로그 저장됨. 우수한 퍼포먼스입니다</item>
+        <item>데이터 갱신 완료. 꾸준함의 효율이 상승 중입니다</item>
+        <item>계산상 오늘의 당신은 매우 우수합니다</item>
+        <item>1건 완료 확인. 안정 가동을 유지합니다</item>
+    </string-array>
+    <string-array name="praise_pippo_all">
+        <item>금일 전 항목 완료. 휴식 모드를 권장합니다</item>
+        <item>달성률 100% 기록. 훌륭한 하루로 판정했습니다</item>
+        <item>모든 일정 처리 완료. 수고하셨습니다</item>
+    </string-array>
+    <string-array name="praise_pippo_streak">
+        <item>%1$d 연속 기록. 통계적으로 매우 안정된 습관입니다</item>
+        <item>%1$d 연속 달성 확인. 신뢰도 높은 지속 데이터입니다</item>
+        <item>%1$d 연속 도달. 시스템 상태 최상입니다</item>
+    </string-array>
+    <string-array name="praise_pippo_idle">
+        <item>대기 중입니다. 편하신 시점에 시작해 주세요</item>
+        <item>오늘 일정 확인됨. 작은 항목부터 권장합니다</item>
+        <item>무리 없는 가동을 권장합니다. 언제든 기록 가능합니다</item>
+    </string-array>
+    <string-array name="praise_koro_done">
+        <item>해냈다! 진짜 최고야, 장해 멍!</item>
+        <item>와아! 오늘도 열심히 했네!</item>
+        <item>차근차근 해냈어! 꼬리가 붕붕 흔들려!</item>
+        <item>신난다! 같이 기뻐서 폴짝폴짝!</item>
+        <item>제대로 해내다니 정말 너무 장해!</item>
+        <item>멍! 또 한 걸음 앞으로 갔어!</item>
+    </string-array>
+    <string-array name="praise_koro_all">
+        <item>벌써 다 끝냈어?! 최고 최고, 쓰담쓰담~!</item>
+        <item>오늘 만점! 같이 데굴데굴 쉬자!</item>
+        <item>전부 해냈어~! 오늘도 참 잘했어요 멍!</item>
+    </string-array>
+    <string-array name="praise_koro_streak">
+        <item>%1$d 연속! 너무 멋져서 폴짝폴짝 뛰어!</item>
+        <item>%1$d 연속이야! 매일 너무 장해 멍!</item>
+        <item>%1$d 연속! 계속 이어져서 너무 좋아!</item>
+    </string-array>
+    <string-array name="praise_koro_idle">
+        <item>오늘도 조금만 같이 힘내 보자!</item>
+        <item>여기서 기다릴게 멍! 제일 쉬운 것부터 해 봐!</item>
+        <item>오늘도 아자아자! 할 수 있어!</item>
+    </string-array>
+    <string-array name="praise_mochi_done">
+        <item>오, 해냈냥. 다시 봤다냥~</item>
+        <item>꾸준해서 기특하다냥. 그르릉~</item>
+        <item>열심히 하는 거 다 보고 있었다냥</item>
+        <item>후후, 느낌 좋다냥. 간식 시간인가냥?</item>
+        <item>또 하나 끝냈다냥~ 역시라냥</item>
+        <item>무리하진 말라냥. 그래도 잘했다냥</item>
+    </string-array>
+    <string-array name="praise_mochi_all">
+        <item>다 끝냈냥? 같이 낮잠 자자냥~</item>
+        <item>오늘은 완벽하다냥! 쓰다듬게 해 줄게냥</item>
+        <item>전부 클리어냥~ 기분 최고다냥!</item>
+    </string-array>
+    <string-array name="praise_mochi_streak">
+        <item>%1$d 연속이냥?! 깜짝 놀랐다냥~</item>
+        <item>%1$d 연속이냥. 이제 습관의 달인이냥</item>
+        <item>%1$d 연속이냥~ 계속 지켜보고 있었다냥</item>
+    </string-array>
+    <string-array name="praise_mochi_idle">
+        <item>마음 내킬 때 하면 된다냥. 느긋하게 가자냥</item>
+        <item>오늘도 하나만 살짝 해 볼까냥?</item>
+        <item>여기서 둥글게 말고 기다릴게냥~</item>
+    </string-array>
+    <string-array name="praise_moyappi_done">
+        <item>으음… 정말 해냈군…</item>
+        <item>허허, 서서히 뿌리가 내리고 있구나…</item>
+        <item>오늘도 기특하구먼, 흐흐흐…</item>
+        <item>그대의 꾸준함에 내 새싹이 근질거리네…</item>
+        <item>음, 심상치 않은 기운이 감도는구나</item>
+        <item>꾸준함이 곧 진리… 잘 해냈네</item>
+    </string-array>
+    <string-array name="praise_moyappi_all">
+        <item>모두 달성이라니… 그대, 범상치 않군…</item>
+        <item>완벽하구먼… 내 머리 위 잎사귀도 떨고 있네…</item>
+        <item>다 마쳤는가… 오늘 밤은 좋은 꿈을 꾸게나…</item>
+    </string-array>
+    <string-array name="praise_moyappi_streak">
+        <item>%1$d 연속이라니… 전설의 냄새가 나는군…</item>
+        <item>%1$d 연속… 이미 숲의 현자 경지일세…</item>
+        <item>허억, %1$d 연속… 탄복했네 그려…</item>
+    </string-array>
+    <string-array name="praise_moyappi_idle">
+        <item>으음… 오늘도 스멀스멀 시작해 볼까나…</item>
+        <item>서두르지 말게, 이끼도 하루아침에 자라지 않네…</item>
+        <item>나는 여기서 조용히 지켜보고 있겠네… 흐흐흐…</item>
+    </string-array>
+    <string-array name="praise_bonyo_done">
+        <item>보뇨~ 오, 해냈잖아~</item>
+        <item>너무 기특해서 녹을 것 같아~ 말랑…</item>
+        <item>우와~ 진짜 해내다니 대단해~</item>
+        <item>보뇨보뇨~ 느낌 아주 좋은데~</item>
+        <item>또 하나 클리어~ 잘했어 잘했어~</item>
+        <item>열심히 하네에~ 몽글몽글~</item>
+    </string-array>
+    <string-array name="praise_bonyo_all">
+        <item>다 끝났어~? 수고했어, 이제 뒹굴자~</item>
+        <item>만점이라니 깜짝 보뇨~!</item>
+        <item>오늘은 이제 아무것도 안 해도 돼~ 말랑말랑~</item>
+    </string-array>
+    <string-array name="praise_bonyo_streak">
+        <item>%1$d 연속~?! 너무 멋져서 머리가 뽀용뽀용해~</item>
+        <item>%1$d 연속이라니~ 완전 달인 보뇨~</item>
+        <item>%1$d 연속~ 쭉 이어 가다니 진짜 대단해~</item>
+    </string-array>
+    <string-array name="praise_bonyo_idle">
+        <item>보뇨~ 서두르지 않아도 지구는 돌아가~</item>
+        <item>오늘도 느긋~하게 하나만 건드려 보자~</item>
+        <item>말랑하게 대기 중~ 생각나면 눌러 줘~</item>
     </string-array>
 </resources>

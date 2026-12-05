@@ -96,7 +96,12 @@ fun TodayScreen(
     val locale = currentLocale()
     val memoLabel = stringResource(R.string.snack_memo)
     val recordedText = stringResource(R.string.snack_recorded)
-    val idleLine = remember(today, state.praiseStyle) { Praise.line(context, state.praiseStyle, PraiseKind.IDLE, seed = today.toInt()) }
+    val idleLine = remember(today, state.avatar, state.praiseStyle) {
+        Praise.line(context, state.avatar, state.praiseStyle, PraiseKind.IDLE, seed = today.toInt())
+    }
+    val allDoneLine = remember(today, state.avatar, state.praiseStyle) {
+        Praise.line(context, state.avatar, state.praiseStyle, PraiseKind.ALL_DONE, seed = today.toInt())
+    }
 
     fun afterRecord(h: Habit) {
         val updated = HabitRepository.habit(h.id) ?: return
@@ -172,7 +177,7 @@ fun TodayScreen(
                             .clickable { onCoach() }.padding(10.dp),
                     ) {
                         Text(
-                            if (total > 0 && done == total) stringResource(R.string.today_all_done) else idleLine,
+                            if (total > 0 && done == total) allDoneLine.ifBlank { stringResource(R.string.today_all_done) } else idleLine,
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }

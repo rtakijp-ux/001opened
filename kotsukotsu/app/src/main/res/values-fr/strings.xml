@@ -232,8 +232,22 @@
     <string name="avatar_none">Aucun</string>
     <string name="avatar_hina">Hina</string>
     <string name="avatar_sora">Sora</string>
-    <string name="avatar_mochi">Mochi</string>
+    <string name="avatar_gou">Gou</string>
+    <string name="avatar_reika">Reika</string>
     <string name="avatar_pippo">Pippo</string>
+    <string name="avatar_koro">Koro</string>
+    <string name="avatar_mochi">Mochi</string>
+    <string name="avatar_moyappi">Moyappi</string>
+    <string name="avatar_bonyo">Bonyo</string>
+    <string name="avatar_tag_hina">Douce</string>
+    <string name="avatar_tag_sora">Cool</string>
+    <string name="avatar_tag_gou">Coach dur</string>
+    <string name="avatar_tag_reika">Stricte</string>
+    <string name="avatar_tag_pippo">Robot zen</string>
+    <string name="avatar_tag_koro">Chiot</string>
+    <string name="avatar_tag_mochi">Chaton</string>
+    <string name="avatar_tag_moyappi">Bizarre</string>
+    <string name="avatar_tag_bonyo">Mou-mou</string>
     <string name="premium">Premium</string>
     <string name="premium_active_short">Activé. Merci !</string>
     <string name="premium_pitch_short">Habitudes illimitées, coach IA, tous les compagnons et plus</string>
@@ -425,5 +439,213 @@
         <item>Une page neuve attend ton histoire.</item>
         <item>Le jour commence comme un ciel vierge.</item>
         <item>Même les montagnes s\'élèvent grain par grain.</item>
+    </string-array>
+    <!-- Character-specific voices (9 distinct personalities) -->
+    <string-array name="praise_hina_done">
+        <item>Bravo~ Encore un doux petit pas aujourd\'hui</item>
+        <item>Tu te débrouilles super bien ! Continue à ton rythme</item>
+        <item>Tous ces petits pas s\'additionnent, c\'est beau</item>
+        <item>Merci de prendre soin de toi aujourd\'hui aussi</item>
+        <item>Encore un de validé ! Bien joué~</item>
+        <item>Régulier et sans pression, c\'est le mieux</item>
+    </string-array>
+    <string-array name="praise_hina_all">
+        <item>Tout est fait pour aujourd\'hui ! Repose-toi bien~</item>
+        <item>Journée parfaite ! Offre-toi un petit plaisir</item>
+        <item>Tout est terminé ! Tu as vraiment assuré aujourd\'hui</item>
+    </string-array>
+    <string-array name="praise_hina_streak">
+        <item>%1$d d\'affilée~ ! Quelle belle régularité</item>
+        <item>Série de %1$d ! Tes efforts portent leurs fruits</item>
+        <item>%1$d de suite ! Je suis vraiment fière de toi</item>
+    </string-array>
+    <string-array name="praise_hina_idle">
+        <item>Pas de pression aujourd\'hui, commençons tout petit</item>
+        <item>Un minuscule pas suffit amplement~</item>
+        <item>Je suis là à t\'encourager aujourd\'hui aussi</item>
+    </string-array>
+    <string-array name="praise_sora_done">
+        <item>Hé, bien joué ! Ça a de l\'allure !</item>
+        <item>Nickel ! Encore un de plié aujourd\'hui</item>
+        <item>Je savais que tu gères~ ce rythme est top</item>
+        <item>Super, la régularité finit toujours par payer</item>
+        <item>Hop, un de plus ! Beau boulot !</item>
+        <item>Rester cool et constant, c\'est la vraie force</item>
+    </string-array>
+    <string-array name="praise_sora_all">
+        <item>Tout est bouclé ! On se détend pour le reste de la journée</item>
+        <item>Sans faute ! Tu peux être carrément fier</item>
+        <item>Tout validé ! Franchement, chapeau !</item>
+    </string-array>
+    <string-array name="praise_sora_streak">
+        <item>Wouah, %1$d d\'affilée ! Plutôt stylé, non ?</item>
+        <item>Série de %1$d ! Tu maîtrises complètement</item>
+        <item>%1$d de suite~ tu surfes sur une super vague !</item>
+    </string-array>
+    <string-array name="praise_sora_idle">
+        <item>Allez, aujourd\'hui on y va à notre rythme !</item>
+        <item>Prêt ? On s\'en fait juste un facile pour commencer</item>
+        <item>Reste zen, je suis là avec toi</item>
+    </string-array>
+    <string-array name="praise_gou_done">
+        <item>Bien. C\'est le niveau attendu. Suivant !</item>
+        <item>Un de fait. Garde les yeux sur l\'objectif !</item>
+        <item>Du solide. Ne relâche pas la concentration</item>
+        <item>C\'est ça la discipline. Pareil demain</item>
+        <item>Validé. Ne te repose pas sur tes lauriers</item>
+        <item>Aucun raccourci. Respect</item>
+    </string-array>
+    <string-array name="praise_gou_all">
+        <item>Série complète ! Récupère bien et reviens plus fort</item>
+        <item>Tout est accompli. Validé sans discussion !</item>
+        <item>Rien de manqué. Tu peux marcher tête haute aujourd\'hui</item>
+    </string-array>
+    <string-array name="praise_gou_streak">
+        <item>%1$d d\'affilée ! La régularité est ta meilleure arme</item>
+        <item>%1$d de suite ! Ne brise jamais cette chaîne</item>
+        <item>Série de %1$d. Là, ça devient sérieux !</item>
+    </string-array>
+    <string-array name="praise_gou_idle">
+        <item>Pas d\'excuses. Commence par le premier tout de suite !</item>
+        <item>Concentre-toi. Aujourd\'hui on agit !</item>
+        <item>Bouge avant de trop réfléchir. Le premier pas compte le plus</item>
+    </string-array>
+    <string-array name="praise_reika_done">
+        <item>Satisfaisant. Ne baissez pas votre garde</item>
+        <item>Pas mal du tout. Gardez cette précision</item>
+        <item>Comme prévu. …Ma foi, bien joué</item>
+        <item>Dans les temps. Restez rigoureux</item>
+        <item>Une tâche réglée. Maintenez ce niveau</item>
+        <item>Exécution honorable. Poursuivez</item>
+    </string-array>
+    <string-array name="praise_reika_all">
+        <item>Programme du jour achevé. Remarquable maîtrise de soi</item>
+        <item>Irréprochable. Veillez maintenant à bien vous reposer</item>
+        <item>Vous êtes allé au bout. …Je suis légèrement impressionnée</item>
+    </string-array>
+    <string-array name="praise_reika_streak">
+        <item>%1$d d\'affilée ? Belle discipline</item>
+        <item>%1$d consécutifs. Ne laissez pas ce standard faiblir</item>
+        <item>%1$d de suite. …Je vous adresse mes sincères félicitations</item>
+    </string-array>
+    <string-array name="praise_reika_idle">
+        <item>Le temps est compté. Commençons sans tarder</item>
+        <item>Un plan n\'a de valeur que lorsqu\'on l\'exécute</item>
+        <item>Prêt ? J\'attends des résultats aujourd\'hui aussi</item>
+    </string-array>
+    <string-array name="praise_pippo_done">
+        <item>Enregistrement vérifié. Trajectoire de progrès optimale</item>
+        <item>Tâche validée détectée. Indice de constance : élevé</item>
+        <item>Journal sauvegardé. Performances très stables</item>
+        <item>Données mises à jour. Votre efficacité progresse</item>
+        <item>Selon mes calculs, vous êtes excellent aujourd\'hui</item>
+        <item>1 élément validé. Fonctionnement stable confirmé</item>
+    </string-array>
+    <string-array name="praise_pippo_all">
+        <item>Tous les éléments sont terminés. Mode repos recommandé</item>
+        <item>Taux de 100 % enregistré. Verdict : excellente journée</item>
+        <item>Programme traité intégralement. Bon travail</item>
+    </string-array>
+    <string-array name="praise_pippo_streak">
+        <item>%1$d consécutifs enregistrés. Habitude statistiquement fiable</item>
+        <item>Série de %1$d confirmée. Données de continuité solides</item>
+        <item>%1$d d\'affilée atteints. Votre système tourne à merveille</item>
+    </string-array>
+    <string-array name="praise_pippo_idle">
+        <item>En veille. Lancez quand cela vous convient</item>
+        <item>Programme chargé. Commencer petit donne de bons résultats</item>
+        <item>Rythme durable conseillé. Prêt à enregistrer</item>
+    </string-array>
+    <string-array name="praise_koro_done">
+        <item>Tu l\'as fait ! Trop fort, bravo—ouaf !</item>
+        <item>Youpi ! Tu as super bien travaillé aujourd\'hui !</item>
+        <item>Pas à pas ! Ma petite queue remue à toute vitesse !</item>
+        <item>Génial ! Je suis trop content pour nous !</item>
+        <item>Tu as vraiment réussi, je suis tellement fier !</item>
+        <item>Ouaf ! Encore un petit pas en avant !</item>
+    </string-array>
+    <string-array name="praise_koro_all">
+        <item>Déjà tout fini ?! Incroyable, plein de caresses~ !</item>
+        <item>Score parfait ! On fait la sieste ensemble !</item>
+        <item>Tout validé~ ! Une étoile d\'or aujourd\'hui—ouaf !</item>
+    </string-array>
+    <string-array name="praise_koro_streak">
+        <item>%1$d d\'affilée ! Je saute partout de joie !</item>
+        <item>%1$d de suite ! Tu es trop incroyable—ouaf !</item>
+        <item>Série de %1$d ! J\'adore continuer avec toi !</item>
+    </string-array>
+    <string-array name="praise_koro_idle">
+        <item>Essayons juste un tout petit peu ensemble aujourd\'hui !</item>
+        <item>J\'attends ici—ouaf ! Commence par le plus facile !</item>
+        <item>Tu peux le faire ! Allez, allez !</item>
+    </string-array>
+    <string-array name="praise_mochi_done">
+        <item>Oh, tu l\'as fait, miaou. Pas mal~</item>
+        <item>Tout doux et régulier, miaou. Ronron~</item>
+        <item>Je t\'ai vu faire des efforts, miaou</item>
+        <item>Héhé, bien joué, miaou. L\'heure des friandises ?</item>
+        <item>Encore un de fait, miaou~ Évidemment</item>
+        <item>Ne force pas trop, miaou, mais bravo</item>
+    </string-array>
+    <string-array name="praise_mochi_all">
+        <item>Tout fini, miaou ? On fait la sieste ensemble~</item>
+        <item>Journée ronron-parfaite, miaou ! Tu peux me caresser</item>
+        <item>Tout est réglé, miaou~ Quelle belle humeur !</item>
+    </string-array>
+    <string-array name="praise_mochi_streak">
+        <item>%1$d d\'affilée, miaou ?! Eh bien~</item>
+        <item>%1$d de suite, miaou. Un vrai maître des habitudes</item>
+        <item>Série de %1$d, miaou~ Je t\'observais tout du long</item>
+    </string-array>
+    <string-array name="praise_mochi_idle">
+        <item>Quand tu en as envie, miaou. Pas d\'urgence</item>
+        <item>On en essaie juste un aujourd\'hui, miaou ?</item>
+        <item>En boule ici à t\'attendre, miaou~</item>
+    </string-array>
+    <string-array name="praise_moyappi_done">
+        <item>Hmm… tu l\'as vraiment fait…</item>
+        <item>Hoho, cela prend doucement racine…</item>
+        <item>Beau travail aujourd\'hui aussi, héhéhé…</item>
+        <item>Ta constance fait frétiller ma petite pousse…</item>
+        <item>Hmph, une aura fort prometteuse t\'entoure</item>
+        <item>La patience est vérité… bien joué</item>
+    </string-array>
+    <string-array name="praise_moyappi_all">
+        <item>Tout accompli… tu n\'es point un simple mortel…</item>
+        <item>Perfection… même la feuille sur ma tête tremble…</item>
+        <item>Tout est terminé… fais d\'étranges et doux rêves…</item>
+    </string-array>
+    <string-array name="praise_moyappi_streak">
+        <item>%1$d d\'affilée… cela sent la légende…</item>
+        <item>%1$d de suite… niveau sage de la forêt…</item>
+        <item>Oh, %1$d consécutifs… je m\'incline…</item>
+    </string-array>
+    <string-array name="praise_moyappi_idle">
+        <item>Hmm… commençons tout doucement aujourd\'hui…</item>
+        <item>Point de hâte ; même la mousse ne pousse en un jour…</item>
+        <item>Je t\'observe en silence d\'ici… héhéhé…</item>
+    </string-array>
+    <string-array name="praise_bonyo_done">
+        <item>Bonyo~ hé, tu l\'as fait~</item>
+        <item>Tellement bien que je vais fondre~ floup…</item>
+        <item>Ooooh~ réussir pour de vrai c\'est trop cool~</item>
+        <item>Bloup-bloup~ ambiance hyper zen aujourd\'hui~</item>
+        <item>Un de plus~ bravo, bravo~</item>
+        <item>Regarde-toi avancer~ tout mou, tout doux~</item>
+    </string-array>
+    <string-array name="praise_bonyo_all">
+        <item>Tout fini~ ? Bravo, on s\'étale sur le canapé~</item>
+        <item>Score parfait ?! Mon cerveau fait bloup, bonyo~ !</item>
+        <item>Plus rien à faire aujourd\'hui~ repos gélatineux~</item>
+    </string-array>
+    <string-array name="praise_bonyo_streak">
+        <item>%1$d d\'affilée~ ?! Trop fort, je vacille~</item>
+        <item>%1$d de suite~ niveau grand maître, bonyo~</item>
+        <item>Série de %1$d~ tenir si longtemps c\'est fou~</item>
+    </string-array>
+    <string-array name="praise_bonyo_idle">
+        <item>Bonyo~ pas de stress, la Terre tourne quand même~</item>
+        <item>On tapote juste un petit truc tranquille aujourd\'hui~</item>
+        <item>En mode mou-mou~ clique quand ça te chante~</item>
     </string-array>
 </resources>

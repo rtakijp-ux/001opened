@@ -232,8 +232,22 @@
     <string name="avatar_none">なし</string>
     <string name="avatar_hina">ひな</string>
     <string name="avatar_sora">そら</string>
-    <string name="avatar_mochi">もち</string>
+    <string name="avatar_gou">ゴウ</string>
+    <string name="avatar_reika">レイカ</string>
     <string name="avatar_pippo">ピッポ</string>
+    <string name="avatar_koro">ころ</string>
+    <string name="avatar_mochi">もち</string>
+    <string name="avatar_moyappi">もやっぴ</string>
+    <string name="avatar_bonyo">ぼにょ</string>
+    <string name="avatar_tag_hina">やさしく</string>
+    <string name="avatar_tag_sora">気さく</string>
+    <string name="avatar_tag_gou">鬼コーチ</string>
+    <string name="avatar_tag_reika">クール教官</string>
+    <string name="avatar_tag_pippo">淡々ロボ</string>
+    <string name="avatar_tag_koro">健気な犬</string>
+    <string name="avatar_tag_mochi">マイペース猫</string>
+    <string name="avatar_tag_moyappi">ふしぎ系</string>
+    <string name="avatar_tag_bonyo">脱力系</string>
     <string name="premium">プレミアム</string>
     <string name="premium_active_short">有効です。ありがとうございます！</string>
     <string name="premium_pitch_short">習慣が無制限、AIコーチ、全キャラなど</string>
@@ -425,5 +439,213 @@
         <item>新しいページが、あなたの物語を待っている</item>
         <item>一日は、まっさらな空のように始まる</item>
         <item>山もひと粒ずつ高くなる</item>
+    </string-array>
+    <!-- Character-specific voices (9 distinct personalities) -->
+    <string-array name="praise_hina_done">
+        <item>よくできたね〜！今日も一歩前進だよ</item>
+        <item>えらいえらい！その調子だよ</item>
+        <item>コツコツ積み上がってるね、すてきだよ</item>
+        <item>今日も自分を大切にできたね</item>
+        <item>またひとつクリア！おつかれさま〜</item>
+        <item>無理せず続けられてて、ほんとえらいよ</item>
+    </string-array>
+    <string-array name="praise_hina_all">
+        <item>今日の分ぜんぶ達成！ゆっくり休んでね〜</item>
+        <item>満点の一日だね！自分にごほうびあげよっか</item>
+        <item>全部おわり！今日もよくがんばったね</item>
+    </string-array>
+    <string-array name="praise_hina_streak">
+        <item>%1$d連続だよ〜！しっかり続いててすごいね</item>
+        <item>%1$d連続達成！毎日の積み重ねが形になってるよ</item>
+        <item>%1$d連続！ほんとうにえらいなぁ</item>
+    </string-array>
+    <string-array name="praise_hina_idle">
+        <item>今日も無理せず、できるところからいこっか</item>
+        <item>小さな一歩でじゅうぶんだよ〜</item>
+        <item>今日もとなりで応援してるからね</item>
+    </string-array>
+    <string-array name="praise_sora_done">
+        <item>おっ、やったじゃん！いい感じ！</item>
+        <item>ナイス！今日もちゃんとクリアだな</item>
+        <item>さすが〜、そのペースちょうどいいよ</item>
+        <item>いいねいいね、コツコツ効いてるぜ</item>
+        <item>よしっ、また一個クリア！おつかれ！</item>
+        <item>気負わずできてるのが一番強いんだよな</item>
+    </string-array>
+    <string-array name="praise_sora_all">
+        <item>今日やる分ぜんぶ終わり！あとはのんびりしよぜ</item>
+        <item>パーフェクトじゃん！今日は胸張っていいぞ</item>
+        <item>全部クリア！いや〜、さすがだな！</item>
+    </string-array>
+    <string-array name="praise_sora_streak">
+        <item>おおっ、%1$d連続！けっこうすごくない？</item>
+        <item>%1$d連続達成！もうすっかり板についてきたな</item>
+        <item>%1$d連続か〜、いい波来てるじゃん！</item>
+    </string-array>
+    <string-array name="praise_sora_idle">
+        <item>よーし、今日もマイペースにいこうぜ</item>
+        <item>準備いい？軽〜く一個だけ片付けよっか</item>
+        <item>気楽にいこう、俺も見てるからさ</item>
+    </string-array>
+    <string-array name="praise_gou_done">
+        <item>よし、それでいい。次いくぞ！</item>
+        <item>1本クリアだ。気を抜くなよ！</item>
+        <item>いい動きだ。その集中を維持しろ</item>
+        <item>それが規律だ。明日も必ずやれ</item>
+        <item>完了だな。ここで満足するなよ</item>
+        <item>甘えを断ち切ったな。見事だ</item>
+    </string-array>
+    <string-array name="praise_gou_all">
+        <item>全メニュー完了だ！しっかり休んで明日に備えろ</item>
+        <item>全部やり切ったな。文句なしの合格だ！</item>
+        <item>1つも落とさなかったな。今日くらいは胸を張れ</item>
+    </string-array>
+    <string-array name="praise_gou_streak">
+        <item>%1$d連続だ！継続こそ最強の武器になる</item>
+        <item>%1$d連続！この鎖を絶対に切るなよ</item>
+        <item>%1$d連続か。ようやく本物になってきたな！</item>
+    </string-array>
+    <string-array name="praise_gou_idle">
+        <item>言い訳は不要だ。まずは1つ片付けろ！</item>
+        <item>気合を入れろ。今日もやるぞ！</item>
+        <item>迷う前に動け。一歩目がすべてだ</item>
+    </string-array>
+    <string-array name="praise_reika_done">
+        <item>合格点です。気を抜かないように</item>
+        <item>悪くありませんね。次もその精度で</item>
+        <item>当然の結果です。…まあ、よくやりました</item>
+        <item>予定通りですね。油断は禁物ですよ</item>
+        <item>ひとつ完了。この調子を維持しなさい</item>
+        <item>評価に値する行動です。続けてください</item>
+    </string-array>
+    <string-array name="praise_reika_all">
+        <item>本日の課題はすべて完了。見事な管理能力です</item>
+        <item>完璧ですね。今日はきちんと休養を取りなさい</item>
+        <item>やり切りましたね。…少しだけ見直しましたよ</item>
+    </string-array>
+    <string-array name="praise_reika_streak">
+        <item>%1$d連続ですか。なかなかの自制心ですね</item>
+        <item>%1$d連続達成。この水準を落としませんように</item>
+        <item>%1$d連続。…素直に称賛しておきますわ</item>
+    </string-array>
+    <string-array name="praise_reika_idle">
+        <item>時間は有限です。さっさと始めましょうか</item>
+        <item>計画は実行してこそ意味がありますよ</item>
+        <item>準備はいいですか？今日も結果を出しなさい</item>
+    </string-array>
+    <string-array name="praise_pippo_done">
+        <item>記録を確認しました。順調な推移です</item>
+        <item>タスク完了を検知。あなたの継続力、良好です</item>
+        <item>達成ログを保存しました。良いパフォーマンスです</item>
+        <item>データ更新完了。コツコツの効率が上がっています</item>
+        <item>計算上、本日のあなたはとても優秀です</item>
+        <item>1件クリアを確認。このまま安定稼働しましょう</item>
+    </string-array>
+    <string-array name="praise_pippo_all">
+        <item>本日の全項目が完了しました。休息モードを推奨します</item>
+        <item>達成率100%を記録。見事な一日と判定しました</item>
+        <item>すべての予定を処理済みです。おつかれさまでした</item>
+    </string-array>
+    <string-array name="praise_pippo_streak">
+        <item>%1$d連続を記録。統計的に非常に安定した習慣です</item>
+        <item>%1$d連続達成を確認。信頼性の高い継続データです</item>
+        <item>%1$d連続に到達。あなたのシステムは絶好調です</item>
+    </string-array>
+    <string-array name="praise_pippo_idle">
+        <item>待機中です。ご都合のよいタイミングで起動してください</item>
+        <item>本日のスケジュールを確認済み。小さな1件からどうぞ</item>
+        <item>無理のない稼働を推奨します。いつでも記録できます</item>
+    </string-array>
+    <string-array name="praise_koro_done">
+        <item>できたっ！すごいよっ、えらいわん！</item>
+        <item>わーい！きょうもがんばったねっ！</item>
+        <item>コツコツできたね！しっぽぶんぶんっ！</item>
+        <item>やったぁ！いっしょにうれしいなっ</item>
+        <item>ちゃんとできたの、ほんとにえらいっ！</item>
+        <item>わふっ！またひとつ進んだよっ！</item>
+    </string-array>
+    <string-array name="praise_koro_all">
+        <item>ぜんぶ終わったの！？すごいすごいっ、なでなで〜！</item>
+        <item>きょうはまんてんっ！いっしょにごろごろしよっ！</item>
+        <item>ぜんぶできたよ〜！きょうもはなまるわんっ！</item>
+    </string-array>
+    <string-array name="praise_koro_streak">
+        <item>%1$d連続っ！すごすぎてぴょんぴょんしちゃう！</item>
+        <item>%1$d連続だよっ！まいにちえらすぎるわん！</item>
+        <item>%1$d連続っ！ずっとつづいててうれしいなっ！</item>
+    </string-array>
+    <string-array name="praise_koro_idle">
+        <item>きょうもちょっとだけ、いっしょにがんばろっ！</item>
+        <item>いつでもまってるわん！ちいさいのからでいいよっ</item>
+        <item>きょうもえいえいおーっ！できるよっ！</item>
+    </string-array>
+    <string-array name="praise_mochi_done">
+        <item>おお、やったにゃ。見直したにゃ〜</item>
+        <item>コツコツえらいにゃ。ごろごろ〜</item>
+        <item>ちゃんとやってるの、見てたにゃよ</item>
+        <item>ふふ、いい感じにゃ。おやつタイムかにゃ？</item>
+        <item>またひとつ終わったにゃ〜、さすがにゃ</item>
+        <item>無理してないかにゃ？でもえらいにゃ</item>
+    </string-array>
+    <string-array name="praise_mochi_all">
+        <item>ぜんぶ終わったにゃ？いっしょにお昼寝するにゃ〜</item>
+        <item>今日は完ぺきにゃ！なでてあげてもいいにゃよ</item>
+        <item>全部クリアにゃ〜。ごきげんにゃ！</item>
+    </string-array>
+    <string-array name="praise_mochi_streak">
+        <item>%1$d連続にゃ！？おどろいたにゃ〜</item>
+        <item>%1$d連続にゃ。もう習慣の達人にゃね</item>
+        <item>%1$d連続にゃ〜、ずっと見てたにゃよ</item>
+    </string-array>
+    <string-array name="praise_mochi_idle">
+        <item>気が向いたらでいいにゃよ。のんびりやるにゃ</item>
+        <item>今日もひとつだけ、やってみるかにゃ？</item>
+        <item>ここで丸くなって待ってるにゃ〜</item>
+    </string-array>
+    <string-array name="praise_moyappi_done">
+        <item>ぬぬっ…やりおったな…</item>
+        <item>ほほぅ、じわじわ効いておるぞ…</item>
+        <item>今日もえらいのう、ぬふふ…</item>
+        <item>おぬしのコツコツ、芽が伸びそうじゃ…</item>
+        <item>むむっ、よい気配が漂っておるぞ</item>
+        <item>地道こそ真理…よくやったのう</item>
+    </string-array>
+    <string-array name="praise_moyappi_all">
+        <item>ぜんぶ達成とは…おぬし、只者ではないな…</item>
+        <item>完璧じゃ…わしの頭の葉っぱも震えておる…</item>
+        <item>すべて終えたか…今夜はよい夢を見よ…</item>
+    </string-array>
+    <string-array name="praise_moyappi_streak">
+        <item>%1$d連続じゃと…伝説の匂いがするのう…</item>
+        <item>%1$d連続…もはや森の賢者レベルじゃ…</item>
+        <item>ぬぉっ、%1$d連続…恐れ入ったぞい…</item>
+    </string-array>
+    <string-array name="praise_moyappi_idle">
+        <item>ぬぬ…今日もじわっと始めてみるかのう…</item>
+        <item>焦るでない、苔も一日にして生えずじゃ…</item>
+        <item>わしはずっとここから見ておるぞ…ぬふふ…</item>
+    </string-array>
+    <string-array name="praise_bonyo_done">
+        <item>ぼにょ〜、やったじゃ〜ん</item>
+        <item>えらすぎて溶けそ〜…ぷにょ</item>
+        <item>おぉ〜、ちゃんとできたのすご〜い</item>
+        <item>ぼにょぼにょ〜、いいかんじだよ〜</item>
+        <item>またひとつクリア〜、えらいえら〜い</item>
+        <item>がんばりやさんだねぇ〜、ほわわ〜</item>
+    </string-array>
+    <string-array name="praise_bonyo_all">
+        <item>ぜんぶおわり〜？おつかれぽよ〜、ごろんしよ〜</item>
+        <item>まんてんすぎてびっくりぼにょ〜！</item>
+        <item>もう今日は何もしなくていいよ〜、ぷにぷに〜</item>
+    </string-array>
+    <string-array name="praise_bonyo_streak">
+        <item>%1$d連続〜！？すごすぎて頭がぽよぽよする〜</item>
+        <item>%1$d連続だって〜、もはや達人ぼにょ〜</item>
+        <item>%1$d連続〜、ずーっと続いててえらいねぇ〜</item>
+    </string-array>
+    <string-array name="praise_bonyo_idle">
+        <item>ぼにょ〜、あせらなくても地球は回るよ〜</item>
+        <item>きょうもゆる〜く一個だけやってみよ〜</item>
+        <item>ぼにょっと待機中〜、気が向いたらどうぞ〜</item>
     </string-array>
 </resources>

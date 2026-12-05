@@ -166,7 +166,7 @@ class Recorder(
             total > 0 && done == total -> PraiseKind.ALL_DONE
             else -> PraiseKind.DONE
         }
-        val line = Praise.line(context, eff.praiseStyle, kind, streak)
+        val line = Praise.line(context, eff.avatar, eff.praiseStyle, kind, streak)
         onCheer(Cheer(line, if (kind == PraiseKind.DONE) Mood.HAPPY else Mood.CHEER, ++serial))
     }
 

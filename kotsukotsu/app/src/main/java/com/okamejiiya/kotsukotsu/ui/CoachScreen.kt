@@ -44,7 +44,6 @@ import com.okamejiiya.kotsukotsu.domain.AppState
 import com.okamejiiya.kotsukotsu.domain.Avatar
 import com.okamejiiya.kotsukotsu.domain.Coach
 import com.okamejiiya.kotsukotsu.domain.Insight
-import com.okamejiiya.kotsukotsu.domain.PraiseStyle
 import com.okamejiiya.kotsukotsu.domain.minutesLabel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -76,7 +75,13 @@ fun CoachScreen(state: AppState, today: Long, onBack: () -> Unit, onPremium: () 
         answer = ""
         failed = false
         thinking = true
-        val prompt = Coach.prompt(state.copy(coachGoal = goal), today, locale.getDisplayLanguage(Locale.ENGLISH), styleHint(state.praiseStyle), q)
+        val prompt = Coach.prompt(
+            state.copy(coachGoal = goal),
+            today,
+            locale.getDisplayLanguage(Locale.ENGLISH),
+            Praise.coachStyleHint(state.avatar, state.praiseStyle),
+            q,
+        )
         job = scope.launch {
             try {
                 OnDeviceAi.ask(prompt).collect { answer = it }
@@ -191,14 +196,6 @@ fun CoachScreen(state: AppState, today: Long, onBack: () -> Unit, onPremium: () 
             }
         }
     }
-}
-
-private fun styleHint(s: PraiseStyle): String = when (s) {
-    PraiseStyle.GENTLE -> "gentle and warm"
-    PraiseStyle.ENERGETIC -> "energetic and cheerful, with exclamation marks"
-    PraiseStyle.BUTLER -> "polite like a devoted butler"
-    PraiseStyle.COACH -> "like a firm but caring sports coach"
-    PraiseStyle.POET -> "poetic, with a short nature metaphor"
 }
 
 @Composable

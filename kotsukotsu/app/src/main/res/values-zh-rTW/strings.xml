@@ -232,8 +232,22 @@
     <string name="avatar_none">無</string>
     <string name="avatar_hina">雛</string>
     <string name="avatar_sora">空</string>
-    <string name="avatar_mochi">麻糬</string>
+    <string name="avatar_gou">剛</string>
+    <string name="avatar_reika">麗華</string>
     <string name="avatar_pippo">嗶波</string>
+    <string name="avatar_koro">小滾</string>
+    <string name="avatar_mochi">麻糬</string>
+    <string name="avatar_moyappi">芽芽怪</string>
+    <string name="avatar_bonyo">軟軟怪</string>
+    <string name="avatar_tag_hina">溫柔陪伴</string>
+    <string name="avatar_tag_sora">隨性夥伴</string>
+    <string name="avatar_tag_gou">嚴厲教練</string>
+    <string name="avatar_tag_reika">高冷教官</string>
+    <string name="avatar_tag_pippo">冷靜機器人</string>
+    <string name="avatar_tag_koro">元氣小狗</string>
+    <string name="avatar_tag_mochi">慵懶小貓</string>
+    <string name="avatar_tag_moyappi">奇異哲人</string>
+    <string name="avatar_tag_bonyo">呆萌軟團</string>
     <string name="premium">高階版</string>
     <string name="premium_active_short">已啟用，謝謝！</string>
     <string name="premium_pitch_short">習慣不限數量、AI 教練、全部加油夥伴等</string>
@@ -425,5 +439,213 @@
         <item>新的一頁，等你書寫故事。</item>
         <item>一天如空白的天空般開始。</item>
         <item>山也是一粒一粒堆起來的。</item>
+    </string-array>
+    <!-- Character-specific voices (9 distinct personalities) -->
+    <string-array name="praise_hina_done">
+        <item>做得真好呀~今天又向前邁了一步呢</item>
+        <item>太棒啦！保持這個節奏就好喔</item>
+        <item>一點一滴都在累積呢，真棒</item>
+        <item>今天也好好照顧自己了呢</item>
+        <item>又完成一項啦！辛苦了~</item>
+        <item>不勉強自己卻能堅持，真的很了不起喔</item>
+    </string-array>
+    <string-array name="praise_hina_all">
+        <item>今天的全部達成啦！好好放鬆一下吧~</item>
+        <item>滿分的一天！給自己一點小獎勵吧</item>
+        <item>全都完成啦！今天也辛苦努力了呢</item>
+    </string-array>
+    <string-array name="praise_hina_streak">
+        <item>連續 %1$d 次啦~穩穩堅持下來好厲害</item>
+        <item>達成連續 %1$d！每天的努力都在發光喔</item>
+        <item>連續 %1$d 次！真心為你感到驕傲</item>
+    </string-array>
+    <string-array name="praise_hina_idle">
+        <item>今天也不用勉強，從最輕鬆的開始吧</item>
+        <item>邁出一小步就足夠好啦~</item>
+        <item>今天也會在身邊為你加油喔</item>
+    </string-array>
+    <string-array name="praise_sora_done">
+        <item>喲，搞定啦！感覺不錯嘛！</item>
+        <item>漂亮！今天也穩穩拿下一個</item>
+        <item>我就知道你行~這節奏剛剛好</item>
+        <item>不錯不錯，點滴累積見效了</item>
+        <item>好耶，又清掉一項！辛苦啦！</item>
+        <item>放輕鬆還能堅持，這才是最強的</item>
+    </string-array>
+    <string-array name="praise_sora_all">
+        <item>今天的都搞定啦！剩下的時間就悠閒度過吧</item>
+        <item>完美通關！今天可以挺起胸膛啦</item>
+        <item>全部清空！真有你的！</item>
+    </string-array>
+    <string-array name="praise_sora_streak">
+        <item>哇，連續 %1$d 次！是不是挺厲害的？</item>
+        <item>連續 %1$d 達成！已經完全上手了嘛</item>
+        <item>連續 %1$d 次了~氣勢正旺呢！</item>
+    </string-array>
+    <string-array name="praise_sora_idle">
+        <item>好啦，今天也按自己的節奏來吧</item>
+        <item>準備好了嗎？先輕鬆拿下這一項</item>
+        <item>別緊張，我在這兒陪著你呢</item>
+    </string-array>
+    <string-array name="praise_gou_done">
+        <item>好，就是這個標準。下一個！</item>
+        <item>完成一項。別鬆懈！</item>
+        <item>狀態紮實。保持這份專注</item>
+        <item>這就是自律。明天也要做到</item>
+        <item>完成了。別在這裡止步</item>
+        <item>沒有偷工減料。做得好</item>
+    </string-array>
+    <string-array name="praise_gou_all">
+        <item>全套項目完成！好好恢復，明天更強</item>
+        <item>全部拿下。無可挑剔的合格！</item>
+        <item>一項未落。今天值得驕傲</item>
+    </string-array>
+    <string-array name="praise_gou_streak">
+        <item>連續 %1$d 次！堅持就是最強的武器</item>
+        <item>連續 %1$d！絕不要斷掉這條鏈</item>
+        <item>連續 %1$d 次了。終於有點真本事了！</item>
+    </string-array>
+    <string-array name="praise_gou_idle">
+        <item>少找藉口。先拿下一個再說！</item>
+        <item>打起精神。今天也要全力以赴！</item>
+        <item>別光想，動起來。第一步決定一切</item>
+    </string-array>
+    <string-array name="praise_reika_done">
+        <item>及格了。別掉以輕心</item>
+        <item>還不錯。下次也保持這個精度</item>
+        <item>理所當然的結果。……嗯，做得不錯</item>
+        <item>按計畫推進。切忌鬆懈</item>
+        <item>完成一項。請維持這個水準</item>
+        <item>值得肯定的執行力。繼續</item>
+    </string-array>
+    <string-array name="praise_reika_all">
+        <item>今日課題全部完成。出色的自我管理</item>
+        <item>很完美。今天請好好休息</item>
+        <item>全部堅持下來了呢。……對你稍微刮目相看了</item>
+    </string-array>
+    <string-array name="praise_reika_streak">
+        <item>連續 %1$d 次嗎。相當不錯的自制力</item>
+        <item>達成連續 %1$d。別讓這個水準下滑</item>
+        <item>連續 %1$d 次。……這次我由衷稱讚你</item>
+    </string-array>
+    <string-array name="praise_reika_idle">
+        <item>時間有限。我們趕緊開始吧</item>
+        <item>計畫唯有執行才有意義</item>
+        <item>準備好了嗎？今天也要拿出成果</item>
+    </string-array>
+    <string-array name="praise_pippo_done">
+        <item>已確認記錄。進度曲線良好</item>
+        <item>偵測到任務完成。你的持續力評級：優秀</item>
+        <item>達成日誌已儲存。表現非常穩定</item>
+        <item>資料已更新。你的習慣效率正在提升</item>
+        <item>經計算，今天的你非常出色</item>
+        <item>確認完成1項。建議繼續平穩運行</item>
+    </string-array>
+    <string-array name="praise_pippo_all">
+        <item>今日所有項目已完成。建議切換至休息模式</item>
+        <item>記錄達成率 100%。判定為出色的一天</item>
+        <item>全部日程已處理完畢。辛苦了</item>
+    </string-array>
+    <string-array name="praise_pippo_streak">
+        <item>記錄連續 %1$d 次。統計學上非常穩定的習慣</item>
+        <item>確認連續 %1$d 達成。高可信度的持續資料</item>
+        <item>達到連續 %1$d。你的系統運行極佳</item>
+    </string-array>
+    <string-array name="praise_pippo_idle">
+        <item>待機中。請在你方便的時候啟動</item>
+        <item>已讀取今日計畫。從小項目開始效果很好</item>
+        <item>建議保持可持續節奏。隨時可以記錄</item>
+    </string-array>
+    <string-array name="praise_koro_done">
+        <item>做到啦！超級厲害，好棒汪！</item>
+        <item>耶！今天也很努力呢！</item>
+        <item>一步步完成了！尾巴搖得呼呼響！</item>
+        <item>好開心！和你一起慶祝！</item>
+        <item>真的做到了，超級超級棒！</item>
+        <item>汪嗚！又向前邁了一小步！</item>
+    </string-array>
+    <string-array name="praise_koro_all">
+        <item>全都完成啦？！太厲害了，摸摸頭~！</item>
+        <item>今天滿分！一起打滾休息吧！</item>
+        <item>全部搞定啦~今天也是滿分好寶寶汪！</item>
+    </string-array>
+    <string-array name="praise_koro_streak">
+        <item>連續 %1$d 次！厲害得我都蹦起來啦！</item>
+        <item>連續 %1$d 啦！每天都太棒了汪！</item>
+        <item>連續 %1$d！能一直堅持好開心呀！</item>
+    </string-array>
+    <string-array name="praise_koro_idle">
+        <item>今天也一起努力一點點吧！</item>
+        <item>一直在這兒等你汪！從最簡單的開始就好！</item>
+        <item>今天也加油加油！你一定行！</item>
+    </string-array>
+    <string-array name="praise_mochi_done">
+        <item>喔，做到了喵。刮目相看喵~</item>
+        <item>穩穩堅持真棒喵。呼嚕呼嚕~</item>
+        <item>你認真做事的樣子，我都看到了喵</item>
+        <item>哼哼，狀態不錯喵。該吃點心了嗎喵？</item>
+        <item>又完成一個了喵~不愧是你喵</item>
+        <item>別太累著自己喵，不過真棒喵</item>
+    </string-array>
+    <string-array name="praise_mochi_all">
+        <item>全做完了喵？一起睡午覺吧喵~</item>
+        <item>今天完美喵！准許你摸摸我喵</item>
+        <item>全部清空喵~心情超好喵！</item>
+    </string-array>
+    <string-array name="praise_mochi_streak">
+        <item>連續 %1$d 次喵？！嚇了一跳喵~</item>
+        <item>連續 %1$d 次喵，已經是習慣大師了喵</item>
+        <item>連續 %1$d 次喵~我一直看著呢喵</item>
+    </string-array>
+    <string-array name="praise_mochi_idle">
+        <item>隨心情來就好喵，慢慢做喵</item>
+        <item>今天也試著做一個吧喵？</item>
+        <item>我在這兒捲成一團等你喵~</item>
+    </string-array>
+    <string-array name="praise_moyappi_done">
+        <item>嗯哼……你竟真做到了……</item>
+        <item>呵呵，正在悄悄生根發芽呢……</item>
+        <item>今日亦甚佳，嘿嘿嘿……</item>
+        <item>你的點滴堅持，讓我頭頂的嫩芽都發癢了……</item>
+        <item>唔，一股不凡的氣息正在瀰漫</item>
+        <item>踏實乃真理……做得漂亮</item>
+    </string-array>
+    <string-array name="praise_moyappi_all">
+        <item>悉數達成……閣下絕非等閒之輩……</item>
+        <item>完美……連我頭上的葉子都在顫動……</item>
+        <item>全部完成了嗎……今夜必有好夢……</item>
+    </string-array>
+    <string-array name="praise_moyappi_streak">
+        <item>連續 %1$d 次……隱約聞到了傳說的氣息……</item>
+        <item>連續 %1$d……已臻森林賢者之境……</item>
+        <item>喔，連續 %1$d 次……佩服佩服……</item>
+    </string-array>
+    <string-array name="praise_moyappi_idle">
+        <item>嗯嗯……今天也慢悠悠開始吧……</item>
+        <item>莫急，青苔亦非一日長成……</item>
+        <item>我一直在這裡靜靜看著呢……嘿嘿嘿……</item>
+    </string-array>
+    <string-array name="praise_bonyo_done">
+        <item>軟軟~哎呀，你做到啦~</item>
+        <item>棒得我都快融化了~噗嘰…</item>
+        <item>喔喔~真的完成啦好厲害~</item>
+        <item>晃呀晃~今天狀態超鬆弛~</item>
+        <item>又清掉一個~好棒好棒~</item>
+        <item>真是個努力寶寶呀~飄飄然~</item>
+    </string-array>
+    <string-array name="praise_bonyo_all">
+        <item>全都結束啦~？辛苦啦，躺平打滾吧~</item>
+        <item>滿分到嚇得我彈起來了~！</item>
+        <item>今天什麼都不用做啦~軟呼呼休息吧~</item>
+    </string-array>
+    <string-array name="praise_bonyo_streak">
+        <item>連續 %1$d 次~？！太強了腦袋都暈乎乎了~</item>
+        <item>居然連續 %1$d 次~妥妥的大師呀~</item>
+        <item>連續 %1$d 次~一直堅持好厲害呀~</item>
+    </string-array>
+    <string-array name="praise_bonyo_idle">
+        <item>軟軟~別著急，地球照樣轉呀~</item>
+        <item>今天也慢吞吞地先碰一個吧~</item>
+        <item>軟呼呼待機中~想做的時候點我就好~</item>
     </string-array>
 </resources>

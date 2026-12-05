@@ -77,4 +77,14 @@ class StateCodecTest {
         val json = """{"app":"kotsukotsu","v":3,"habits":[{"id":1,"name":"Read","doTimes":[600,600,-5,2000,60,120,180,240,300,360],"created":1}]}"""
         assertEquals(listOf(60, 120, 180, 240, 300, 360), StateCodec.decode(json).habits.single().doTimes)
     }
+
+    @Test fun allAvatarsRoundTripAndEffectiveFallback() {
+        assertEquals(10, Avatar.entries.size) // NONE + 9 distinct characters
+        for (a in Avatar.entries) {
+            val encoded = StateCodec.encode(AppState(avatar = a))
+            assertEquals(a, StateCodec.decode(encoded).avatar)
+            val effFree = AppState(avatar = a, premium = false).effective(debugBuild = false)
+            assertEquals(if (a.premium) Avatar.HINA else a, effFree.avatar)
+        }
+    }
 }

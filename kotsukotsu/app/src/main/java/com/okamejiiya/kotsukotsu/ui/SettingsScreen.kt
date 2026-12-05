@@ -160,31 +160,19 @@ fun SettingsScreen(modifier: Modifier, state: AppState, onPremium: () -> Unit) {
             }
         }
 
-        // ---- cheer: praise, confetti, style, avatar
+        // ---- cheer: praise, confetti, avatar (each with its own voice), fallback style when NONE
         SectionCard {
             Text(stringResource(R.string.cheer_title), style = MaterialTheme.typography.titleMedium)
             SwitchRow(stringResource(R.string.cheer_praise), state.praiseOn) { on -> HabitRepository.update { it.copy(praiseOn = on) } }
             SwitchRow(stringResource(R.string.cheer_confetti), state.confettiOn) { on -> HabitRepository.update { it.copy(confettiOn = on) } }
             VSpace(6.dp)
-            Text(stringResource(R.string.cheer_style), style = MaterialTheme.typography.titleSmall)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PraiseStyle.entries.forEach { st ->
-                    val locked = st.premium && !premium
-                    FilterChip(
-                        selected = state.praiseStyle == st,
-                        onClick = { if (locked) onPremium() else HabitRepository.update { it.copy(praiseStyle = st) } },
-                        label = { Text(stringResource(Praise.styleName(st)) + if (locked) " 🔒" else "") },
-                    )
-                }
-            }
-            val sample = remember(state.praiseStyle) { Praise.line(context, state.praiseStyle, PraiseKind.DONE) }
-            Text("“$sample”", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            VSpace(10.dp)
             Text(stringResource(R.string.cheer_avatar), style = MaterialTheme.typography.titleSmall)
+            VSpace(4.dp)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Avatar.entries.forEach { a ->
                     val locked = a.premium && !premium
                     val selected = state.avatar == a
+                    val tagRes = Praise.avatarTagline(a)
                     Column(
                         Modifier.border(if (selected) 2.dp else 1.dp,
                             if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))
@@ -196,9 +184,36 @@ fun SettingsScreen(modifier: Modifier, state: AppState, onPremium: () -> Unit) {
                             if (a == Avatar.NONE) Text("—") else AvatarView(a, if (selected) Mood.HAPPY else Mood.IDLE, 64.dp)
                         }
                         Text(avatarName(a) + if (locked) " 🔒" else "", style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+                        if (tagRes != null) {
+                            Text(
+                                stringResource(tagRes),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
                     }
                 }
             }
+            if (state.avatar == Avatar.NONE) {
+                VSpace(10.dp)
+                Text(stringResource(R.string.cheer_style), style = MaterialTheme.typography.titleSmall)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PraiseStyle.entries.forEach { st ->
+                        val locked = st.premium && !premium
+                        FilterChip(
+                            selected = state.praiseStyle == st,
+                            onClick = { if (locked) onPremium() else HabitRepository.update { it.copy(praiseStyle = st) } },
+                            label = { Text(stringResource(Praise.styleName(st)) + if (locked) " 🔒" else "") },
+                        )
+                    }
+                }
+            }
+            val sample = remember(state.avatar, state.praiseStyle) {
+                Praise.line(context, state.avatar, state.praiseStyle, PraiseKind.DONE)
+            }
+            VSpace(6.dp)
+            Text("“$sample”", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
         TextButton(onClick = { others = !others }) {
@@ -342,7 +357,12 @@ fun avatarName(a: Avatar): String = stringResource(
         Avatar.NONE -> R.string.avatar_none
         Avatar.HINA -> R.string.avatar_hina
         Avatar.SORA -> R.string.avatar_sora
-        Avatar.MOCHI -> R.string.avatar_mochi
+        Avatar.GOU -> R.string.avatar_gou
+        Avatar.REIKA -> R.string.avatar_reika
         Avatar.PIPPO -> R.string.avatar_pippo
+        Avatar.KORO -> R.string.avatar_koro
+        Avatar.MOCHI -> R.string.avatar_mochi
+        Avatar.MOYAPPI -> R.string.avatar_moyappi
+        Avatar.BONYO -> R.string.avatar_bonyo
     },
 )
