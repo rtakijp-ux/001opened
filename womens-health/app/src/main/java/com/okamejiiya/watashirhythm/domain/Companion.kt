@@ -39,6 +39,8 @@ data class CharacterDef(
     val lines: Map<String, List<String>>,
     /** Per-character override of the face for a situation key, e.g. a tsundere looks SHY on "goal". */
     val emotions: Map<String, Emotion> = emptyMap(),
+    /** Per-character phrasing of medical tips keyed by [Companion.Tip.key] (with optional _friend/_lover). */
+    val tips: Map<String, String> = emptyMap(),
 )
 
 object Companion {
@@ -66,6 +68,9 @@ object Companion {
                 lines = lines,
                 emotions = o.optJSONObject("emotions")?.let { eo ->
                     eo.keys().asSequence().mapNotNull { k -> Emotion.of(eo.optString(k))?.let { k to it } }.toMap()
+                } ?: emptyMap(),
+                tips = o.optJSONObject("tips")?.let { to ->
+                    to.keys().asSequence().associateWith { k -> to.optString(k) }.filterValues { it.isNotBlank() }
                 } ?: emptyMap(),
             )
         }
@@ -163,7 +168,18 @@ object Companion {
         text.replace("{name}", nickname.trim().ifBlank { fallbackName })
 
     /** Which short health tip goes with the moment. Pregnancy and postpartum always get their own tip. */
-    enum class Tip { PERIOD_IRON, PMS, FOLATE, WEIGHT_UP, PROTEIN, SLEEP, VEG_FIRST, AVOID, PREGNANT, POSTPARTUM }
+    enum class Tip(val key: String) {
+        PERIOD_IRON("period_iron"),
+        PMS("pms"),
+        FOLATE("folate"),
+        WEIGHT_UP("weight_up"),
+        PROTEIN("protein"),
+        SLEEP("sleep"),
+        VEG_FIRST("veg_first"),
+        AVOID("avoid"),
+        PREGNANT("pregnant"),
+        POSTPARTUM("postpartum"),
+    }
 
     fun tip(s: Situation, mode: Mode): Tip = when {
         mode == Mode.PREGNANT -> Tip.PREGNANT
@@ -176,5 +192,11 @@ object Companion {
         s == Situation.NIGHT -> Tip.SLEEP
         mode == Mode.AVOID && s == Situation.MORNING -> Tip.AVOID
         else -> Tip.VEG_FIRST
+    }
+
+    /** Returns the character-voiced tip if defined in JSON, or null to fall back to strings.xml. */
+    fun tipText(def: CharacterDef, tip: Tip, rel: Relationship): String? {
+        val relKey = tip.key + if (rel == Relationship.FRIEND) "_friend" else "_lover"
+        return def.tips[relKey]?.takeIf { it.isNotBlank() } ?: def.tips[tip.key]?.takeIf { it.isNotBlank() }
     }
 }

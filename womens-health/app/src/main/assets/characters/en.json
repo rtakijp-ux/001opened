@@ -63,6 +63,18 @@
     "goal": "shy",
     "weight_down": "smug",
     "comeback": "shy"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -125,6 +137,18 @@
    "emotions": {
     "goal": "shy",
     "day": "neutral"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -188,6 +212,18 @@
    "emotions": {
     "day": "smile",
     "logged": "happy"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -249,6 +285,18 @@
    "emotions": {
     "day": "smug",
     "night": "smug"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -311,6 +359,18 @@
     "morning": "smug",
     "night": "smug",
     "logged": "smug"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -374,6 +434,18 @@
     "logged": "happy",
     "day": "smile",
     "goal": "happy"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -435,6 +507,18 @@
    "emotions": {
     "comeback": "teary",
     "morning": "smile"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -497,6 +581,18 @@
    "emotions": {
     "day": "neutral",
     "logged": "smile"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -560,6 +656,18 @@
     "logged": "smug",
     "weight_down": "smug",
     "day": "smug"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -622,6 +730,18 @@
    "emotions": {
     "logged": "smug",
     "goal": "smug"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -684,6 +804,18 @@
    "emotions": {
     "comeback": "teary",
     "day": "smile"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -746,6 +878,18 @@
    "emotions": {
     "goal": "happy",
     "comeback": "smug"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -809,6 +953,18 @@
     "morning": "happy",
     "logged": "happy",
     "day": "happy"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -870,6 +1026,18 @@
    "emotions": {
     "comeback": "teary",
     "goal": "teary"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -925,7 +1093,19 @@
      "Let's try it together."
     ]
    },
-   "strong": false
+   "strong": false,
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
+   }
   },
   {
    "id": "nadia",
@@ -982,6 +1162,18 @@
    "strong": false,
    "emotions": {
     "day": "smile"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   },
   {
@@ -1041,6 +1233,18 @@
    "emotions": {
     "day": "happy",
     "morning": "happy"
+   },
+   "tips": {
+    "period_iron": "During your period you lose iron. Red meat, fish, eggs, soybeans and leafy greens help, and vitamin C from fruit or veggies helps your body absorb it.",
+    "pms": "Before your period, regular meals, light exercise and enough sleep can ease PMS. If it disrupts daily life, a gynecologist can help.",
+    "folate": "If you're planning a pregnancy, a daily folic acid supplement (400 µg) is recommended starting at least a month before conceiving.",
+    "weight_up": "Day-to-day weight changes are mostly water and salt. Look at the 7-day average rather than a single day.",
+    "protein": "While losing weight, include protein (meat, fish, eggs, soy, dairy) at each meal to help keep your muscles.",
+    "sleep": "Short sleep tends to increase appetite the next day. Aim for about 7 hours if you can.",
+    "veg_first": "Starting a meal with vegetables or soup and eating slowly helps you feel full and keeps blood sugar more stable.",
+    "avoid": "Fertile-window estimates can be off. Always use a reliable method of contraception.",
+    "pregnant": "Keep up your folic acid and iron, and check with your doctor or midwife about anything that worries you.",
+    "postpartum": "Your body needs time to recover after birth. Avoid strict dieting, especially while breastfeeding."
    }
   }
  ]

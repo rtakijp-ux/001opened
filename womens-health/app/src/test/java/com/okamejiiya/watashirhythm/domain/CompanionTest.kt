@@ -30,7 +30,7 @@ class CompanionTest {
 
     @Test fun linesNeverMentionDietingOrSelfHarmWords() {
         val banned = listOf("死", "太った", "デブ", "食べるな", "抜け", "fat", "die", "starve", "don't eat")
-        for (c in ja + en) for ((_, lines) in c.lines) for (l in lines) for (b in banned) {
+        for (c in ja + en) for (l in c.lines.values.flatten() + c.tips.values) for (b in banned) {
             assertFalse("${c.id}: '$l' contains '$b'", l.contains(b, ignoreCase = true) && !l.contains("diet", ignoreCase = true))
         }
     }
@@ -104,6 +104,13 @@ class CompanionTest {
                     assertTrue("$name ${eo.getString(k)}", Emotion.of(eo.getString(k)) != null)
                 }
             }
+        }
+    }
+
+    @Test fun tipsArePresentForAllCharacters() {
+        val requiredTips = Companion.Tip.entries.map { it.key }
+        for (list in listOf(ja, en)) for (c in list) for (k in requiredTips) {
+            assertTrue("${c.id} missing tip $k", !c.tips[k].isNullOrBlank())
         }
     }
 }

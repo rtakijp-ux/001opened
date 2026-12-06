@@ -219,7 +219,8 @@ fun CompanionCard(actions: Actions, state: AppState, p: CyclePredictor.Predictio
     val intro = Companion.stripTag(Companion.line(def, "advice_intro", rel, seed / 3, profile.nickname, you))
     val outro = Companion.stripTag(Companion.line(def, "advice_outro", rel, seed / 5, profile.nickname, you))
     var askName by rememberSaveable { mutableStateOf(false) }
-    val tip = stringResource(tipRes(Companion.tip(situation, profile.mode)))
+    val tipKind = Companion.tip(situation, profile.mode)
+    val tip = Companion.tipText(def, tipKind, rel) ?: stringResource(tipRes(tipKind))
     val accent = Color(def.color)
 
     SectionCard(container = MaterialTheme.colorScheme.secondaryContainer) {
