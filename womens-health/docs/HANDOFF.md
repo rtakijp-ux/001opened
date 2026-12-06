@@ -12,7 +12,7 @@
 | ホーム（ダッシュボード＋かんたん入力、並べ替え可） | できている | `ui/HomeScreen.kt`, `ui/QuickInputCard.kt` |
 | Health Connect 読み書き | できている（実機未確認） | `health/HealthSync.kt` |
 | 暗号化保存・アプリロック | できている | `data/SecureStore.kt`, `data/Repository.kt`, `MainActivity.kt` |
-| コーチ／乙女ゲームモード（17キャラ、彼氏／友達、呼び名、表情8種、まばたき） | できている（14/17キャラ清書アバター実装済み、残り3キャラ `marcus` / `haru` / `rion` と表情差分イラストは未生成） | `domain/Companion.kt`, `ui/CompanionUi.kt`, `ui/AvatarFace.kt`, `assets/characters/*.json`, `res/drawable-nodpi/avatar_*_neutral.webp` |
+| コーチ／乙女ゲームモード（17キャラ、彼氏／友達、呼び名、表情8種、まばたき） | できている（17キャラ全員の清書アバター実装済み＋表情バッジ対応。表情差分イラストは未生成） | `domain/Companion.kt`, `ui/CompanionUi.kt`, `ui/AvatarFace.kt`, `assets/characters/*.json`, `res/drawable-nodpi/avatar_*_neutral.webp` |
 | 通知、コイン・ガチャ・お休みチケット・なかま図鑑 | 未着手（spec 4.5、v0.2 予定） | |
 | 食事記録・カロリー推計・写真AI | 未着手（spec 5、v0.3〜v0.4） | |
 | 端末内AI（Gemini Nano／Gemma）・医学知識ベース・返答キャッシュ | 未着手（spec 6、v0.2 以降） | |
