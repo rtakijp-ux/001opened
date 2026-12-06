@@ -12,7 +12,7 @@
 | ホーム（ダッシュボード＋かんたん入力、並べ替え可） | できている | `ui/HomeScreen.kt`, `ui/QuickInputCard.kt` |
 | Health Connect 読み書き | できている（実機未確認） | `health/HealthSync.kt` |
 | 暗号化保存・アプリロック | できている | `data/SecureStore.kt`, `data/Repository.kt`, `MainActivity.kt` |
-| コーチ／乙女ゲームモード（17キャラ、彼氏／友達、呼び名、表情8種、まばたき） | できている（仮アバター） | `domain/Companion.kt`, `ui/CompanionUi.kt`, `ui/AvatarFace.kt`, `assets/characters/*.json` |
+| コーチ／乙女ゲームモード（17キャラ、彼氏／友達、呼び名、表情8種、まばたき） | できている（14/17キャラ清書アバター実装済み、残り3キャラ `marcus` / `haru` / `rion` と表情差分イラストは未生成） | `domain/Companion.kt`, `ui/CompanionUi.kt`, `ui/AvatarFace.kt`, `assets/characters/*.json`, `res/drawable-nodpi/avatar_*_neutral.webp` |
 | 通知、コイン・ガチャ・お休みチケット・なかま図鑑 | 未着手（spec 4.5、v0.2 予定） | |
 | 食事記録・カロリー推計・写真AI | 未着手（spec 5、v0.3〜v0.4） | |
 | 端末内AI（Gemini Nano／Gemma）・医学知識ベース・返答キャッシュ | 未着手（spec 6、v0.2 以降） | |
@@ -24,6 +24,7 @@
 - Kotlin 2.4.10 / AGP 8.13.0 / Gradle 8.14.3 / JDK 17 / compileSdk 36 / minSdk 28。
 - `./gradlew :app:testDebugUnitTest`（計算部の単体テスト）、`./gradlew :app:lintDebug :app:assembleDebug`。
 - GitHub に push すると `.github/workflows/womens-health.yml` が動き、Release `womens-health-latest` の `WatashiRhythm-debug.apk` が上書きされます（容量節約のため、成功時の Artifact は残しません）。
+- **作業報告時は毎回、最新 APK のダウンロードリンク**（`https://github.com/rtakijp-ux/001opened/releases/download/womens-health-latest/WatashiRhythm-debug.apk` および Release ページ `https://github.com/rtakijp-ux/001opened/releases/tag/womens-health-latest`）**を提示すること**。
 
 ## 3. 守るルール（壊れやすい所）
 

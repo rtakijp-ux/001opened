@@ -2,14 +2,19 @@ package com.okamejiiya.watashirhythm.ui
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.AlertDialog
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -24,6 +30,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -94,21 +103,27 @@ fun avatarRes(id: String): Int = when (id) {
 
 /**
  * Avatar with a facial expression. If real art exists as avatar_<id>_<emotion> (falling back to
- * avatar_<id>_neutral) it is shown as is; otherwise the faceless placeholder body gets a drawn face.
- * [alive] adds blinking and a soft cross-fade when the expression changes.
+ * avatar_<id>_neutral) it is shown with crop scaling; otherwise the faceless placeholder body gets
+ * a drawn face. [alive] adds subtle breathing motion (or blinking on placeholder art), a soft
+ * cross-fade when the expression changes, and a mood badge when falling back to neutral art.
  */
 @SuppressLint("DiscouragedApi")
 @Composable
 fun Avatar(def: CharacterDef, size: Dp, modifier: Modifier = Modifier, emotion: Emotion = Emotion.NEUTRAL, alive: Boolean = false) {
     val ctx = LocalContext.current
     val desc = stringResource(R.string.avatar_desc, def.name)
-    val art = remember(def.id, emotion) {
-        listOf(emotion.key, Emotion.NEUTRAL.key).firstNotNullOfOrNull { e ->
-            ctx.resources.getIdentifier("avatar_${def.id}_$e", "drawable", ctx.packageName).takeIf { it != 0 }
+    val accent = Color(def.color)
+    val (art, hasExactEmotionArt) = remember(def.id, emotion) {
+        val exact = ctx.resources.getIdentifier("avatar_${def.id}_${emotion.key}", "drawable", ctx.packageName).takeIf { it != 0 }
+        if (exact != null) {
+            exact to true
+        } else {
+            val neutral = ctx.resources.getIdentifier("avatar_${def.id}_${Emotion.NEUTRAL.key}", "drawable", ctx.packageName).takeIf { it != 0 }
+            neutral to false
         }
     }
     var blink by remember { mutableStateOf(false) }
-    if (alive) {
+    if (alive && art == null) {
         LaunchedEffect(def.id) {
             while (true) {
                 delay(Random.nextLong(2500, 5500))
@@ -116,13 +131,56 @@ fun Avatar(def: CharacterDef, size: Dp, modifier: Modifier = Modifier, emotion: 
             }
         }
     }
-    Crossfade(targetState = art to emotion, label = "face", modifier = modifier.size(size).clip(CircleShape)) { (res, e) ->
-        Box(Modifier.size(size)) {
-            if (res != null) {
-                Image(painterResource(res), contentDescription = desc, modifier = Modifier.matchParentSize())
-            } else {
-                Image(painterResource(avatarRes(def.id)), contentDescription = desc, modifier = Modifier.matchParentSize())
-                Canvas(Modifier.matchParentSize()) { drawFace(e, blink, mascot = def.id == "mochimaru") }
+    val breath = if (alive && art != null) {
+        val transition = rememberInfiniteTransition(label = "breath")
+        transition.animateFloat(
+            initialValue = 1f,
+            targetValue = 1.028f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 2800, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "breathScale",
+        ).value
+    } else {
+        1f
+    }
+    Box(modifier = modifier.size(size)) {
+        Crossfade(
+            targetState = art to emotion,
+            label = "face",
+            modifier = Modifier
+                .matchParentSize()
+                .clip(CircleShape)
+                .border(1.5.dp, accent.copy(alpha = 0.45f), CircleShape),
+        ) { (res, e) ->
+            Box(Modifier.size(size)) {
+                if (res != null) {
+                    Image(
+                        painterResource(res),
+                        contentDescription = desc,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .matchParentSize()
+                            .graphicsLayer { scaleX = breath; scaleY = breath },
+                    )
+                } else {
+                    Image(painterResource(avatarRes(def.id)), contentDescription = desc, modifier = Modifier.matchParentSize())
+                    Canvas(Modifier.matchParentSize()) { drawFace(e, blink, mascot = def.id == "mochimaru") }
+                }
+            }
+        }
+        if (alive && art != null && !hasExactEmotionArt && emotion != Emotion.NEUTRAL) {
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, accent.copy(alpha = 0.45f)),
+                shadowElevation = 2.dp,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(24.dp),
+            ) {
+                Canvas(Modifier.padding(3.dp)) { drawEmotionBadge(emotion, accent) }
             }
         }
     }

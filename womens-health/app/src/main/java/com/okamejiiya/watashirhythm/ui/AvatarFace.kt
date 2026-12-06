@@ -83,3 +83,35 @@ fun DrawScope.drawFace(e: Emotion, blink: Boolean, mascot: Boolean) {
         }
     }
 }
+
+private const val GOLD = 0xFFE5A100L
+private const val ROSE = 0xFFE05A7AL
+
+private val BADGE_SPARKLE = Part("M12,4 L13.8,10.2 L20,12 L13.8,13.8 L12,20 L10.2,13.8 L4,12 L10.2,10.2 Z", GOLD)
+private val BADGE_NOTE = Part("M11,16.5 a2.2,1.8 0 1,1 -4.4,0 a2.2,1.8 0 1,1 4.4,0 M11,16.5 L11,7 L17,5.5 L17,14.5 M17,14.5 a2.2,1.8 0 1,1 -4.4,0 a2.2,1.8 0 1,1 4.4,0", ROSE, stroke = 1.6f)
+private val BADGE_HEART = Part("M12,18.5 C12,18.5 5.5,14 5.5,9.5 C5.5,7 7.5,5.5 9.5,5.5 C10.8,5.5 11.6,6.3 12,7.2 C12.4,6.3 13.2,5.5 14.5,5.5 C16.5,5.5 18.5,7 18.5,9.5 C18.5,14 12,18.5 12,18.5 Z", ROSE)
+private val BADGE_DROP = Part("M12,5 C12,5 7.5,11 7.5,14.2 A4.5,4.5 0 1,0 16.5,14.2 C16.5,11 12,5 12,5 Z", WATER)
+private val BADGE_TEARS = Part("M9,6 C9,6 6,10.5 6,13 A3,3 0 1,0 12,13 C12,10.5 9,6 9,6 Z M15.5,9.5 C15.5,9.5 13.2,13 13.2,15 A2.3,2.3 0 1,0 17.8,15 C17.8,13 15.5,9.5 15.5,9.5 Z", WATER)
+private val BADGE_ZZZ = Part("M6.5,14.5 h5 l-5,5 h5 M13,6.5 h4.5 l-4.5,4.5 h4.5", SKY, stroke = 1.8f)
+private val BADGE_STAR = Part("M12,4.5 L14.1,9.5 L19.5,10 L15.4,13.5 L16.6,18.8 L12,16 L7.4,18.8 L8.6,13.5 L4.5,10 L9.9,9.5 Z", GOLD)
+
+/** Draws a small 24×24 emotion emblem for illustrated portraits that do not yet have per-emotion art. */
+fun DrawScope.drawEmotionBadge(e: Emotion, accent: Color) {
+    val part = when (e) {
+        Emotion.NEUTRAL -> return
+        Emotion.SMILE -> BADGE_NOTE
+        Emotion.HAPPY -> BADGE_SPARKLE
+        Emotion.SHY -> BADGE_HEART
+        Emotion.WORRIED -> BADGE_DROP
+        Emotion.TEARY -> BADGE_TEARS
+        Emotion.SLEEPY -> BADGE_ZZZ
+        Emotion.SMUG -> BADGE_STAR
+    }
+    val k = size.minDimension / 24f
+    scale(k, pivot = Offset.Zero) {
+        val color = if (e == Emotion.SMUG) accent else Color(part.color)
+        if (part.stroke > 0f) drawPath(part.path, color, style = Stroke(width = part.stroke, cap = StrokeCap.Round))
+        else drawPath(part.path, color)
+    }
+}
+
