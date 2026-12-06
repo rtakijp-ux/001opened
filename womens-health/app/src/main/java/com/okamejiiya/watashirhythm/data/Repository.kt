@@ -30,6 +30,12 @@ class Repository private constructor(context: Context) {
         scope.launch { saveLock.withLock { store.write(StateCodec.encode(_state.value)) } }
     }
 
+    /** Like [update], but saves before returning (for broadcast receivers, whose process may end soon). */
+    suspend fun updateNow(change: (AppState) -> AppState) {
+        synchronized(this) { _state.value = change(_state.value) }
+        saveLock.withLock { store.write(StateCodec.encode(_state.value)) }
+    }
+
     fun deleteEverything() {
         synchronized(this) { _state.value = AppState() }
         scope.launch { saveLock.withLock { store.deleteAll() } }

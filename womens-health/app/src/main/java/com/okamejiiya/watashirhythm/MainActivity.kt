@@ -33,6 +33,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.okamejiiya.watashirhythm.data.Repository
 import com.okamejiiya.watashirhythm.health.HealthSync
+import com.okamejiiya.watashirhythm.notify.Notifier
+import kotlinx.coroutines.launch
 import com.okamejiiya.watashirhythm.ui.Actions
 import com.okamejiiya.watashirhythm.ui.App
 import com.okamejiiya.watashirhythm.ui.RhythmTheme
@@ -56,6 +58,8 @@ class MainActivity : AppCompatActivity() {
             runCatching { permissionLauncher.launch(HealthSync.PERMISSIONS) }
         }
         unlocked = savedInstanceState?.getBoolean(KEY_UNLOCKED) ?: false
+        // Keep the next reminder in step with every change (records move predictions, settings move times).
+        lifecycleScope.launch { repo.state.collect { Notifier.reschedule(applicationContext, it) } }
 
         setContent {
             RhythmTheme {

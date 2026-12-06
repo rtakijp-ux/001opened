@@ -21,6 +21,10 @@
     <uses-permission android:name="android.permission.health.WRITE_SEXUAL_ACTIVITY" />
     <uses-permission android:name="android.permission.health.READ_STEPS" />
 
+    <!-- Reminders (spec 3.6): Android 13+ asks the user; the alarm is set again after a reboot. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
     </queries>
@@ -64,6 +68,21 @@
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
             </intent-filter>
         </activity-alias>
+
+        <receiver
+            android:name=".notify.ReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".notify.RescheduleReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Stores the in-app language choice so Android 12 and older restore it at start-up. -->
         <service

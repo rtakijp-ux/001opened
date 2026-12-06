@@ -14,6 +14,9 @@ import com.okamejiiya.watashirhythm.domain.Mode
 import com.okamejiiya.watashirhythm.domain.Mucus
 import com.okamejiiya.watashirhythm.domain.Period
 import com.okamejiiya.watashirhythm.domain.Profile
+import com.okamejiiya.watashirhythm.domain.ReminderSettings
+import com.okamejiiya.watashirhythm.domain.Spend
+import com.okamejiiya.watashirhythm.domain.SpendKind
 import com.okamejiiya.watashirhythm.domain.SexLog
 import com.okamejiiya.watashirhythm.domain.Symptom
 import org.json.JSONArray
@@ -53,6 +56,19 @@ object StateCodec {
             put("nickname", p.nickname)
             put("homeCards", JSONArray(p.homeCards.map { it.name }))
             put("quickButtons", JSONArray(p.quickButtons.map { it.name }))
+            put("homeCardsV", HomeCard.LAYOUT_VERSION)
+            putOpt("startedOn", p.startedOn)
+            val r = p.reminders
+            put("reminders", JSONObject().apply {
+                put("on", r.enabled); put("period", r.period); put("pms", r.pms); put("fertile", r.fertile)
+                put("pregTest", r.pregTest); put("bbt", r.bbt); put("bbtMin", r.bbtMinute)
+                put("pill", r.pill); put("pillMin", r.pillMinute); put("pillLate", r.pillLateMinutes)
+                put("daily", r.dailyLog); put("dailyMin", r.dailyLogMinute); put("generalMin", r.generalMinute)
+                put("discreet", r.discreet)
+            })
+            put("spends", JSONArray().apply {
+                p.spends.forEach { put(JSONObject().put("d", it.day).put("k", it.kind.name).put("c", it.characterId)) }
+            })
         })
         root.put("periods", JSONArray().apply {
             s.periods.forEach { put(JSONObject().put("s", it.start).putOpt("e", it.end)) }
@@ -106,7 +122,30 @@ object StateCodec {
             characterId = if (pj.has("characterId") && !pj.isNull("characterId")) pj.getString("characterId") else null,
             relationship = enumOr(pj.optString("relationship"), Relationship.LOVER),
             nickname = pj.optString("nickname", ""),
-            homeCards = pj.optJSONArray("homeCards")?.let { a -> enumList<HomeCard>(a) } ?: HomeCard.DEFAULT,
+            homeCards = pj.optJSONArray("homeCards")?.let { a ->
+                val saved = enumList<HomeCard>(a)
+                val v = pj.optInt("homeCardsV", 1)
+                saved + HomeCard.ADDED_IN.filter { (c, since) -> since > v && c !in saved }.keys
+            } ?: HomeCard.DEFAULT,
+            startedOn = pj.optLongOrNull("startedOn"),
+            reminders = pj.optJSONObject("reminders")?.let { r ->
+                val d = ReminderSettings()
+                ReminderSettings(
+                    enabled = r.optBoolean("on", d.enabled), period = r.optBoolean("period", d.period),
+                    pms = r.optBoolean("pms", d.pms), fertile = r.optBoolean("fertile", d.fertile),
+                    pregTest = r.optBoolean("pregTest", d.pregTest), bbt = r.optBoolean("bbt", d.bbt),
+                    bbtMinute = r.optInt("bbtMin", d.bbtMinute), pill = r.optBoolean("pill", d.pill),
+                    pillMinute = r.optInt("pillMin", d.pillMinute), pillLateMinutes = r.optInt("pillLate", d.pillLateMinutes),
+                    dailyLog = r.optBoolean("daily", d.dailyLog), dailyLogMinute = r.optInt("dailyMin", d.dailyLogMinute),
+                    generalMinute = r.optInt("generalMin", d.generalMinute), discreet = r.optBoolean("discreet", d.discreet),
+                )
+            } ?: ReminderSettings(),
+            spends = pj.optJSONArray("spends")?.let { a ->
+                (0 until a.length()).mapNotNull { i ->
+                    val o = a.getJSONObject(i)
+                    runCatching { Spend(o.getLong("d"), SpendKind.valueOf(o.getString("k")), o.getString("c")) }.getOrNull()
+                }
+            } ?: emptyList(),
             quickButtons = pj.optJSONArray("quickButtons")?.let { a -> enumList<QuickInput>(a) } ?: QuickInput.DEFAULT,
         )
         val periods = buildList {

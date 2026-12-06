@@ -42,6 +42,7 @@ fun HomeScreen(
     modifier: Modifier,
     onEdit: (Long) -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenRewards: () -> Unit,
 ) {
     val today = todayEpochDay()
     val profile = state.profile
@@ -84,6 +85,7 @@ fun HomeScreen(
                     else -> CycleCard(state, p)
                 }
                 HomeCard.TODAY -> TodayCard(state, steps, onEdit = { onEdit(today) })
+                HomeCard.REWARDS -> RewardsCard(state, onOpenRewards)
                 HomeCard.WEIGHT -> WeightCard(state, onOpenSettings)
                 HomeCard.TIP -> CompanionCard(actions, state, p, onOpenSettings)
             }

@@ -76,6 +76,7 @@ fun SettingsScreen(actions: Actions, state: AppState, onBack: () -> Unit, onSync
         ) {
             ModeSection(actions, state)
             CompanionSection(actions, state)
+            RemindersSection(actions, state)
             CycleSection(actions, state)
             HomeLayoutSection(actions, state)
             GoalSection(actions, state)
@@ -182,6 +183,7 @@ private fun homeCardLabel(c: HomeCard): Int = when (c) {
     HomeCard.QUICK -> R.string.quick_title
     HomeCard.CYCLE -> R.string.card_cycle
     HomeCard.TODAY -> R.string.today_check
+    HomeCard.REWARDS -> R.string.rewards_title
     HomeCard.WEIGHT -> R.string.weight_title
     HomeCard.TIP -> R.string.card_companion
 }

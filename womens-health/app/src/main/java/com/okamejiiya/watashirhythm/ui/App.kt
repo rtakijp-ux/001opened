@@ -102,6 +102,7 @@ fun App(actions: Actions) {
     }
     var tab by rememberSaveable { mutableStateOf(Tab.valueOf(state.profile.startTab.name)) }
     var settings by rememberSaveable { mutableStateOf(false) }
+    var rewards by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
     var steps by rememberSaveable { mutableStateOf<Long?>(null) }
 
@@ -115,6 +116,10 @@ fun App(actions: Actions) {
 
     editing?.let { day ->
         DayEditorScreen(actions, state, day, onClose = { editing = null })
+        return
+    }
+    if (rewards) {
+        RewardsScreen(actions, state, onBack = { rewards = false })
         return
     }
     if (settings) {
@@ -143,7 +148,7 @@ fun App(actions: Actions) {
     ) { pad ->
         val m = Modifier.padding(pad)
         when (tab) {
-            Tab.HOME -> HomeScreen(actions, state, prediction, steps, m, onEdit = { editing = it }, onOpenSettings = { settings = true })
+            Tab.HOME -> HomeScreen(actions, state, prediction, steps, m, onEdit = { editing = it }, onOpenSettings = { settings = true }, onOpenRewards = { rewards = true })
             Tab.BODY -> BodyScreen(state, prediction, m, onEdit = { editing = it })
             Tab.RECORDS -> RecordsScreen(state, prediction, m)
         }

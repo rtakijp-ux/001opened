@@ -68,7 +68,7 @@ fun OnboardingScreen(actions: Actions) {
             val tp = s.profile.typicalPeriod
             var next = s.copy(
                 profile = s.profile.copy(
-                    onboarded = true, birthYear = by, nickname = nickname.trim(), typicalCycle = if (knowsCycle) cycle else null, mainGoal = goal,
+                    onboarded = true, startedOn = today, birthYear = by, nickname = nickname.trim(), typicalCycle = if (knowsCycle) cycle else null, mainGoal = goal,
                     mode = mode, modeSince = today, heightCm = h,
                     goalWeightKg = gw, lowGoalConsentAt = if (gw != null && BodyMath.isLowGoal(gw, h)) consentAt else null,
                 ),

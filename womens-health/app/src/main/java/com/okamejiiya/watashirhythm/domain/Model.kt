@@ -85,13 +85,23 @@ data class Profile(
     val homeCards: List<HomeCard> = HomeCard.DEFAULT,
     /** Quick-input buttons on the home screen, in display order. */
     val quickButtons: List<QuickInput> = QuickInput.DEFAULT,
+    /** First day of using the app (start of streaks and rewards). */
+    val startedOn: Long? = null,
+    val reminders: ReminderSettings = ReminderSettings(),
+    /** Coins and tickets the user exchanged (earnings are recomputed from the records). */
+    val spends: List<Spend> = emptyList(),
 )
 
 enum class StartTab { HOME, BODY, RECORDS }
 
 enum class HomeCard {
-    QUICK, CYCLE, TODAY, WEIGHT, TIP;
-    companion object { val DEFAULT = listOf(QUICK, CYCLE, TODAY, WEIGHT, TIP) }
+    QUICK, CYCLE, TODAY, REWARDS, WEIGHT, TIP;
+    companion object {
+        val DEFAULT = listOf(QUICK, CYCLE, TODAY, REWARDS, WEIGHT, TIP)
+        /** Cards added after v1 of the saved layout; appended once to layouts saved before them. */
+        val ADDED_IN = mapOf(REWARDS to 2)
+        const val LAYOUT_VERSION = 2
+    }
 }
 
 enum class QuickInput {
