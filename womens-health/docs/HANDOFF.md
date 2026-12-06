@@ -13,7 +13,9 @@
 | Health Connect 読み書き | できている（実機未確認） | `health/HealthSync.kt` |
 | 暗号化保存・アプリロック | できている | `data/SecureStore.kt`, `data/Repository.kt`, `MainActivity.kt` |
 | コーチ／乙女ゲームモード（17キャラ、彼氏／友達、呼び名、表情8種、まばたき） | できている（17キャラ全員の清書アバター実装済み＋表情バッジ対応。表情差分イラストは未生成） | `domain/Companion.kt`, `ui/CompanionUi.kt`, `ui/AvatarFace.kt`, `assets/characters/*.json`, `res/drawable-nodpi/avatar_*_neutral.webp` |
-| 通知、コイン・ガチャ・お休みチケット・なかま図鑑 | 未着手（spec 4.5、v0.2 予定） | |
+| 通知（生理予定・PMS・妊娠しやすい時期・妊娠検査薬・基礎体温・ピル＋追い通知・今日の記録） | できている（v0.2 その1、実機未確認） | `domain/Reminders.kt`, `notify/Notifier.kt`, `ui/RemindersUi.kt` |
+| コイン（金銀銅）・連続記録・お休みチケット・いたわりの日・なかよし度の交換 | できている（v0.2 その1） | `domain/Rewards.kt`, `ui/RewardsUi.kt` |
+| ガチャ・なかま図鑑（ペット・植物）・進化・段階的な解放 | 未着手（spec 4.5〜4.6、v0.2 その2） | |
 | 食事記録・カロリー推計・写真AI | 未着手（spec 5、v0.3〜v0.4） | |
 | 端末内AI（Gemini Nano／Gemma）・医学知識ベース・返答キャッシュ | 未着手（spec 6、v0.2 以降） | |
 
@@ -39,10 +41,16 @@
 - **セリフ**: `app/src/main/assets/characters/ja.json` と `en.json`。両方に同じ `id` のキャラと、同じ場面キー（`morning` `day` `night` `logged` `period` `pms` `fertile_ttc` `weight_down` `weight_up` `goal` `comeback` `advice_intro` `advice_outro`）が必要です（テストで確認）。`<キー>_friend` / `<キー>_lover` があれば関係に合わせて優先されます。`{name}` は呼び名に置き換わります。
 - **表情**: セリフの先頭に `[happy]` などを付けると、そのセリフだけ表情を指定できます。キャラごとの癖は `"emotions": {"goal": "shy"}`。使える表情: `neutral` `smile` `happy` `shy` `worried` `teary` `sleepy` `smug`。
 - **セリフのルール**: 体型をからかわない、食事を抜く・減らすよう言わない、脅さない、性的な表現や自傷を思わせる言葉を使わない（`CompanionTest` の禁止語チェックあり）。`adult: true` は18歳以上のみ、`strong: true` は妊活・妊娠・産後・低体重目標の間お休み。
+- **ごほうびのお礼セリフ（任意）**: キャラに `thanks`（`thanks_friend` / `thanks_lover` も可）を足すと、おやつ等をあげたときにそのセリフを出します。ない場合は「◯◯がうれしそう！」。
 - **アバターの絵**: いまは `res/drawable/avatar_<id>.xml`（顔のない仮の体）＋アプリが描く顔です。清書した絵は `res/drawable/avatar_<id>_neutral.png` を置けば切り替わり、`_smile` `_happy` `_shy` `_worried` `_teary` `_sleepy` `_smug` を足すと表情ごとの絵になります（ない表情は neutral）。正方形・円で切り抜かれる前提で、顔が中央に来るように描いてください。
+
+## 4.5 ごほうびの作り（壊さないで）
+
+- コイン・チケット・連続記録は**保存せず、記録から毎回計算**します（`Rewards.compute`）。保存するのは「交換した履歴」（`Profile.spends`）だけ。記録を消すとコインも減るのは仕様です。
+- 通知は「次の1件」だけを AlarmManager に予約し、鳴ったら次を予約します。記録や設定が変わるたびに `MainActivity` が予約し直します。
 
 ## 5. 未確認・注意
 
-- Health Connect と生体認証ロックは実機でまだ確認していません。
+- Health Connect・生体認証ロック・通知（再起動後の再予約を含む）は実機でまだ確認していません。
 - 仮の名前は「わたしリズム」（英語 My Rhythm）、パッケージ `com.okamejiiya.watashirhythm`。
 - spec.md の更新は、プロジェクトファイル側（`specs/womens-health/`）とこの `docs/spec.md` の両方に反映してください。
