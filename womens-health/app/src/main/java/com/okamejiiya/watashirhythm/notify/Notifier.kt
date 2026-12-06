@@ -155,7 +155,7 @@ object Notifier {
         else -> 100 + k.ordinal
     }
 
-    internal fun pillTaken(ctx: Context, day: Long) {
+    internal suspend fun pillTaken(ctx: Context, day: Long) {
         val repo = Repository.get(ctx)
         repo.updateNow { s -> s.withLog(s.log(day).copy(pillTaken = true)) }
         NotificationManagerCompat.from(ctx).cancel(notificationId(ReminderKind.PILL))
