@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder body for "yu" (no face: the app draws the expression on top). For real art, add avatar_yu_neutral.png (+ optional _smile/_happy/_shy/_worried/_teary/_sleepy/_smug). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#F7DAE7" android:pathData="M50,0 A50,50 0 1,1 49.99,0 Z"/>
+    <path android:fillColor="#E06C9F" android:pathData="M16,100 C16,80 30,70 50,70 C70,70 84,80 84,100 Z"/>
+    <path android:fillColor="#F7DCC6" android:pathData="M43,60 L57,60 L57,74 C54,77 46,77 43,74 Z"/>
+    <path android:fillColor="#F7DCC6" android:pathData="M50,22 C62,22 70,32 70,44 C70,58 61,66 50,66 C39,66 30,58 30,44 C30,32 38,22 50,22 Z"/>
+    <path android:fillColor="#C9A27A" android:pathData="M26,48 C22,38 26,26 34,22 C38,14 48,12 54,16 C62,12 72,18 72,28 C78,34 78,44 74,50 C70,40 62,34 50,34 C38,34 30,40 26,48 Z"/>
+</vector>
