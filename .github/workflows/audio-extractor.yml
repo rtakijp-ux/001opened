@@ -1,0 +1,118 @@
+name: AudioExtractor (Windows 11 Portable)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'audio-extractor/**'
+      - '.github/workflows/audio-extractor.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run unit tests
+        run: dotnet test audio-extractor/AudioExtractor.Tests/AudioExtractor.Tests.csproj -c Release
+
+      - name: Publish self-contained single-file EXE (win-x64)
+        run: |
+          dotnet publish audio-extractor/AudioExtractor/AudioExtractor.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:DebugType=none `
+            -o dist/AudioExtractor
+
+      - name: Bundle portable FFmpeg & FFprobe
+        shell: pwsh
+        run: |
+          $ffmpegZip = "$env:RUNNER_TEMP\ffmpeg.zip"
+          $ffmpegExtract = "$env:RUNNER_TEMP\ffmpeg"
+          $urls = @(
+            "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
+            "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
+          )
+
+          $downloaded = $false
+          foreach ($url in $urls) {
+            try {
+              Write-Host "Downloading FFmpeg from $url ..."
+              Invoke-WebRequest -Uri $url -OutFile $ffmpegZip -UseBasicParsing
+              $downloaded = $true
+              break
+            } catch {
+              Write-Warning "Failed to download from $url : $_"
+            }
+          }
+
+          if (-not $downloaded) {
+            throw "Failed to download FFmpeg portable build from all mirrors."
+          }
+
+          Expand-Archive -Path $ffmpegZip -DestinationPath $ffmpegExtract -Force
+
+          $ffmpegExe = Get-ChildItem -Path $ffmpegExtract -Recurse -Filter "ffmpeg.exe" | Select-Object -First 1
+          $ffprobeExe = Get-ChildItem -Path $ffmpegExtract -Recurse -Filter "ffprobe.exe" | Select-Object -First 1
+
+          if (-not $ffmpegExe -or -not $ffprobeExe) {
+            throw "ffmpeg.exe or ffprobe.exe not found inside archive."
+          }
+
+          Copy-Item $ffmpegExe.FullName -Destination "dist/AudioExtractor/ffmpeg.exe" -Force
+          Copy-Item $ffprobeExe.FullName -Destination "dist/AudioExtractor/ffprobe.exe" -Force
+
+          $license = Get-ChildItem -Path $ffmpegExtract -Recurse -Filter "LICENSE*" | Select-Object -First 1
+          if ($license) {
+            Copy-Item $license.FullName -Destination "dist/AudioExtractor/FFMPEG-LICENSE.txt" -Force
+          }
+
+          Copy-Item "audio-extractor/portable-readme.txt" -Destination "dist/AudioExtractor/README.txt" -Force
+
+      - name: Create portable ZIP package
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/AudioExtractor/*" -DestinationPath "dist/AudioExtractor-win-x64-portable.zip" -Force
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AudioExtractor-win-x64-portable
+          path: dist/AudioExtractor-win-x64-portable.zip
+
+      - name: Publish GitHub Release (audio-extractor-latest)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: audio-extractor-latest
+          name: AudioExtractor (Windows 11 Portable - Latest)
+          body: |
+            Windows 11 向け・インストール不要・管理者権限不要の音声分離ソフトです。
+
+            ### 使い方
+            1. `AudioExtractor-win-x64-portable.zip` をダウンロードします。
+            2. 任意のフォルダ（デスクトップやダウンロード等）に展開（すべて展開）します。
+            3. `AudioExtractor.exe` をダブルクリックして起動します。
+               - インストール不要（レジストリ・AppData 未使用）
+               - 管理者権限（UAC）不要
+               - `ffmpeg.exe` / `ffprobe.exe` 同梱のため追加導入不要
+
+            ### 主な機能
+            - MP4 / MKV / MOV / AVI / WMV / FLV / WebM / TS などの動画から音声のみを分離
+            - 無劣化コピー（再エンコードなし）および MP3 / AAC / FLAC / WAV (16bit, 24bit) / Opus / OGG Vorbis / ALAC / AC-3 / WMA への変換
+            - 任意のビットレート指定（プリセット選択または数値入力）
+            - サンプルレート・チャンネル変更、複数音声トラック選択、音量ノーマライズ、メタデータ保持
+          files: dist/AudioExtractor-win-x64-portable.zip

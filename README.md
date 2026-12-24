@@ -5,6 +5,7 @@
 | フォルダ | アプリ | 配布（デバッグAPK） |
 |---|---|---|
 | `android-camera/` | BlackCam（黒画面ビデオカメラ） | Release `android-camera-latest` |
+| `audio-extractor/` | AudioExtractor（Windows 11 ポータブル音声分離ソフト） | Release `audio-extractor-latest` |
 
 ## 共通の作り方
 - Kotlin＋Android Gradle Plugin 8.13.0、Gradle 8.14.3、JDK 17、compileSdk/targetSdk 36。

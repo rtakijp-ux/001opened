@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\AudioExtractor\Models\CodecOption.cs" Link="Models\CodecOption.cs" />
+    <Compile Include="..\AudioExtractor\Models\ConversionSettings.cs" Link="Models\ConversionSettings.cs" />
+    <Compile Include="..\AudioExtractor\Services\FfmpegCommandBuilder.cs" Link="Services\FfmpegCommandBuilder.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>
